@@ -2531,6 +2531,8 @@ N_INT314    "x.pg.selected[2]"
   CALL ciner("pick.y.shift[2]", pick.y.shift[2], 0)
   CALL ciner("pick.z.shift[1]", pick.z.shift[1], 0)
   CALL ciner("pick.z.shift[2]", pick.z.shift[2], 0)
+  CALL ciner("pick.a.shift[1]", pick.a.shift[1], 0)
+  CALL ciner("pick.a.shift[2]", pick.a.shift[2], 0)
   ;
   ifp.prod.no[1] = -1
   ifp.prod.no[2] = -1

@@ -51,12 +51,13 @@ N_INT14    "s.prime.main"
 N_INT15    "s.prime.home"
 N_INT16    "s.prime.teach"
 N_INT17    "s.prime.service"
-N_INT18    "s.apply.pal.sht[1]"
-N_INT19    "s.apply.pal.sht[2]"
-N_INT20    "s.apply.bag[1]"
-N_INT21    "s.apply.bag[2]"
-N_INT22    "s.apply.layer[1]"
-N_INT23    "s.apply.layer[2]"
+N_INT18    "s.prime.test"
+N_INT19    "s.apply.pal.sht[1]"
+N_INT20    "s.apply.pal.sht[2]"
+N_INT21    "s.apply.bag[1]"
+N_INT22    "s.apply.bag[2]"
+N_INT23    "s.apply.layer[1]"
+N_INT24    "s.apply.layer[2]"
 N_INT101    "s.bag.ready[1]"
 N_INT102    "s.bag.ready[2]"
 N_INT103    "s.line.safe[1]"
@@ -199,7 +200,8 @@ N_INT314    "x.pg.selected[2]"
 134,2,"","  CONTROL","","",10,4,3,2002,0
 135,8,"cur.layer[2]","LINE 2","LAYER",10,8,2,1,-1
 136,8,"cur.bag[2]","LINE 2","BAG",10,8,2,1,-1
-138,2,""," PRIME"," TEACH","",10,4,11,2016,0
+137,2,""," PRIME"," TEACH","",10,4,11,2016,0
+138,2,""," PRIME"," TEST","",10,4,11,2018,0
 139,2,""," PRIME"," SERVICE","",10,4,11,2017,0
 140,8,"line.product.no[1]"," LINE 1","CURRENT NO",10,4,3,1,-1
 144,8,"line.product.no[2]"," LINE 2","CURRENT NO",10,4,3,1,-1
@@ -344,6 +346,19 @@ N_INT314    "x.pg.selected[2]"
   LAPPRO #put.defect, 800
   LMOVE #put.defect ; *** TEACH POINT ***
   LAPPRO #put.defect, 800
+  ;
+.END
+.PROGRAM a.test ()
+  IF FALSE THEN
+    .line.no = 1
+  ELSE
+    .line.no = 2
+  END
+  cur.layer[.line.no] = ifp.curr.layer[.line.no]
+  cur.bag[.line.no] = ifp.curr.bag[.line.no]
+  ;
+  CALL pick(.line.no)
+  CALL put.pallet(.line.no)
   ;
 .END
 .PROGRAM a.transport()@26/10/13 16:54 #0
@@ -521,6 +536,11 @@ N_INT314    "x.pg.selected[2]"
   IF SIG (s.prime.service) AND NOT SWITCH (REPEAT) AND WHICHTASK ("a.service") <> 1 THEN
     CALL log.pc1 ("a.service program was set to execute")
     MC PRIME a.service
+  END
+  ;
+  IF SIG (s.prime.test) AND NOT SWITCH (REPEAT) AND WHICHTASK ("a.test") <> 1 THEN
+    CALL log.pc1 ("a.test program was set to execute")
+    MC PRIME a.test
   END
   ;
   CALL proc.correct.pc
@@ -744,8 +764,8 @@ N_INT314    "x.pg.selected[2]"
   SOUT x.line.started[2] = x.btn.start[2] AND x.pg.selected[2] OR x.line.started[2] AND NOT x.stop[2]
   ;
   ; Bag pick ready
-  SOUT x.pick.ready[1] = x.line.started[1] AND x.line.safe[1] AND x.air.on AND x.line.started[1] AND x.bag.ready[1]
-  SOUT x.pick.ready[2] = x.line.started[2] AND x.line.safe[2] AND x.air.on AND x.line.started[2] AND x.bag.ready[2]
+  SOUT x.pick.ready[1] = x.line.started[1] AND x.line.safe[1] AND x.air.on AND x.bag.ready[1]
+  SOUT x.pick.ready[2] = x.line.started[2] AND x.line.safe[2] AND x.air.on AND x.bag.ready[2]
   ;
   ; Check if bag is defect
   SOUT x.defect.put[1] = i.bag.defect[1] OR s.bag.defect[1] OR x.defect.put[1]
@@ -2413,15 +2433,16 @@ N_INT314    "x.pg.selected[2]"
   s.prime.home = 2015
   s.prime.teach = 2016
   s.prime.service = 2017
+  s.prime.test = 2018
   ;
-  s.apply.pal.sht[1] = 2018
-  s.apply.pal.sht[2] = 2019
+  s.apply.pal.sht[1] = 2019
+  s.apply.pal.sht[2] = 2020
   ;
-  s.apply.bag[1] = 2020
-  s.apply.bag[2] = 2021
+  s.apply.bag[1] = 2021
+  s.apply.bag[2] = 2022
   ;
-  s.apply.layer[1] = 2022
-  s.apply.layer[2] = 2023
+  s.apply.layer[1] = 2023
+  s.apply.layer[2] = 2024
   ;
   ;s.apply.even[1] 
   ;s.apply.even[2] 
@@ -2924,6 +2945,7 @@ N_INT314    "x.pg.selected[2]"
 	;       .service 
 	;       .service.appro 
 	;       .line.no 
+	;     5:a.test:F
 	;   Group:Log:6
 	;     6:log:F
 	;       .$msg 
@@ -3164,6 +3186,7 @@ N_INT314    "x.pg.selected[2]"
 	; s.apply.pal.sht[] 
 	; s.apply.bag[] 
 	; s.apply.layer[] 
+	; s.prime.test 
 	; @@@ TOOLS @@@
 	; @@@ BASE @@@
 	; @@@ FRAME @@@
@@ -3645,8 +3668,8 @@ ifp.last.layer[1] = -1
 ifp.last.layer[2] = -1
 ifp.last.prod[1] = 5
 ifp.last.prod[2] = 1
-s.apply.pal.sht[2] = 2019
-s.apply.pal.sht[1] = 2018
+s.apply.pal.sht[2] = 2020
+s.apply.pal.sht[1] = 2019
 ifp.pal.a.shift[2] = 0
 ifp.pal.a.shift[1] = 0
 ifp.pal.y.shift[2] = 0
@@ -3663,8 +3686,9 @@ ifp.pal.z.shift[2] = 0
 x = 23
 x.line.ready[2] = 2301
 xxx = 23
-s.apply.bag[1] = 2020
-s.apply.bag[2] = 2021
-s.apply.layer[1] = 2022
-s.apply.layer[2] = 2023
+s.apply.bag[1] = 2021
+s.apply.bag[2] = 2022
+s.apply.layer[1] = 2023
+s.apply.layer[2] = 2024
+s.prime.test = 2018
 .END

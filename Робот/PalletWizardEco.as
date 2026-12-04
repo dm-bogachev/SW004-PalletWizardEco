@@ -361,7 +361,6 @@ N_INT314    "x.pg.selected[2]"
   cur.layer[.line.no] = ifp.curr.layer[.line.no]
   cur.bag[.line.no] = ifp.curr.bag[.line.no]
   ;
-  CALL calc.points(.line.no)
   CALL pick(.line.no)
   CALL put.pallet(.line.no)
   ;
@@ -543,7 +542,7 @@ N_INT314    "x.pg.selected[2]"
     MC PRIME a.service
   END
   ;
-  IF SIG (s.prime.test) AND NOT SWITCH (REPEAT) AND WHICHTASK ("a.test") <> 1 THEN
+  IF SIG (s.prime.test) AND NOT SWITCH (REPEAT) THEN
     CALL log.pc1 ("a.test program was set to execute")
     MC PRIME a.test
   END
@@ -2944,7 +2943,6 @@ N_INT314    "x.pg.selected[2]"
 	;     5:a.service:F
 	;       .service 
 	;       .service.appro 
-	;       .line.no 
 	;     5:a.test:F
 	;       .line.no 
 	;   Group:Log:6

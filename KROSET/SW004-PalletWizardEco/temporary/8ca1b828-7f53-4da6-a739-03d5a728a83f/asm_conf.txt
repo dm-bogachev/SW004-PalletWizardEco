@@ -1,7 +1,0 @@
-# Assembly configuration file
-# 2026/12/4  22:24:05
-Assembly=0x00000000,0x00,32,,0
-Assembly=0x00000000,0x00,32,,0
-Assembly=0x00000000,0x00,32,,0
-Assembly=0x00000000,0x00,0,,0
-Assembly=0x00000000,0x00,0,,0

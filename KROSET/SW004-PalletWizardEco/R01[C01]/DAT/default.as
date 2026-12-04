@@ -16,7 +16,7 @@
 .NETCONF     0.0.0.0,"",0.0.0.0,0.0.0.0,0.0.0.0,0.0.0.0,""
 .NETCONF2     0.0.0.0,0.0.0.0,0.0.0.0
 .ROBOTDATA1
-ZROBOT.TYPE    44  11   4   1        -901   CP180L-AC01 ( 2026-12-01 16:59 )
+ZROBOT.TYPE    44  11   4   1        -901   CP180L-AC01 ( 2026-12-04 19:29 )
 ZSYSTEM         1   5   1        -106
 ZLINEAR         0   0   0   0   0   0  -1  -1  -1  -1  -1  -1  -1  -1  -1  -1  -1  -1         179
 CONT_CODE     701      -10516
@@ -1503,35 +1503,35 @@ ZSWITCH ZASIDE_BP       ON   -507
 .END
 .OPE_INFO1
 OPEINFO  44 11 6 1  1794471731  ;(26/11/12 17:22:11) CP180L-AC01 
-CONT_TIM  5.1 
-SERV_TIM  1.2 
-MTON_CNT  2 
-ESTP_CNT  0 
-BRKE_CNT  2 
-CON_PWR  0.411 
-SUP_PWR  0.411 
+CONT_TIM  11.8 
+SERV_TIM  7.3 
+MTON_CNT  6 
+ESTP_CNT  1 
+BRKE_CNT  6 
+CON_PWR  0.498 
+SUP_PWR  0.498 
 REG_PWR  0.000 
-MOVE_TJT  0.1 0.1 0.1 0.1 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 
-DIST_DJT  8.334 6.902 5.902 14.965 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 
-DIST_DJT_PLUS  4.129 3.451 2.969 7.514 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 
-OPEINFO TP_BKLIGHT  0 0.7 50000 
-OPEINFO MC  0 2 2000000 0 0 2000000 0 0 2000000 
+MOVE_TJT  0.3 0.4 0.3 0.3 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 
+DIST_DJT  25.228 22.096 18.641 47.892 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 
+DIST_DJT_PLUS  12.538 11.046 9.360 24.010 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 
+OPEINFO TP_BKLIGHT  0 2.0 50000 
+OPEINFO MC  0 5 2000000 0 0 2000000 0 0 2000000 
 OPEINFO PARTS1  0 0 0 0 0 0 0 0 0 0 0 
 OPEINFO PARTS2  0 0 0 0 0 0 0 0 0 0 0 
 OPEINFO PARTS3  0 0 0 0 0 0 0 0 0 0 0 
 M_OPEINFO  44 11 6 1  1794471731  ;(26/11/12 17:22:11) CP180L-AC01 
-M_CONT_TIM  5.1 
-M_SERV_TIM  1.2 
-M_MTON_CNT  2 
-M_ESTP_CNT  0 
-M_BRKE_CNT  2 
-M_CON_PWR  0.411 
-M_SUP_PWR  0.411 
+M_CONT_TIM  11.8 
+M_SERV_TIM  7.3 
+M_MTON_CNT  6 
+M_ESTP_CNT  1 
+M_BRKE_CNT  6 
+M_CON_PWR  0.498 
+M_SUP_PWR  0.498 
 M_REG_PWR  0.000 
-M_MOVE_TJT  0.1 0.1 0.1 0.1 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 
-M_DIST_DJT  8.334 6.902 5.902 14.965 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 
-M_DIST_DJT_PLUS  4.129 3.451 2.969 7.514 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 
-HOUR_MTR  5.1 
+M_MOVE_TJT  0.3 0.4 0.3 0.3 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 
+M_DIST_DJT  25.228 22.096 18.641 47.892 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 
+M_DIST_DJT_PLUS  12.538 11.046 9.360 24.010 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 
+HOUR_MTR  11.8 
 .END
 .SYSDATA
 REG_POINT       0
@@ -2024,9 +2024,9 @@ ARM_WX_NUM            0
 CHECK_SPEED2     10.000    20.000    30.000    40.000    50.000
 FASTCHK_KEYS  ON 
 SYS_BASE          0.000     0.000     0.000     0.000     0.000     0.000
-TOOL              0.000     0.000     0.000     0.000     0.000     0.000
+TOOL              0.000     0.000   350.000     0.000     0.000     0.000
 FTOOL             0.000     0.000     0.000     0.000     0.000     0.000
-DFF             180.000     0.000     0.000     0.000     0.000     0.000     0.000
+DFF             120.000     0.000     0.000   350.000     0.100     0.100     0.100
 SPDUPGEAR         0.000     0.000     0.000     0.000
 JT6GEAR_LOOPCNT         20        10
 JT6GEAR_PARA_P     60.000     1.000
@@ -2328,8 +2328,8 @@ SWITCH CP              ON
 SWITCH CYCLE.STOP      OFF
 SWITCH OX.PREOUT       ON 
 SWITCH PREFETCH.SIGINS OFF
-SWITCH QTOOL           ON 
-SWITCH REP_ONCE        OFF
+SWITCH QTOOL           OFF
+SWITCH REP_ONCE        ON 
 SWITCH REP_ONCE.RPS_LAST OFF
 SWITCH RPS             OFF
 SWITCH STP_ONCE        OFF
@@ -2337,15 +2337,15 @@ SWITCH AFTER.WAIT.TMR  OFF
 SWITCH FLEXCOMP        OFF
 SWITCH MESSAGES        ON 
 SWITCH SCREEN          ON 
-SWITCH AUTOSTART.PC    OFF
+SWITCH AUTOSTART.PC    ON 
 SWITCH AUTOSTART2.PC   OFF
 SWITCH AUTOSTART3.PC   OFF
 SWITCH AUTOSTART4.PC   OFF
 SWITCH AUTOSTART5.PC   OFF
-SWITCH ERRSTART.PC     OFF
+SWITCH ERRSTART.PC     ON 
 SWITCH AUTOSTART.LSQ   OFF
 SWITCH DISPIO_01       OFF
-SWITCH HOLD.STEP       OFF
+SWITCH HOLD.STEP       ON 
 SWITCH WS_COMPOFF      OFF
 SWITCH WS.ZERO         OFF
 SWITCH SLOW_START      OFF
@@ -2376,7 +2376,7 @@ SWITCH CONF_VARIABLE   OFF
 SWITCH AD_CUR_JP_CHK   OFF
 SWITCH SF_OPEN_ERROR   ON 
 SWITCH CVMOVE.NOBREAK  OFF
-SWITCH PROG.DATE       OFF
+SWITCH PROG.DATE       ON 
 SWITCH INSERTSTEP_CURRENT OFF
 SWITCH MODIFYSTEP_CURRENT OFF
 SWITCH INVALID.TPKEY_S OFF
@@ -2411,15 +2411,15 @@ SWITCH LIST_VERTICAL   OFF
 .END
 .CONDITION
 AS_VER       ASE_0103@0X58
-ELOG_NUM              1
+ELOG_NUM              2
 CHK_ONCE      255
 MAN_SPEED     1
 CHK_SPEED     1
 MON_SPEED        10.000
 PRG_ACCEL       100.000
-PRG_SPEED       100.000
+PRG_SPEED        10.000
 PRG_DECEL       100.000
-PRM_SPEED       100.000
+PRM_SPEED        10.000
 PRM_ACCEL       100.000
 PRM_DECEL       100.000
 BLK_SPEED       100.000
@@ -2445,19 +2445,18 @@ CINT_PRG_ACCEL    100.000
 CINT_PRM_DECEL    100.000
 CINT_PRG_DECEL    100.000
 PRG_ACCEL_ORG    100.000
-PRG_SPEED_ORG    100.000
+PRG_SPEED_ORG     10.000
 PRG_DECEL_ORG    100.000
 PRG_JT_ACCEL    100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000
 PRG_JT_DECEL    100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000
 PRM_JT_ACCEL    100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000
 PRM_JT_DECEL    100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000   100.000
-STEP1ENV_CALL_PRGNAME main
-STEP1ENV_PRG_STEP          6
+STEP1ENV_CALL_PRGNAME a.main
+STEP1ENV_PRG_STEP          1
 STEP2ENV0_CALL_PRGNAME autostart.pc
-STEP2ENV0_PRG_STEP         91
-STEP2ENV1_CALL_PRGNAME check_hour
-STEP2ENV1_PRG_STEP         43
-USR_DO1      00000000000000000000101000000000
+STEP2ENV0_PRG_STEP          1
+STEP3ENV_PRG_STEP         39
+USR_DO1      11000000000000000000000000000000
 USR_DO2      00000000000000000000000000000101
 USR_DO3      00000000000000000000000000000000
 USR_DO4      00000000000000000000000000000000
@@ -2487,8 +2486,8 @@ USR_DO27     00000000000000000000000000000000
 USR_DO28     00000000000000000000000000000000
 USR_DO29     00000000000000000000000000000000
 USR_DO30     00000000000000000000000000000000
-USR_INTERNAL 00000000000000000000011000000000
-USR_INTERNAL1 00000000000000000000011000000000
+USR_INTERNAL 00000000000000000000001000000000
+USR_INTERNAL1 00000000000000000000001000000000
 USR_INTERNAL2 00000000000000000000000000000000
 USR_INTERNAL3 00000000000000000000000000000000
 USR_INTERNAL4 00000000000000000000000011110000
@@ -2497,7 +2496,7 @@ USR_INTERNAL6 00000000000000000000000000000000
 USR_INTERNAL7 00000000000000000000111100000000
 USR_INTERNAL8 00000000000001111111111100000000
 USR_INTERNAL9 00000000000000000000000000000000
-USR_INTERNAL10 00000011000000000000000000000000
+USR_INTERNAL10 00000011100000101000000000000000
 USR_INTERNAL11 00000000000000000000000000000000
 USR_INTERNAL12 00000000000000000000000000000000
 USR_INTERNAL13 00000000000000000000000000000000
@@ -2538,19 +2537,19 @@ USR_ADO2_7         0      0      0      0      0      0      0      0      0    
 USR_ADO2_8         0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0
 UCINDENT1          0
 UCLINE1            0
-UCFGCOLOR1        10
-UCBGCOLOR1        15
-UCCHARWINSTR1  Powered by ROBOWIZARD CoLTD\ INFO@ROBOWIZARD.RU\ +7 812 209-11-03\19:11:02 Calculated z.appro for pick: 789.84985\
+UCFGCOLOR1        11
+UCBGCOLOR1        10
+UCCHARWINSTR1 19:58:02 Calculated z.appro for put: 1145.0011\19:58:03 Check if gripper is opened\19:58:03 Pick bag from line: 1\19:58:03 Calculated z.appro for pick: 1145.0011\
 UCINDENT2          0
 UCLINE2            0
-UCFGCOLOR2         0
-UCBGCOLOR2         0
-UCCHARWINSTR2  \ \ \ \
+UCFGCOLOR2        11
+UCBGCOLOR2        10
+UCCHARWINSTR2 19:58:04 Open gripper\19:58:05 Check if gripper is opened\19:58:06 Put bag from line: 1 to layer: 9 bag: 5\19:58:06 Calculated z.appro for put: 1145.0011\
 UCINDENT3          0
 UCLINE3            0
-UCFGCOLOR3         0
-UCBGCOLOR3         0
-UCCHARWINSTR3 19:11:04 Check if gripper is opened\For line 1 - type  0\For line 2 - type  4\ \
+UCFGCOLOR3        11
+UCBGCOLOR3        10
+UCCHARWINSTR3 19:58:08 Check if gripper is opened\19:58:10 Perform safe motion to home position: going up\19:58:10 Perform safe motion to home position: move to home\19:58:10 Open gripper\
 UCINDENT4          0
 UCLINE4            0
 UCFGCOLOR4        11
@@ -2558,14 +2557,14 @@ UCBGCOLOR4        16
 UCCHARWINSTR4   1: Program  1: 58x49.5x11, 30kg, 9x5\  2: Program  2: 54x45x11,   30kg, 9x5\  3: Program  3: 54x45x11,   40kg, 7x5\  4: Program  4: 41x37x11,   25kg, 7x8\
 UCINDENT5          0
 UCLINE5            0
-UCFGCOLOR5         0
-UCBGCOLOR5         0
-UCCHARWINSTR5 Product types:\2: 460x300x120 1200x800  CM POL\3: 580x380x120 1200x1000 SHFB\4: 620x420x120 1200x1000 SHGMN\
+UCFGCOLOR5        11
+UCBGCOLOR5        16
+UCCHARWINSTR5   5: Program  5: 49x40x11,   25kg, 7x8\  6: Program  6: 54x45x11,   25kg, 10x5\  7: Program  7: 41x37x11,   20kg, 8x8\  8: Program  8: 58x49.5x11, 30kg, 12x5\
 UCINDENT6          0
 UCLINE6            0
-UCFGCOLOR6         0
-UCBGCOLOR6         0
-UCCHARWINSTR6 5: 570x370x120 1200x1000 SHGRN\6: 600x380x120 1200x1000 G-5\6: 600x380x120 1200x1000 G-5\7: 580x380x120 1200x1000 50M\
+UCFGCOLOR6        11
+UCBGCOLOR6        16
+UCCHARWINSTR6   9: Program  9: 54x45x11,   30kg, 12x5\ 10: Program 10: 54x45x11,   40kg, 9x5\ 11: Testing\ 12: Empty\
 UCINDENT7          0
 UCLINE7            0
 UCFGCOLOR7        11
@@ -3332,718 +3331,752 @@ GAS_INVSIG8_ON  0 0 0 0
 GAS_INVSIG8_OFF  0 0 0 0
 .END
 .INTER_PANEL_D
-0,8,"prodtype[1]"," PRODUCT"," TYPE - 1",10,4,2,1,-1
-1,8,"prodtype[2]"," PRODUCT"," TYPE - 2",10,4,2,1,-1
-2,9,5,3,7
-5,1,"  HOME","","","",10,15,4,1,2001,0
-6,2,"","RESET","AUTOSTART","PROGRAM",10,4,3,2029,-1
-7,2," RESET "," TYPE ON"," LINE 1","",10,4,15,2012,-1
-8,2," RESET "," TYPE ON"," LINE 2","",10,4,15,2013,-1
-9,9,6,3,7
-13,2,""," PRIME"," SERVICE","",10,4,3,2804,-1
-14,3," CHANGE"," PRODUCT"," LINE - 1"," OK GREEN",10,4,2,0,0,2010,2210,-1
-15,3," CHANGE"," PRODUCT"," LINE - 2"," OK GREEN",10,4,2,0,0,2011,2211,-1
-16,9,3,3,15
-20,2,""," PRIME"," MAIN","",10,4,3,2801,-1
-21,3,"EMPTY PALL","LINE - 1","RESET PALL","GREEN-EMPT",10,4,2,0,0,2016,2014,-1
-22,3,"EMPTY PALL","LINE - 2","RESET PALL","GREEN-EMPT",10,4,2,0,0,2017,2015,-1
-23,9,1,3,7
-27,2,"","TO PAGE 2","","",10,4,15,2802,0
-28,1,"BAG LINE 1","","","",10,15,4,6,1001,0
-29,1,"BAG LINE 2","","","",10,15,4,6,1002,0
-30,4,1,"OPEN/CLOSE","  FINGER","","",10,7,14,0,33,0
-31,1,"FINGER OP","","","",10,15,4,10,1033,0
-32,1,"FINGER CL","","","",10,15,4,10,1034,0
-33,8,"left_h_corr","Left zone ","height cor",10,15,4,1,0
-34,8,"right_h_corr","Right zon ","height cor",10,15,4,1,0
-35,1,"PILS AREA1","","","",10,15,4,2,1003,-1
-36,1,"PILS AREA2","","","",10,15,4,2,1004,-1
-37,4,1,"OPEN/CLOSE","  DECKER","","",10,7,14,0,34,0
-38,1,"DEC OPEN","","","",10,15,4,10,1035,0
-39,1,"DEC CLOSE","","","",10,15,4,10,1036,0
-44,4,1,"  UP/DOWN","  PLATE","","",10,7,14,0,35,0
-45,1,"PRESS UP","","","",10,15,4,10,1037,0
-49,9,1,3,14
-55,2,"","TO PAGE 1","","",10,4,15,2803,0
-56,3,"","POINT a[1]","","",10,4,7,0,0,2900,2920,0
-57,3,"","POINT b[1]","","",10,4,7,0,0,2901,2921,0
-58,3,"","POINT c[1]","","",10,4,7,0,0,2902,2922,0
-59,3,"","POINT o[1]","","",10,4,7,0,0,2903,2923,0
-60,2,"","CREATE FR1","","",10,4,7,2930,0
-61,2,"","RESET FR1","","",10,4,7,2931,0
-62,1," FRM 1 OK ","    ","   ","",10,7,4,10,2934,0
-70,3,"","POINT a[2]","","",10,4,7,0,0,2904,2924,0
-71,3,"","POINT b[2]","","",10,4,7,0,0,2905,2925,0
-72,3,"","POINT c[2]","","",10,4,7,0,0,2906,2926,0
-73,3,"","POINT o[2]","","",10,4,7,0,0,2907,2927,0
-74,2,"","CREATE FR2","","",10,4,7,2932,0
-75,2,"","RESET FR2","","",10,4,7,2933,0
-76,1," FRM 2 OK ","    ","   ","",10,7,4,10,2935,0
-83,10,"","  START","TEACHFRAME","",10,4,7,1,"pcexec 5: teachframes.pc",0
-84,8,"ifp_x[1]"," CORR X"," FRAME 1",10,15,4,2,-1
-85,8,"ifp_x[2]"," CORR X"," FRAME 2",10,15,4,2,-1
-86,8,"h[1]","    H 1","",10,15,3,1,-1
-87,8,"h[2]","    H 2","",10,15,3,1,-1
-88,8,"pattern[1]"," Pattern 1","",10,15,2,1,-1
-89,8,"pattern[2]"," Pattern 2","",10,15,2,1,-1
-91,8,"ifp_y[1]"," CORR Y"," FRAME 1",10,15,4,2,-1
-92,8,"ifp_y[2]"," CORR Y"," FRAME 2",10,15,4,2,-1
-93,8,"l[1]","    L 1","",10,15,3,1,-1
-94,8,"l[2]","    L 2","",10,15,3,1,-1
-95,8,"h_coeff[1]","H coeff 1","",10,15,3,2,-1
-96,8,"h_coeff[2]","H coeff 2","",10,15,3,2,-1
-98,8,"ifp_Z[1]"," CORR Z"," FRAME 1",10,15,4,2,-1
-99,8,"ifp_z[2]"," CORR Z"," FRAME 2",10,15,4,2,-1
-100,8,"w[1]","    W 1","",10,15,3,1,-1
-101,8,"w[2]","    W 2","",10,15,3,1,-1
-102,8,"sx[1]","SX coeff 1","",10,15,3,1,-1
-103,8,"sx[2]","SX coeff 2","",10,15,3,1,-1
-105,8,"y_tool_corr[1]"," CORR Y"," TOOL 1",10,15,4,2,0
-106,8,"y_tool_corr[2]"," CORR Y"," TOOL 2",10,15,4,2,0
-109,2," FORCE "," TYPE L1","","",10,4,15,2041,-1
-110,2," FORCE "," TYPE L2","","",10,4,15,2042,-1
+0,2,"","  SELECT","  PRODUCT","",10,4,3,2003,0
+1,9,7,5,8
+6,10,""," RESET","AUTOSTART","",10,4,6,1,"PCEXECUTE autostart.pc",0
+7,2,"","  LINE 1","  RESET","",10,2,13,2105,0
+8,1,"PAL 1 FREE","","","",10,15,4,10,2311,0
+9,1,"PAL 1 FULL","","","",10,15,4,10,2304,0
+11,2,""," PRIME"," MAIN","",10,4,6,2014,0
+12,2,""," RESET"," MAIN","",9,4,1,2009,-1
+13,2,""," PRIME"," HOME","",10,4,11,2015,0
+14,2,"","  LINE 2","  RESET","",10,2,13,2106,0
+15,1,"PAL 2 FREE","","","",10,15,4,10,2312,0
+16,1,"PAL 2 FULL","","","",10,15,4,10,2305,0
+21,9,8,3,15
+24,2,""," PALLET","CORRECTION","",10,4,3,2006,0
+25,2,"","  CONTROL","","",10,4,3,2002,0
+26,2,"","  LOG","","",10,4,3,2004,0
+27,2,""," DEBUG","","",10,4,3,2005,-1
+28,1," BAG 1 RDY","","","",10,15,4,10,2201,0
+29,1," BAG 2 RDY","","","",10,15,4,10,2202,0
+30,4,2,"FINGERS","CLOSE","OPEN","",10,4,4,34,33,-1
+31,1," FIN L OP","","","",10,15,4,10,2233,0
+32,1," FIN R OP","","","",10,15,4,10,2234,0
+33,1," FIN L CL","","","",10,15,4,10,2235,0
+34,1," FIN R CL","","","",10,15,4,10,2236,0
+35,1,"LINE 1 SAF","","","",10,15,4,10,2203,0
+36,1,"LINE 2 SAF","","","",10,15,4,10,2204,0
+37,4,2,"PLATE","CLOSE","OPEN","",10,4,4,36,35,-1
+38,1,"PLATE L OP","","","",10,15,4,10,2237,0
+39,1,"PLATE R OP","","","",10,15,4,10,2238,0
+40,1,"PLATE L CL","","","",10,15,4,10,2239,0
+41,1,"PLATE R CL","","","",10,15,4,10,2240,0
+42,1,"BAG 1 DEF","","","",10,15,4,10,2211,0
+43,1,"BAG 2 DEF","","","",10,15,4,10,2212,0
+44,4,2,"CLAMP","UP","DOWN","",10,4,4,0,37,-1
+45,1," CLAMP UP","","","",10,15,4,10,2241,0
+46,1,"CLAMP DOWN","","","",10,15,4,10,2242,0
+47,3,"","  LINE 1","  START ","",10,4,14,0,0,2107,2,-1
+48,3,"","  LINE 2","  START ","",10,4,14,0,0,2108,3,-1
+49,2,"","   MAIN","<---------","",10,4,11,2001,0
+50,2,""," DEBUG","","",10,4,3,2005,0
+53,1,"  AIR ON","","","",10,15,4,10,2243,-1
+54,2,"","  LINE 1","   STOP","",10,10,0,2105,-1
+55,2,"","  LINE 2","   STOP","",10,10,0,2106,-1
+56,8,"ifp.prod.no[1]"," LINE 1","PRODUCT NO",10,4,3,1,0
+57,2," LINE 1 "," APPLY"," PRODUCT","",10,6,11,2011,-1
+58,9,4,4,9
+62,10,"","   PREV","   PAGE","",10,4,9,3,"ifp.list.page = ifp.list.page - 1",0
+63,8,"ifp.prod.no[2]"," LINE 2","PRODUCT NO",10,4,3,1,0
+64,2," LINE 2"," APPLY"," PRODUCT","",10,6,11,2012,-1
+65,9,5,4,9
+69,8,"ifp.list.page","","   PAGE",10,15,2,1,0
+72,9,6,4,9
+76,10,"","   NEXT","   PAGE","",10,4,9,2,"ifp.list.page = ifp.list.page + 1",0
+77,2,"","   MAIN","<---------","",10,4,11,2001,0
+78,2,"  UPDATE","  PRODUCT","   LIST","",10,4,3,2013,-1
+79,9,7,5,8
+84,9,1,7,15
+91,9,2,7,15
+98,9,3,7,15
+105,2,"","   MAIN","<---------","",10,4,11,2001,0
+112,4,2,"BAG 1 RDY","OFF","FORCE","",10,4,4,0,2101,0
+113,4,2,"BAG 2 RDY","OFF","FORCE","",10,4,4,0,2102,0
+115,4,2,"FIN L OP","OFF","FORCE","",10,4,4,0,2133,0
+116,4,2,"FIN R OP","OFF","FORCE","",10,4,4,0,2134,0
+117,4,2,"FIN L CL","OFF","FORCE","",10,4,4,0,2135,0
+118,4,2,"FIN R CL","OFF","FORCE","",10,4,4,0,2136,0
+119,4,2,"LINE 1 SAF","OFF","FORCE","",10,4,4,0,2103,0
+120,4,2,"LINE 2 SAF","OFF","FORCE","",10,4,4,0,2104,0
+122,4,2,"PLATE L OP","OFF","FORCE","",10,4,4,0,2137,0
+123,4,2,"PLATE R OP","OFF","FORCE","",10,4,4,0,2138,0
+124,4,2,"PLATE L CL","OFF","FORCE","",10,4,4,0,2139,0
+125,4,2,"PLATE R CL","OFF","FORCE","",10,4,4,0,2140,0
+126,4,2,"BAG 1 DEF","OFF","FORCE","",10,4,4,0,2111,0
+127,4,2,"BAG 2 DEF","OFF","FORCE","",10,4,4,0,2112,0
+128,8,"cur.layer[1]","LINE 1","LAYER",10,8,2,1,-1
+129,8,"cur.bag[1]","LINE 1","BAG",10,8,2,1,-1
+130,4,2,"CLAMP UP","OFF","FORCE","",10,4,4,0,2141,0
+131,4,2,"CLAMP DOWN","OFF","FORCE","",10,4,4,0,2142,0
+132,4,2,"AIR ON","OFF","FORCE","",10,4,4,0,2143,0
+133,2,"","   MAIN","<---------","",10,4,11,2001,0
+134,2,"","  CONTROL","","",10,4,3,2002,0
+135,8,"cur.layer[2]","LINE 2","LAYER",10,8,2,1,-1
+136,8,"cur.bag[2]","LINE 2","BAG",10,8,2,1,-1
+137,2,""," PRIME"," TEACH","",10,4,11,2016,0
+138,2,""," PRIME"," TEST","",10,4,11,2018,0
+139,2,""," PRIME"," SERVICE","",10,4,11,2017,0
+140,8,"line.product.no[1]"," LINE 1","CURRENT NO",10,4,3,1,-1
+144,8,"line.product.no[2]"," LINE 2","CURRENT NO",10,4,3,1,-1
+147,8,"ifp.pal.z.shift[1]","LINE 1 Z","PAL SHIFT",10,6,5,2,0
+148,8,"ifp.pal.x.shift[1]","LINE 1 X","PAL SHIFT",10,6,5,2,0
+149,8,"ifp.pal.a.shift[1]","LINE 1 A","PAL SHIFT",10,6,5,2,0
+151,8,"ifp.pal.z.shift[2]","LINE 2 Z","PAL SHIFT",10,6,5,2,0
+152,8,"ifp.pal.x.shift[2]","LINE 2 X","PAL SHIFT",10,6,5,2,0
+153,8,"ifp.pal.a.shift[2]","LINE 2 A","PAL SHIFT",10,6,5,2,0
+154,8,"ifp.pal.y.shift[1]","LINE 1 Y","PAL SHIFT",10,6,5,2,0
+156,2," APPLY TO"," PALLET","","",10,4,5,2019,0
+158,8,"ifp.pal.y.shift[2]","LINE 2 Y","PAL SHIFT",10,6,5,2,0
+160,2," APPLY TO"," PALLET","","",10,4,5,2020,0
+161,2,"","   MAIN","<---------","",10,4,11,2001,0
+162,2,"","  BAG","CORRECTION","",10,4,3,2007,0
+163,2,""," PICK","CORRECTION","",10,4,3,2008,0
+167,2,""," PRIME"," TEST","",10,4,11,2018,0
+168,8,"line.product.no[1]"," LINE 1","CURRENT NO",10,4,3,1,-1
+169,8,"ifp.curr.layer[1]","LINE 1","SEL LAYER",10,8,2,1,0
+170,8,"ifp.curr.bag[1]","LINE 1","SEL BAG",10,8,2,1,0
+172,8,"line.product.no[2]"," LINE 2","CURRENT NO",10,4,3,1,-1
+173,8,"ifp.curr.layer[2]","LINE 2","SEL LAYER",10,8,2,1,0
+174,8,"ifp.curr.bag[2]","LINE 2","SEL BAG",10,8,2,1,0
+175,8,"ifp.bag.z.shift[1]","LINE 1 Z","BAG SHIFT",10,6,5,2,0
+176,8,"ifp.bag.x.shift[1]","LINE 1 X","BAG SHIFT",10,6,5,2,0
+179,8,"ifp.bag.z.shift[2]","LINE 2 Z","BAG SHIFT",10,6,5,2,0
+180,8,"ifp.bag.x.shift[2]","LINE 2 X","BAG SHIFT",10,6,5,2,0
+182,8,"ifp.bag.y.shift[1]","LINE 1 Y","BAG SHIFT",10,6,5,2,0
+184,2," APPLY TO","SINGLE BAG","","",10,4,5,2021,0
+186,8,"ifp.bag.y.shift[2]","LINE 2 Y","BAG SHIFT",10,6,5,2,0
+188,2," APPLY TO","SINGLE BAG","","",10,4,5,2022,0
+189,2,"","   MAIN","<---------","",10,4,11,2001,0
+190,2,""," PALLET","CORRECTION","",10,4,3,2006,0
+191,2,""," PICK","CORRECTION","",10,4,3,2008,0
+195,2,""," PRIME"," TEST","",10,4,11,2018,0
+196,8,"pick.z.shift[1]","PICK 1","Z SHIFT",10,6,5,2,0
+197,8,"pick.x.shift[1]","PICK 1","X SHIFT",10,6,5,2,0
+201,8,"pick.z.shift[2]","PICK 2","Z SHIFT",10,6,5,2,0
+202,8,"pick.x.shift[2]","PICK 2","X SHIFT",10,6,5,2,0
+203,8,"pick.y.shift[1]","PICK 1","Y SHIFT",10,6,5,2,0
+204,8,"pick.a.shift[1]","PICK 1","A SHIFT",10,6,5,2,0
+208,8,"pick.y.shift[2]","PICK 2","Y SHIFT",10,6,5,2,0
+209,8,"pick.a.shift[2]","PICK 2","A SHIFT",10,6,5,2,0
+217,2,"","   MAIN","<---------","",10,4,11,2001,0
+218,2,""," PALLET","CORRECTION","",10,4,3,2006,0
+219,2,"","  BAG","CORRECTION","",10,4,3,2007,0
+223,2,""," PRIME"," TEST","",10,4,11,2018,0
 .END
 .INTER_PANEL_TITLE
-"",0
-"",0
-"",0
-"",0
-"",0
-"",0
-"",0
-"",0
+"Main",1
+"Control",1
+"Select product",1
+"Log",1
+"Debug",1
+"Pallet correction",1
+"Bag correction",1
+"Pick correction",1
 .END
 .INTER_PANEL_COLOR_D
-182,3,224,244,28,159,252,255,251,255,0,31,2,241,52,219,
+182,3,224,244,28,159,252,255,251,255,0,31,2,241,52,255,
 .END
 .SIG_COMMENT
 .END
-.PROGRAM autostart.pc() #0
-1 ON 2029 GOTO 1
-  CALL setio
-  IF TASK(1002)!=1 THEN
-    PCEXECUTE 2: check_hour,-1
-  END
+.PROGRAM a.home()@26/12/04 19:54 #0
 ;
-  IFPWOVERWRITE 1,1,1,14,9=" Powered by ROBOWIZARD CoLTD"," INFO@ROBOWIZARD.RU"," +7 812 209-11-03"
-  IFPWOVERWRITE 2=" "," "," "," "
-  IFPWOVERWRITE 3,2=$message_1,$message_2
-  IFPWOVERWRITE 5,1="Product types:"
+; Set small speed
+  SPEED 100 MM/S ALWAYS
+  ACCURACY 0.01 ALWAYS
+; Move to home pos
+  HOME
 ;
-; *****
-;
-  WHILE 1==1 DO ;***** LOOP OF CHECK ERROR AND STATUS *****
-;***** CHANGE PRODUCT TUPE *****
-start: IF (SIG(if_change[1]) AND pattern[1]==0) OR (SIG(if_change[2]) AND pattern[2]==0) THEN
-      IF SIG(if_change[1]) THEN
-        .line = 1
-      ELSE
-        .line = 2
-      END
-      IF prodtype[.line]<=0 OR prodtype[.line]>8 THEN
-        IFPWOVERWRITE 3,4="Select product type (1-8)"
-        prodtype[.line] = 0
-        GOTO start
-      END
-      w_old[.line] = w[.line]
-      l_old[.line] = l[.line]
-      prodtype_old[.line] = prodtype[.line]
-      .count_try = 1
-again:
-      SCALL "type_"+$ENCODE(/L2,prodtype[.line])+"("+$ENCODE(/L2,.line)+")"
-      IF w_old[.line]==w[.line] AND l_old[.line]==l[.line] AND prodtype[.line]!=prodtype_old[.line] THEN
-        IF .count_try>=3 GOTO err_mes
-        CASE .line OF
-         VALUE 1:
-          $message_1 = "L and W same. Try again -"+$ENCODE(.count_try)
-          IFPWOVERWRITE 3,2=$message_1
-         VALUE 2:
-          $message_2 = "L and W same. Try again -"+$ENCODE(.count_try)
-          IFPWOVERWRITE 3,3=$message_2
-        END
-        .count_try = .count_try+1
-        TWAIT 2
-        GOTO again
-      END
-      CASE .line OF
-       VALUE 1:
-        $message_1 = "For line 1 - type "+$ENCODE(pattern[1])
-        IFPWOVERWRITE 3,2=$message_1
-       VALUE 2:
-        $message_2 = "For line 2 - type "+$ENCODE(pattern[2])
-        IFPWOVERWRITE 3,3=$message_2
-      END
-      SIGNAL if_line[.line]
-    END
-    WHILE FALSE DO
-err_mes:
-      CASE .line OF
-       VALUE 1:
-        $message_1 = "Change parameters manually"
-        IFPWOVERWRITE 3,2=$message_1
-       VALUE 2:
-        $message_2 = "Change parameters manually"
-        IFPWOVERWRITE 3,3=$message_2
-      END
-    END
-    IF SIG(force_l1) THEN
-      $message_1 = "Forced line 1 - type "+$ENCODE(pattern[1])
-      IFPWOVERWRITE 3,2=$message_1
-      cnt[1] = 1
-      SIGNAL if_line[1]
-    END
-    IF SIG(force_l2) THEN
-      $message_2 = "Forced line 2 - type "+$ENCODE(pattern[2])
-      IFPWOVERWRITE 3,3=$message_2
-      cnt[2] = 1
-      SIGNAL if_line[2]
-    END
-    IF TIMER(10)>=5 THEN
-      IFPWOVERWRITE 3,4=" "
-    END
-    IF SIG(if_reset[1]) AND pattern[1]!=0 THEN
-      pattern[1] = 0
-;prodtupe = 0
-      $message_1 = "For line 1 - type  0"
-      IFPWOVERWRITE 3,2=$message_1
-      SIGNAL -if_line[1]
-      SIGNAL -int_start[1]
-      $green1 = "blink"
-      SWAIT -if_change[1]
-    END
-    IF SIG(if_reset[2]) AND pattern[2]!=0 THEN
-      pattern[2] = 0
-;prodtupe = 0
-      $message_2 = "For line 2 - type  0"
-      IFPWOVERWRITE 3,3=$message_2
-      SIGNAL -if_line[2]
-      SIGNAL -int_start[2]
-      $green2 = "blink"
-      SWAIT -if_change[2]
-    END
-; старт
-    IF (NOT SIG(i_start[1]) AND NOT SIG(i_start[2])) THEN
-      UTIMER @start_tmr = 0
-    END
-    IF SIG(i_start[1]) OR SIG(i_start[2]) THEN
-      IF SIG(i_start[1]) AND SIG(if_line[1]) AND (SIG(ifp_empty[1]) OR pause[1]==TRUE) AND UTIMER(@start_tmr)=>1 THEN
-        SIGNAL int_start[1]
-        pause[1] = FALSE
-        $green1 = "on"
-      END
-      IF SIG(i_start[2]) AND SIG(if_line[2]) AND (SIG(ifp_empty[2]) OR pause[2]==TRUE) AND UTIMER(@start_tmr)=>1 THEN
-        SIGNAL int_start[2]
-        pause[2] = FALSE
-        $green2 = "on"
-      END
-    END
-;Стоп
-    IF (NOT SIG(i_reset[1]) AND NOT SIG(i_reset[2])) THEN
-      UTIMER @reset_tmr = 0
-    END
-    IF SIG(i_reset[1]) OR SIG(i_reset[2]) THEN
-      IF UTIMER(@reset_tmr)<3 AND UTIMER(@reset_tmr)>=0.2 THEN
-        IF SIG(i_reset[1]) AND $green1!="blink" THEN
-          SIGNAL -int_start[1]
-          pause[1] = TRUE
-          $green1 = "off"
-        END
-        IF SIG(i_reset[2]) AND $green2!="blink" THEN
-          SIGNAL -int_start[2]
-          pause[2] = TRUE
-          $green2 = "off"
-        END
-      END
-      IF UTIMER(@reset_tmr)>=5 THEN
-        IF SIG(i_reset[1]) THEN
-          SIGNAL -int_start[1]
-          pause[1] = FALSE
-          $green1 = "blink"
-        ELSE
-          SIGNAL -int_start[2]
-          pause[2] = FALSE
-          $green2 = "blink"
-        END
-      END
-    END
-    SCASE $green1 OF
-     SVALUE "off":
-      SIGNAL -2
-     SVALUE "on":
-      SIGNAL 2
-     SVALUE "blink":
-      IF UTIMER(@green1)<=0.2 THEN
-        PULSE 2,1
-      END
-      IF UTIMER(@green1)=>2 THEN
-        UTIMER @green1 = 0
-      END
-    END
-    SCASE $green2 OF
-     SVALUE "off":
-      SIGNAL -3
-     SVALUE "on":
-      SIGNAL 3
-     SVALUE "blink":
-      IF UTIMER(@green2)<=0.2 THEN
-        PULSE 3,1
-      END
-      IF UTIMER(@green2)=>2 THEN
-        UTIMER @green2 = 0
-      END
-    END
-    IF SIG(2801) AND NOT SWITCH(CS ) THEN
-      MC PRIME main
-    END
-    IF SIG(2804) AND NOT SWITCH(CS ) THEN
-      MC PRIME service
-    END
-    IF NOT SIG(i_perm_line[1]) AND $green1!="blink" THEN
-      SIGNAL -int_start[1]
-      $green1 = "off"
-    END
-    IF NOT SIG(i_perm_line[2]) AND $green2!="blink" THEN
-      SIGNAL -int_start[2]
-      $green2 = "off"
-    END
-;****
-; podtverjdenie pustoy pall 1
-    IF cnt[1]==1 THEN
-      SIGNAL ifp_empty[1]
-    ELSE
-      SIGNAL -ifp_empty[1]
-    END
-; podtverjdenie pustoy pall 2
-    IF cnt[2]==1 THEN
-      SIGNAL ifp_empty[2]
-    ELSE
-      SIGNAL -ifp_empty[2]
-    END
-    IF (NOT SIG(ifp_reset_pall[1]) AND NOT SIG(ifp_reset_pall[2])) THEN
-      UTIMER @res_pall_tmr = 0
-    END
-    IF SIG(ifp_reset_pall[1]) OR SIG(ifp_reset_pall[2]) THEN
-      IF NOT SIG(ifp_empty[1]) AND SIG(ifp_reset_pall[1]) AND UTIMER(@res_pall_tmr)=>5 THEN
-        cnt[1] = 1
-      END
-      IF NOT SIG(ifp_empty[2]) AND SIG(ifp_reset_pall[2]) AND UTIMER(@res_pall_tmr)=>5 THEN
-        cnt[2] = 1
-      END
-    END
-;******
-    SOUT int_perm_line[1] = i_perm_line[1] AND int_start[1] AND if_line[1]
-    SOUT int_perm_line[2] = i_perm_line[2] AND int_start[2] AND if_line[2]
-  END ;***** WHILE END *****
 .END
-.PROGRAM calculation(.ln) #3386849;
-; *******************************************************************
+.PROGRAM a.main()@26/12/04 19:54 #0
 ;
-; Program:      calculation
-; Comment:
-; Author:       Roman Tcekin
+  CALL log("Main program executed")
 ;
-; Date:         3/26/2021
+; Set robot basic parameters
+  WEIGHT 120,0,0,350,0.1,0.1,0.1
+  TOOL tool.gripper
+  CALL safe.home
 ;
-; *******************************************************************
-;
-  WHILE 1==2 DO ;For debug
-    .ln = 1
-    GOTO 1
-    PAUSE
-    .ln = 2
-    GOTO 1
-    PAUSE
-  END
-1 c_cnt = cnt[.ln] ; current counter
-  bag_in_l = bags[.ln]/layers[.ln] ; bags per layer
-  layer = INT(c_cnt/bag_in_l)+1; current layer
-;
-  odd_calc = (c_cnt/bag_in_l) MOD 2
-  IF odd_calc<=1 AND odd_calc>0 THEN
-    odd_layer = TRUE
-  ELSE
-    odd_layer = FALSE
-  END
-  bag_no = c_cnt MOD bag_in_l ; no bag in current layer
-  IF .ln==1 THEN
-    x_corr = l[.ln]
-  ELSE
-    x_corr = 0
-  END
-  IF bag_no==0 THEN
-    bag_no = bag_in_l
-    layer = layer-1
-  END
-  CASE bag_in_l OF
-   VALUE 5:
-    shift_x = ((l[.ln]+w[.ln])-1000)/2
-    IF (l[.ln]*2)>(w[.ln]*3) THEN
-      shift_y = ((l[.ln]*2)-1200)/2
-      gy_2 = (((l[.ln]*2)/3)-w[.ln])*1.5
-      gy_1 = 0
-    ELSE
-      shift_y = ((w[.ln]*3)-1200)/2
-      gy_1 = ((w[.ln]*3)/2-l[.ln])*2
-      gy_2 = 0
-    END
-   VALUE 8:
-    IF (l[.ln]*2)>(w[.ln]*3) THEN
-      shift_x = ((l[.ln]*2)-800)/2
-      gx_2 = (((l[.ln]*2)/3)-w[.ln])*1.5
-      gx_1 = 0
-    ELSE
-      shift_x = ((w[.ln]*3)-800)/2
-      gx_1 = ((w[.ln]*3)/2-l[.ln])*2
-      gx_2 = 0
-    END
-    shift_y = ((l[.ln]*2+w[.ln])-1200)/2
-   VALUE 7:
-    shift_y = ((l[.ln]+w[.ln]*2)-1200)/2
-    IF (l[.ln]*2)>(w[.ln]*3) THEN
-      shift_x = ((l[.ln]*2)-1000)/2
-      gx_2 = (((l[.ln]*2)/3)-w[.ln])*1.5
-      gx_1 = 0
-    ELSE
-      shift_x = ((w[.ln]*3)-1000)/2
-      gx_1 = ((w[.ln]*3)/2-l[.ln])*2
-      gx_2 = 0
-    END
-  END
-  POINT frm_tmp = frm[.ln]+TRANS(-shift_x+ifp_x[.ln],-shift_y+ifp_y[.ln],ifp_z[.ln],0,0,0)
-  height_calc = (h[.ln]*layer*zc[.ln])*h_coeff[.ln]; 0.9
-  BREAK
-  IF odd_layer==TRUE THEN
-    IF bag_in_l==5 THEN  ; pattern 5 bag in layers
-      CASE bag_no OF
-       VALUE 1:
-        POINT put = frm_tmp+TRANS(l[.ln]+w[.ln]/2+sx[.ln],l[.ln],h[.ln]*(layer-1)*zc[.ln])
-       VALUE 2:
-        POINT put = frm_tmp+TRANS(l[.ln]+w[.ln]/2+sx[.ln],l[.ln]*2+gy_1,height_calc)
-       VALUE 3:
-        POINT put = frm_tmp+TRANS(x_corr,0.5*w[.ln],height_calc,rotz[.ln])
-       VALUE 4:
-        POINT put = frm_tmp+TRANS(x_corr,w[.ln]*2.5+1.7*gy_2,height_calc,rotz[.ln])
-       VALUE 5:
-        POINT put = frm_tmp+TRANS(x_corr,w[.ln]*1.5+gy_2,height_calc,rotz[.ln])
-      END
-    END
-    IF bag_in_l==8 THEN ;pattern 8 bag in layer
-      CASE bag_no OF
-       VALUE 1:
-        POINT put = frm_tmp+TRANS(x_corr,w[.ln]/2+l[.ln]*2+sy[.ln],h[.ln]*(layer-1)*zc[.ln],rotz[.ln])
-       VALUE 2:
-        POINT put = frm_tmp+TRANS(x_corr+l[.ln]+gx_1,w[.ln]/2+l[.ln]*2+sy[.ln],h[.ln]*(layer-1)*zc[.ln],rotz[.ln])
-       VALUE 3:
-        POINT put = frm_tmp+TRANS(w[.ln]*0.5,l[.ln]*2,h[.ln]*(layer-1)*zc[.ln])
-       VALUE 4:
-        POINT put = frm_tmp+TRANS(w[.ln]*2.5+2*gx_2,l[.ln]*2,h[.ln]*(layer-1)*zc[.ln])
-       VALUE 5:
-        POINT put = frm_tmp+TRANS(w[.ln]*1.5+gx_2,l[.ln]*2,height_calc)
-       VALUE 6:
-        POINT put = frm_tmp+TRANS(w[.ln]*0.5,l[.ln],h[.ln]*(layer-1)*zc[.ln])
-       VALUE 7:
-        POINT put = frm_tmp+TRANS(w[.ln]*2.5+2*gx_2,l[.ln],h[.ln]*(layer-1)*zc[.ln])
-       VALUE 8:
-        POINT put = frm_tmp+TRANS(w[.ln]*1.5+gx_2,l[.ln],height_calc)
-      END
-    END
-    IF bag_in_l==7 THEN
-      CASE bag_no OF
-       VALUE 1:
-        POINT put = frm_tmp+TRANS(w[.ln]*0.5,l[.ln],h[.ln]*(layer-1)*zc[.ln])
-       VALUE 2:
-        POINT put = frm_tmp+TRANS(w[.ln]*2.5+2*gx_2,l[.ln],h[.ln]*(layer-1)*zc[.ln])
-       VALUE 3:
-        POINT put = frm_tmp+TRANS(w[.ln]*1.5+gx_2,l[.ln],height_calc)
-       VALUE 4:
-        POINT put = frm_tmp+TRANS(x_corr,l[.ln]+(w[.ln]*1.5),h[.ln]*(layer-1)*zc[.ln],rotz[.ln])
-       VALUE 5:
-        POINT put = frm_tmp+TRANS(x_corr+l[.ln]+gx_1,l[.ln]+(w[.ln]*1.5),height_calc,rotz[.ln])
-       VALUE 6:
-        POINT put = frm_tmp+TRANS(x_corr,l[.ln]+(w[.ln]*0.5),height_calc,rotz[.ln])
-       VALUE 7:
-        POINT put = frm_tmp+TRANS(x_corr+l[.ln]+gx_1,l[.ln]+(w[.ln]*0.5),height_calc,rotz[.ln])
-      END
-    END
-  ELSE
-    IF bag_in_l==5 THEN  ; pattern 5 bag in layers
-      CASE bag_no OF
-       VALUE 1:
-        POINT put = frm_tmp+TRANS((w[.ln]/2)+sx[.ln],l[.ln],h[.ln]*(layer-1)*zc[.ln])
-       VALUE 2:
-        POINT put = frm_tmp+TRANS((w[.ln]/2)+sx[.ln],l[.ln]*2+gy_1,height_calc)
-       VALUE 3:
-        POINT put = frm_tmp+TRANS(w[.ln]+x_corr,w[.ln]*0.5,height_calc,rotz[.ln])
-       VALUE 4:
-        POINT put = frm_tmp+TRANS(w[.ln]+x_corr,w[.ln]*2.5+1.7*gy_2,height_calc,rotz[.ln])
-       VALUE 5:
-        POINT put = frm_tmp+TRANS(w[.ln]+x_corr,w[.ln]*1.5+gy_2,height_calc,rotz[.ln])
-      END
-    END
-    IF bag_in_l==8 THEN  ;pattern 8 bag in layer
-      CASE bag_no OF
-       VALUE 1:
-        POINT put = frm_tmp+TRANS(x_corr,w[.ln]/2+sy[.ln],h[.ln]*(layer-1)*zc[.ln],rotz[.ln])
-       VALUE 2:
-        POINT put = frm_tmp+TRANS(x_corr+l[.ln]+gx_1,w[.ln]/2+sy[.ln],height_calc,rotz[.ln])
-       VALUE 3:
-        POINT put = frm_tmp+TRANS(w[.ln]*0.5,w[.ln]+l[.ln]+gy,height_calc)
-       VALUE 4:
-        POINT put = frm_tmp+TRANS(w[.ln]*2.5+2*gx_2,w[.ln]+l[.ln]+gy,height_calc)
-       VALUE 5:
-        POINT put = frm_tmp+TRANS(w[.ln]*1.5+gx_2,w[.ln]+l[.ln]+gy,height_calc)
-       VALUE 6:
-        POINT put = frm_tmp+TRANS(w[.ln]*0.5,w[.ln]+(l[.ln]+gy)*2,height_calc)
-       VALUE 7:
-        POINT put = frm_tmp+TRANS(w[.ln]*2.5+2*gx_2,w[.ln]+(l[.ln]+gy)*2,height_calc)
-       VALUE 8:
-        POINT put = frm_tmp+TRANS(w[.ln]*1.5+gx_2,w[.ln]+(l[.ln]+gy)*2,height_calc)
-      END
-    END
-    IF bag_in_l==7 THEN
-      CASE bag_no OF
-       VALUE 1:
-        POINT put = frm_tmp+TRANS(w[.ln]*0.5,l[.ln]+w[.ln]*2,h[.ln]*(layer-1)*zc[.ln])
-       VALUE 2:
-        POINT put = frm_tmp+TRANS(w[.ln]*2.5+2*gx_2,l[.ln]+w[.ln]*2,h[.ln]*(layer-1)*zc[.ln])
-       VALUE 3:
-        POINT put = frm_tmp+TRANS(w[.ln]*1.5+gx_2,l[.ln]+w[.ln]*2,height_calc)
-       VALUE 4:
-        POINT put = frm_tmp+TRANS(x_corr,w[.ln]*0.5,h[.ln]*(layer-1)*zc[.ln],rotz[.ln])
-       VALUE 5:
-        POINT put = frm_tmp+TRANS(x_corr+l[.ln]+gx_1,w[.ln]*0.5,height_calc,rotz[.ln])
-       VALUE 6:
-        POINT put = frm_tmp+TRANS(x_corr,w[.ln]*1.5,height_calc,rotz[.ln])
-       VALUE 7:
-        POINT put = frm_tmp+TRANS(x_corr+l[.ln]+gx_1,w[.ln]*1.5,height_calc,rotz[.ln])
-      END
-    END
-  END
-;
-  IF .ln==1 THEN
-    .height_corr = -left_h_corr
-  ELSE
-    .height_corr = -right_h_corr
-  END
-;
-  POINT put = put+TRANS(0,-y_tool_corr[.ln],.height_corr)
-  POINT pick = pick_point[.ln]
-  DECOMPOSE put[1] = put
-  DECOMPOSE pic[1] = pick
-  IF DZ(put)<DZ(pick) THEN
-    POINT put_z = TRANS(put[1],put[2],pic[3]+500,put[4],put[5],put[6])
-    POINT pick_z = TRANS(pic[1],pic[2],pic[3]+500,pic[4],pic[5],pic[6])
-  ELSE
-    POINT put_z = TRANS(put[1],put[2],put[3]+500,put[4],put[5],put[6])
-    POINT pick_z = TRANS(pic[1],pic[2],put[3]+500,pic[4],pic[5],pic[6])
-  END
-.END
-.PROGRAM check_hour() #319795006
-; *******************************************************************
-;
-; Program:      check_hour
-; Comment:
-; Author:       Roman Tcekin
-;
-; Date:         4/15/2021
-;
-; *******************************************************************
+  SIGNAL -x.defect.put[1],-x.defect.put[2]
 ;
   WHILE TRUE DO
-    TWAIT 0.15
-    IF SIG(2960) THEN
-      prev_mnt = OPEINFO(1)
-      SIGNAL -2960
-      IFPWPRINT 1,1,1,14,9=" Powered by ROBOWIZARD CoLTD"," INFO@ROBOWIZARD.RU"," +7 812 209-11-03"
-    END
-    IF OPEINFO(1)>=prev_mnt+5000 THEN
-      IF TIMER(9)<2 THEN
-        IFPWOVERWRITE 1,1,1,14,9=" Powered by ROBOWIZARD CoLTD"," INFO@ROBOWIZARD.RU"," +7 812 209-11-03","NEED MAINTENANCE.PLEASE CONTACT!"
-      END
-      IF TIMER(9)=>2 THEN
-        IFPWOVERWRITE 1,1,1,2,9=" Powered by ROBOWIZARD CoLTD"," INFO@ROBOWIZARD.RU"," +7 812 209-11-03","NEED MAINTENANCE.PLEASE CONTACT!"
-      END
-      IF TIMER(9)=>4 THEN
-        TIMER 9 = 0
+    FOR .i = 1 TO 2
+      IF SIG(x.pick.ready[.i]) THEN
+;CALL calc.points(.i)
+        CALL pick(.i)
+        IF NOT SIG(x.defect.put[.i]) THEN
+          CALL put.pallet(.i)
+        ELSE
+          SIGNAL -x.defect.put[.i]
+          CALL put.defect(.i)
+        END
       END
     END
-    IF UTIMER(@type_list)<5 THEN
-      IFPWOVERWRITE 5,2="1: 445x305x120 1200x800  CM1"
-      IFPWOVERWRITE 5,3="2: 460x300x120 1200x800  CM POL"
-      IFPWOVERWRITE 5,4="3: 580x380x120 1200x1000 SHFB"
-      IFPWOVERWRITE 6,1="4: 620x420x120 1200x1000 SHGMN"
-      IFPWOVERWRITE 6,2="5: 570x370x120 1200x1000 SHGRN"
-      IFPWOVERWRITE 6,3="6: 600x380x120 1200x1000 G-5"
-      IFPWOVERWRITE 6,4="7: 580x380x120 1200x1000 50M"
-    END
-    IF UTIMER(@type_list)=>5 THEN
-      IFPWOVERWRITE 5,2="2: 460x300x120 1200x800  CM POL"
-      IFPWOVERWRITE 5,3="3: 580x380x120 1200x1000 SHFB"
-      IFPWOVERWRITE 5,4="4: 620x420x120 1200x1000 SHGMN"
-      IFPWOVERWRITE 6,1="5: 570x370x120 1200x1000 SHGRN"
-      IFPWOVERWRITE 6,2="6: 600x380x120 1200x1000 G-5"
-      IFPWOVERWRITE 6,3="7: 580x380x120 1200x1000 50M"
-      IFPWOVERWRITE 6,4="8: 500x330x120 1200x1000 GP POL"
-    END
-    IF UTIMER(@type_list)=>10 THEN
-      UTIMER @type_list = 0
+    IF SIG(x.move.to.home) THEN
+      BREAK
+      CALL safe.home
     END
   END
 .END
-.PROGRAM close_grip() #50431
-  CLOSEI 2
-  TWAIT 0.5
-  CLOSEI 1
-  CLOSEI 3
-  RETURN
+.PROGRAM a.service()@26/12/04 19:54 #0
+;
+  SPEED 20 ALWAYS
+  ACCURACY 1 ALWAYS
+;
+  POINT .service = #put[1]
+  POINT .service.appro = SHIFT(.service BY 0,0,400)
+;
+  JMOVE .service.appro
+;
 .END
-.PROGRAM comment___() #0; Comments for IDE. Do not use.
+.PROGRAM a.teach()@26/12/04 19:54 #0
+;
+; CALL STEP 10 TO LINE 1 STEP 18 TO LINE 2
+; CALL STEP 26 TO DEFECT
+;
+  SPEED 20 ALWAYS
+  ACCURACY 1 ALWAYS
+;
+  HOME
+;
+  LAPPRO #pick[1],400
+  LMOVE #pick[1]; *** TEACH POINT ***
+  LAPPRO #pick[1],400
+;
+  LAPPRO #put[1],800
+  LMOVE #put[1]; *** TEACH POINT ***
+  LAPPRO #put[1],800
+;
+  LAPPRO #pick[2],400
+  LMOVE #pick[2]; *** TEACH POINT ***
+  LAPPRO #pick[2],400
+;
+  LAPPRO #put[2],800
+  LMOVE #put[2]; *** TEACH POINT ***
+  LAPPRO #put[2],800
+;
+  LAPPRO #put.defect,800
+  LMOVE #put.defect; *** TEACH POINT ***
+  LAPPRO #put.defect,800
+;
+.END
+.PROGRAM a.test()@26/12/04 19:54 #0
+  IF FALSE THEN
+    .line.no = 1
+  ELSE
+    .line.no = 2
+  END
+  cur.layer[.line.no] = ifp.curr.layer[.line.no]
+  cur.bag[.line.no] = ifp.curr.bag[.line.no]
+;
+  CALL calc.points(.line.no)
+  CALL pick(.line.no)
+  CALL put.pallet(.line.no)
+;
+.END
+.PROGRAM a.transport()@26/12/04 19:54 #0
+;
+; Set small speed
+  SPEED 100 MM/S ALWAYS
+  ACCURACY 0.01 ALWAYS
+; Move to home and home standby pos
+  JMOVE #transport
+;
+.END
+.PROGRAM autostart.pc()@26/12/04 19:54 #0
+;
+  CALL initialize.pc
+;
+  WHILE TRUE DO
+;
+    CALL ifp.pc
+;
+    IF TASK(6002)<>1 THEN
+      MC NUMEXECUTE
+      TWAIT 0.5
+    END
+  END
+;
+.END
+.PROGRAM calc.points(.line.no)@26/12/04 19:54 #2
+;
+  CALL log.pc1("Calculating points for line"+$ENCODE(.line.no))
+;
+  FOR .layer = 1 TO w.max.layers[.line.no]
+    FOR .bag = 1 TO w.layer.bags[.line.no,.layer]
+; Get temporary point from DB
+      POINT .temp = pb[.layer,.bag]
+      POINT .temp.ang = .temp
+; Get coordinates array
+      DECOMPOSE .c[1] = .temp
+;
+      POINT/OAT .temp = NULL
+      POINT .temp = .temp+TRANS(w.pallet.x.shif[.line.no],w.pallet.y.shif[.line.no])
+      POINT/Z .temp = TRANS(0,0,-.c[3])
+      POINT/OAT .temp = .temp.ang
+      POINT put.base[.line.no,.layer,.bag] = .temp
+    END
+  END
+;
+.END
+.PROGRAM ciner(.$var.name,.var,.default)@26/12/04 19:54 #53
+;
+  IF NOT EXISTREAL(.$var.name) THEN
+    CALL log.pc1("Variable "+.$var.name+" is not exist. Default:"+$ENCODE(.default))
+    .var = .default
+  END
+;
+.END
+.PROGRAM comment___()@26/12/04 19:54 #0; Comments for IDE. Do not use.
 ; @@@ PROJECT @@@
 ; @@@ PROJECTNAME @@@
-; cp180L_gipsobeton_270723
+; PalletWizardEco
 ; @@@ HISTORY @@@
 ; @@@ INSPECTION @@@
+; z.line.blink[1]
+; do.teach
+; s.apply.bag[1]
+; $log.entry[256]
 ; @@@ CONNECTION @@@
 ; KROSET R01
 ; 127.0.0.1
 ; 9105
 ; @@@ PROGRAM @@@
-;   0:calculation:F
-;     .ln 
-;     .height_corr 
-;   0:check_hour:F
-;   0:close_grip:F
-;   0:go_home:F
-;   0:gripper_test:F
-;   0:main:F
-;   0:move_safe:F
-;   0:new_bag:F
-;   0:open_grip:F
-;   0:service:F
-;   0:setio:F
-;   0:setreal:F
-;   0:teach_pick:F
-;   0:type_1:F
-;   0:type_2:F
-;   0:type_3:F
-;   0:type_4:F
-;   0:type_5:F
-;   0:type_6:F
-;   0:type_7:F
-;   0:type_8:F
+;   Group:MotionTesting:1
+;     1:t.put.defect:F
+;       .line.no 
+;       .pick 
+;       .put 
+;       .pick.z 
+;       .put.appro 
+;       .drop.appro 
+;       .put.depart 
+;     1:t.put.pallet:F
+;       .line.no 
+;       .layer 
+;       .bag 
+;       .t.shift 
+;       .pick 
+;       .put.base 
+;       .put 
+;       .pick.z 
+;       .put.z 
+;       .z.appro 
+;       .put.appro 
+;       .drop.appro 
+;       .put.depart 
+;       .c 
+;     1:t.pick:F
+;       .line.no 
+;       .layer 
+;       .bag 
+;       .pick 
+;       .pick.z 
+;       .put.z 
+;       .z.appro 
+;       .pick.appro 
+;       .clamp.appro 
+;       .pick.depart 
+;   Group:ProductData:2
+;     2:product1:F
+;       .l 
+;       .w 
+;       .h 
+;       .g1 
+;       .g2 
+;       .g3 
+;     2:product2:F
+;       .l 
+;       .w 
+;       .h 
+;       .g1 
+;       .g2 
+;       .g3 
+;     2:product3:F
+;       .l 
+;       .w 
+;       .h 
+;       .g1 
+;       .g2 
+;       .g3 
+;     2:product4:F
+;       .l 
+;       .w 
+;       .h 
+;       .g1 
+;       .d1 
+;       .g2 
+;       .d2 
+;     2:product5:F
+;       .l 
+;       .w 
+;       .h 
+;       .g1 
+;       .d1 
+;       .g2 
+;       .d2 
+;     2:product6:F
+;       .l 
+;       .w 
+;       .h 
+;       .g1 
+;       .g2 
+;       .g3 
+;     2:product7:F
+;       .l 
+;       .w 
+;       .h 
+;       .g1 
+;       .d1 
+;       .g2 
+;       .d2 
+;     2:product8:F
+;       .l 
+;       .w 
+;       .h 
+;       .g1 
+;       .g2 
+;       .g3 
+;     2:product9:F
+;       .l 
+;       .w 
+;       .h 
+;       .g1 
+;       .g2 
+;       .g3 
+;     2:product10:F
+;       .l 
+;       .w 
+;       .h 
+;       .g1 
+;       .g2 
+;       .g3 
+;     2:product.demo:F
+;       .l 
+;       .w 
+;       .h 
+;       .g1 
+;       .d1 
+;       .g2 
+;       .d2 
+;     2:product11:F
+;       .l 
+;       .w 
+;       .h 
+;       .g1 
+;       .g2 
+;       .g3 
+;   Group:Motion:3
+;     3:pick:F
+;       .line.no 
+;       .layer 
+;       .bag 
+;       .pick 
+;       .put.base 
+;       .put 
+;       .pick.z 
+;       .put.z 
+;       .z.appro 
+;       .pick.appro 
+;       .pick.depart 
+;     3:put.pallet:F
+;       .line.no 
+;       .product 
+;       .layer 
+;       .bag 
+;       .t.shift 
+;       .$prod 
+;       .$line 
+;       .$layer 
+;       .$bag 
+;       .$no 
+;       .$l 
+;       .$b 
+;       .$temp 
+;       .pick 
+;       .put.base 
+;       .$var 
+;       .put 
+;       .pick.z 
+;       .put.z 
+;       .z.appro 
+;       .put.appro 
+;       .pick.appro 
+;       .put.depart 
+;     3:put.defect:F
+;       .line.no 
+;       .pick 
+;       .put 
+;       .pick.z 
+;       .put.appro 
+;       .put.depart 
+;   Group:Gripper:4
+;     4:grip.release:F
+;     4:grip.check.open:F
+;   Group:Auxilary:5
+;     5:a.home:F
+;     5:a.transport:F
+;     5:safe.home:F
+;       .pose 
+;     5:ciner:F
+;       .$var.name 
+;       .var 
+;       .default 
+;     5:pallet.reset:F
+;       .line.no 
+;     5:a.teach:F
+;     5:a.service:F
+;       .service 
+;       .service.appro 
+;       .line.no 
+;     5:a.test:F
+;       .line.no 
+;   Group:Log:6
+;     6:log:F
+;       .$msg 
+;       .i 
+;       .$tmp 
+;     6:log.init:F
+;       .$tmp1 
+;       .$tmp2 
+;       .i 
+;     6:log.pc1:F
+;       .$msg 
+;       .i 
+;       .$tmp 
+;     6:log.clear:F
+;       .i 
+;   0:a.main:F
+;     .i 
+;   0:pg0:F
+;   Group:Product:7
+;     7:load.products:B
+;       .product.count 
+;       .$temp 
+;       .i 
+;       .$pg.name 
+;     7:disp.product:B
+;       .product.window 
+;       .row 
+;       .col 
+;       .i 
+;       .$i 
+;       .$line 
+;     7:set.product:B
+;       .line.no 
+;     7:load.prod.data:B
+;       .line.no 
+;       .$pg.name 
+;       .i 
+;     7:calc.points:B
+;       .line.no 
+;       .layer 
+;       .bag 
+;       .temp 
+;       .temp.ang 
+;       .c 
+;     7:disp.list:B
+;       .i 
+;       .text.color 
+;       .window.no 
+;       .line.no 
+;       .column.no 
+;       .bg.color 
+;       .id 
+;       .$id 
+;       .$tmp 
+;       .$text 
+;   Group:Background:8
+;     8:ifp.pc:B
+;       .line 
+;       .c 
+;     8:proc.correct.pc:B
+;       .line 
+;       .product 
+;       .layer 
+;       .bag 
+;       .$line 
+;       .$prod 
+;       .$layer 
+;       .$bag 
+;       .prod.chg 
+;       .prod.exist 
+;       .layer.chg 
+;       .bag.chg 
+;       .load.data 
+;       .$var 
+;       .c 
+;       .temp 
+;   Group:Initialization:9
+;     9:initialize.pc:B
+;     9:set.io.pc:B
+;     9:set.switches.pc:B
+;     9:disp.info.pc:B
+;       .$cont.name 
+;       .$robot.name 
+;       .robot.sn 
+;       .cont.sn 
+;       .$robot.str 
+;       .$cont.str 
+;     9:set.vars.pc:B
 ;   0:autostart.pc:B
-;   0:teachframes.pc:B
+;   0:numpg:N
 ; @@@ TRANS @@@
-; a[] 
-; b[] 
-; c[] 
-; frm[] 
-; frm_tmp 
-; o[] 
-; pick 
-; pick_point[] 
-; pick_z 
-; put 
-; put_z 
-; safeup 
-; zsafe 
+; bp[] 
+; pb[] 
+; put.base[] 
+; pallet.shift[] 
 ; @@@ JOINTS @@@
-; #service 
+; #pick[] 
+; #transport Robot transport position
+; #put.defect 
+; #put[] 
 ; @@@ REALS @@@
-; bag_in_l 
-; bag_no 
-; bags[] 
-; c_cnt 
-; cnt[] 
-; force_l1 
-; force_l2 
-; gx 
-; gx_1 
-; gx_2 
-; gy 
-; gy_1 
-; gy_2 
-; h[] 
-; h_coeff[] 
-; height[] 
-; height_calc 
-; i_bag[] 
-; i_clamp_up 
-; i_dec_close 
-; i_dec_open 
-; i_fin_close 
-; i_fin_open 
-; i_perm_line[] 
-; i_reset[] 
-; i_start[] 
-; if_change[] 
-; if_line[] 
-; if_reset[] 
-; ifp_empty[] 
-; ifp_reset_pall[] 
-; ifp_x[] 
-; ifp_y[] 
-; ifp_z[] 
-; in_home 
-; int_pall_full[] 
-; int_perm_line[] 
-; int_start[] 
-; int_stop 
-; l[] 
-; l_old[] 
-; layer 
-; layers[] 
-; left_h_corr 
-; length[] 
-; o_clamp_up 
-; o_dec_close 
-; o_dec_open 
-; o_fin_close 
-; o_fin_open 
-; o_green_1 
-; o_green_2 
-; o_teach 
-; odd_calc 
-; odd_layer 
-; pattern[] 
-; pause[] 
-; pic[] 
-; prev_mnt 
-; prodtype[] 
-; prodtype_old[] 
-; put[] 
-; reset_pall[] 
-; right_h_corr 
-; rotz[] 
-; shift_x 
-; shift_y 
-; sx[] 
-; sy[] 
-; time_c 
-; tmp1 
-; tmp2 
-; tmp3 
-; tmp4 
-; w[] 
-; w_old[] 
-; width[] 
-; x_corr 
-; y_tool_corr[] 
-; zc[] 
+; log.max.count 
+; color.black 
+; color.green 
+; color.white 
+; ifp.prod.no[] 
+; max.product.cnt 
+; pick.appro[] 
+; put.appro[] 
+; bag.height 
+; bag.length 
+; bag.weight 
+; bag.width 
+; cur.bag[] 
+; cur.layer[] 
+; ifp.last.page 
+; ifp.list.page 
+; layer.bags[] 
+; line.product.no[] 
+; max.layers 
+; pallet.height 
+; pallet.length 
+; pallet.width 
+; color.pink 
+; color.yellow 
+; pick.shift[] 
+; w.bag.height[] 
+; w.bag.length[] 
+; w.bag.weight[] 
+; w.bag.width[] 
+; w.layer.bags[] 
+; w.max.layers[] 
+; w.pallet.height[] 
+; w.pallet.length[] 
+; w.pallet.width[] 
+; pallet.x.shift 
+; pallet.y.shift 
+; clamp.appro[] 
+; drop.appro[] 
+; drop.appro.def 
+; w.pallet.x.shif[] 
+; w.pallet.y.shif[] 
+; ifp.last.bag[] 
+; ifp.last.layer[] 
+; ifp.last.prod[] 
+; ifp.pal.a.shift[] 
+; ifp.pal.y.shift[] 
+; ifp.pal.x.shift[] 
+; x.line.ready[] 
+; x.pal.free[] 
+; x.start[] 
+; ifp.pal.z.shift[] 
 ; @@@ STRINGS @@@
-; $green1 
+; $log.entry[] 
 ; $green2 
+; $green1 
 ; $message_1 
 ; $message_2 
+; $product.name 
+; $product.names[] 
 ; @@@ INTEGER @@@
-; @green1 
-; @green2 
-; @gripper_test 
-; @res_pall_tmr 
-; @reset_tmr 
-; @start_tmr 
-; @type_list 
 ; @@@ SIGNALS @@@
+; di.ifp.page[] Interface panel change screen
+; di.cs 
+; di.error 
+; di.motor 
+; do.cs 
+; do.error 
+; do.home 
+; do.motor 
+; do.teach 
+; i.air.on 
+; i.bag.defect[] 
+; i.bag.ready[] 
+; i.btn.start[] 
+; i.btn.stop[] 
+; i.clamp.down 
+; i.clamp.up 
+; i.fin.l.closed 
+; i.fin.l.opened 
+; i.fin.r.closed 
+; i.fin.r.opened 
+; i.line.safe[] 
+; i.plt.l.closed 
+; i.plt.l.opened 
+; i.plt.r.closed 
+; i.plt.r.opened 
+; o.clamp.down 
+; o.plate.open 
+; o.plate.close 
+; o.lamp.green[] 
+; o.fingers.open 
+; o.fingers.close 
+; s.apply.product[] 
+; s.upd.prod.list 
+; s.clamp.down 
+; s.btn.stop[] 
+; s.btn.start[] 
+; s.air.on 
+; s.bag.defect[] 
+; s.bag.ready[] 
+; s.fin.l.closed 
+; s.clamp.up 
+; s.fin.r.closed 
+; s.fin.l.opened 
+; s.plt.l.closed 
+; s.line.safe[] 
+; s.plt.r.closed 
+; s.plt.l.opened 
+; s.prime.service 
+; s.prime.main 
+; s.prime.home 
+; s.plt.r.opened 
+; s.fin.r.opened 
+; x.line.started[] 
+; z.line.blink[] 
+; s.prime.teach 
+; x.air.on 
+; x.bag.defect[] 
+; x.bag.ready[] 
+; x.btn.start[] 
+; x.btn.stop[] 
+; x.clamp.down 
+; x.clamp.up 
+; x.fin.l.closed 
+; x.fin.l.opened 
+; x.fin.r.closed 
+; x.fin.r.opened 
+; x.line.safe[] 
+; x.plt.l.closed 
+; x.plt.l.opened 
+; x.plt.r.closed 
+; x.plt.r.opened 
+; x.pallet.full[] 
+; x.pick.ready[] 
+; x.stop[] 
+; x.defect.put[] 
+; z.reset.tmr[] 
+; x.move.to.home 
+; x.pallet.free[] 
+; di.reset.main 
+; x.pg.selected[] 
+; s.apply.pal.sht[] 
+; s.apply.bag[] 
+; s.apply.layer[] 
+; s.prime.test 
 ; @@@ TOOLS @@@
 ; @@@ BASE @@@
 ; @@@ FRAME @@@
@@ -4055,798 +4088,3408 @@ err_mes:
 ; SIGNAME: sig1 sig2 sig3 sig4
 ; SIGDIM: % % % %
 .END
-.PROGRAM go_home() #54550
-  BREAK
-  IF DZ(HERE)<(DZ(zsafe)-50) THEN
-    CALL move_safe
-    CALL close_grip
-  END
-  HOME
-  IFPWOVERWRITE 2,3=" "
-  RETURN
+.PROGRAM disp.info.pc(.$cont.name)@26/12/04 19:54 #2
+;
+  .$robot.name = $SYSDATA(ZROB.NAME)
+  .robot.sn = SYSDATA(ZROB.MGFNO)
+  .cont.sn = SYSDATA(CONT.NO)
+  .$robot.str = "Robot: "+.$robot.name+" S/N: C"+$ENCODE(/L,.robot.sn)
+  .$cont.str = "Controller: "+.$cont.name+" S/N: C"+$ENCODE(/L,.cont.sn)
+  IFPWPRINT 8,1,1,5,10=.$robot.str,.$cont.str," ","Powered by Robowizard Co.Ltd."
+;
 .END
-.PROGRAM gripper_test() #0
-; *******************************************************************
+.PROGRAM disp.list()@26/12/04 19:54 #2
 ;
-; Program:      gripper_test
-; Comment:
-; Author:       Roman Tcekin
+  ifp.list.page = MAXVAL(ifp.list.page,1)
+  ifp.list.page = MINVAL(ifp.list.page,22)
 ;
-; Date:         4/19/2021
+  FOR .i = 1 TO 12
+    .text.color = color.black
+    .window.no = INT((.i-1)/4)+4
+    .line.no = (.i-1) MOD 4+1
+    .column.no = 1
+    .bg.color = color.white
 ;
-; *******************************************************************
+    .id = (ifp.list.page-1)*12+.i
+    .$id = $ENCODE(/I3,.id)
 ;
-start:
-  CLOSEI 2
-  TWAIT 0.5
-  CLOSEI 1
-  IF SIG(i_fin_open) THEN
-    CLOSEI 1
-    SWAIT i_fin_close
+    .$tmp = "$product.names["+.$id+"]"
+    IF EXISTCHAR(.$tmp) THEN
+      .$text = .$id+": "+$product.names[.id]
+      IFPWOVERWRITE .window.no,.line.no,.column.no,.bg.color,.text.color=.$text
+    ELSE
+      IFPWOVERWRITE .window.no,.line.no,.column.no,.bg.color,.text.color=" "
+    END
   END
-  IF SIG(i_fin_close) THEN
-    OPENI 1
-    SWAIT i_fin_open
-  END
-  IF NOT SIG(i_fin_close) AND NOT SIG(i_fin_open) THEN
-    IFPWOVERWRITE 2=" "," CHECK SENSORS ON FINGERS"," AND PRESS CYCLE START "," "
-    PAUSE
-    GOTO start
-  END
-  OPENI 1
-  IF SIG(i_dec_open) THEN
-    CLOSEI 2
-    SWAIT i_dec_close
-  END
-  IF SIG(i_dec_close) THEN
-    OPENI 2
-    SWAIT i_dec_open
-  END
-  IF NOT SIG(i_dec_close) AND NOT SIG(i_dec_open) THEN
-    IFPWOVERWRITE 2=" "," CHECK SENSORS ON DECKERS"," AND PRESS CYCLE START "," "
-    PAUSE
-    GOTO start
-  END
-  IF NOT SIG(i_clamp_up) THEN
-    OPENI 3
-    UTIMER @gripper_test = 0
-    DO
-      IF NOT SIG(i_clamp_up) AND UTIMER(@gripper_test)>2 THEN
-        IFPWOVERWRITE 2=" "," CHECK SENSORS ON DECKERS"," AND PRESS CYCLE START "," "
-        PAUSE
-        GOTO start
+;
+.END
+.PROGRAM disp.product()@26/12/04 19:54 #7
+;
+  .product.window = 7
+  .row = 1
+  .col = 1
+;
+  FOR .i = 1 TO 2
+    .$i = $ENCODE(/L,.i)
+;
+    IF line.product.no[.i]<=0 THEN
+      IF line.product.no[.i]==0 THEN
+        .$line[.i] = "Line "+.$i+" product: Not selected"
       ELSE
-        GOTO end
+        .$line[.i] = "Line "+.$i+" product: Wrong program"
       END
-    UNTIL UTIMER(@gripper_test)>5
+    ELSE
+      .$line[.i] = "Line "+.$i+" product: "+$product.names[line.product.no[.i]]
+    END
+;
   END
-end: IFPWOVERWRITE 2=" "," "," "," "
-  RETURN
+;
+  IFPWPRINT .product.window,.row,.col,color.pink,color.black=.$line[1]," ",.$line[2]
+;
 .END
-.PROGRAM main() #14
-  IFPWOVERWRITE 2=" "," "," "," "
-  IF SIG(in_home)==FALSE THEN
-    SPEED 20 ALWAYS
-    CALL go_home
+.PROGRAM grip.check.open()@26/12/04 19:54 #90
+;
+  CALL log("Check if gripper is opened")
+; 
+  SWAIT x.fin.l.opened,x.fin.r.opened
+  SWAIT x.plt.l.opened,x.plt.r.opened
+  SWAIT x.clamp.up
+;
+.END
+.PROGRAM grip.release()@26/12/04 19:54 #47
+;
+  CALL log("Open gripper")
+;
+  SIGNAL -o.clamp.down
+  SIGNAL o.plate.open,-o.plate.close
+  SIGNAL o.fingers.open,-o.fingers.close
+;
+.END
+.PROGRAM ifp.pc()@26/12/04 19:54 #8505179
+;
+  IF ifp.list.page<>ifp.last.page THEN
+    CALL disp.list
+    ifp.last.page = ifp.list.page
   END
+; Work with products
+  FOR .line = 1 TO 2
+;
+    ifp.prod.no[.line] = MINVAL(ifp.prod.no[.line],255)
+    ifp.prod.no[.line] = MAXVAL(ifp.prod.no[.line],-1)
+;
+; Select product
+    IF SIG(s.apply.product[.line]) AND NOT SWITCH(CS ) THEN
+      IF ifp.prod.no[.line]>0 THEN
+        CALL set.product(.line)
+      END
+      ifp.prod.no[.line] = -1
+    END
+; Update product list
+    IF SIG(s.upd.prod.list) THEN
+      CALL load.products
+      CALL disp.list
+    END
+  END
+;
+; Prime buttons
+  IF SIG(s.prime.main) AND NOT SWITCH(CS ) AND WHICHTASK("a.main")<>1 THEN
+    CALL log.pc1("a.main program was set to execute")
+    MC PRIME a.main
+  END
+;
+  IF SIG(s.prime.home) AND NOT SWITCH(CS ) AND WHICHTASK("safe.home")<>1 THEN
+    CALL log.pc1("safe.home program was set to execute")
+    MC PRIME safe.home
+  END
+;
+  IF SIG(s.prime.teach) AND NOT SWITCH(REPEAT ) AND WHICHTASK("a.teach")<>1 THEN
+    CALL log.pc1("a.teach program was set to execute")
+    MC PRIME a.teach
+  END
+;
+  IF SIG(s.prime.service) AND NOT SWITCH(REPEAT ) AND WHICHTASK("a.service")<>1 THEN
+    CALL log.pc1("a.service program was set to execute")
+    MC PRIME a.service
+  END
+;
+  IF SIG(s.prime.test) AND NOT SWITCH(REPEAT ) AND WHICHTASK("a.test")<>1 THEN
+    CALL log.pc1("a.test program was set to execute")
+    MC PRIME a.test
+  END
+;
+  CALL proc.correct.pc
+;
+.END
+.PROGRAM initialize.pc()@26/12/04 19:54 #2
+;
+  CALL log.init
+  CALL set.switches.pc
+  CALL set.io.pc
+  CALL set.vars.pc
+  CALL disp.info.pc("E03")
+;
+  CALL load.products
+  CALL disp.list
+;
+  MC PRIME a.main
+  TWAIT 0.5
+;
+  CALL log.pc1("Robot boot initialize completed")
+;
+.END
+.PROGRAM load.prod.data(.line.no)@26/12/04 19:54 #2
+;
+  .$pg.name = "product"+$ENCODE(/L,line.product.no[.line.no])
+  IF EXISTPGM(.$pg.name) THEN
+    SCALL .$pg.name
+    CALL log.pc1("Selected product "+$product.names[line.product.no[.line.no]]+" for line"+$ENCODE(.line.no))
+  ELSE
+    CALL log.pc1("Selected product not found in database")
+  END
+;
+  w.bag.length[.line.no] = bag.length
+  w.bag.width[.line.no] = bag.width
+  w.bag.height[.line.no] = bag.height
+  w.bag.weight[.line.no] = bag.weight
+;
+  w.pallet.length[.line.no] = pallet.length
+  w.pallet.width[.line.no] = pallet.width
+  w.pallet.height[.line.no] = pallet.height
+;
+  w.pallet.x.shif[.line.no] = pallet.x.shift
+  w.pallet.y.shif[.line.no] = pallet.y.shift
+;
+  w.max.layers[.line.no] = max.layers
+  FOR .i = 1 TO w.max.layers[.line.no]
+    w.layer.bags[.line.no,.i] = layer.bags[.i]
+  END
+;
+.END
+.PROGRAM load.products()@26/12/04 19:54 #2
+;
+  .product.count = 0
+;
+  .$temp = "Getting loaded products"
+  CALL log.pc1(.$temp)
+;
+  FOR .i = 1 TO max.product.cnt
+    .$pg.name = "product"+$ENCODE(/L,.i)
+    IF EXISTPGM(.$pg.name) THEN
+      SCALL .$pg.name
+      $product.names[.i] = $product.name
+      .product.count = .product.count+1
+    ELSE
+      $product.names[.i] = "Empty"
+    END
+  END
+;
+  .$temp = "Found"+$ENCODE(.product.count)+" products"
+  CALL log.pc1(.$temp)
+;
+  CALL disp.product
+;
+.END
+.PROGRAM log(.$msg)@26/12/04 19:54 #335
+;
+  IF LEN(.$msg)>55 THEN
+    .$msg = $LEFT(.$msg,75)
+  END
+;
+  FOR .i = 1 TO log.max.count-1
+    $log.entry[.i] = $log.entry[.i+1]
+  END
+  $log.entry[log.max.count] = $TIME+" "+.$msg
+;
+  FOR .i = 0 TO 11
+    .$tmp[.i] = $log.entry[log.max.count-(11-.i)]
+  END
+;
+  IFPWPRINT 1,1,1,9,10=.$tmp[0],.$tmp[1],.$tmp[2],.$tmp[3]
+  IFPWPRINT 2,1,1,9,10=.$tmp[4],.$tmp[5],.$tmp[6],.$tmp[7]
+  IFPWPRINT 3,1,1,9,10=.$tmp[8],.$tmp[9],.$tmp[10],.$tmp[11]
+;
+.END
+.PROGRAM log.clear()@26/12/04 19:54 #0
+;
+  FOR .i = 1 TO log.max.count
+    $log.entry[.i] = ""
+  END
+;
+.END
+.PROGRAM log.init()@26/12/04 19:54 #8
+;
+; Change this number if needed
+  log.max.count = 256
+;
+  .$tmp1 = $ENCODE(/L,log.max.count)
+  .$tmp2 = "$log.entry["+.$tmp1+"]"
+  IF NOT EXISTCHAR(.$tmp2) THEN
+    FOR .i = 1 TO log.max.count
+      $log.entry[.i] = ""
+    END
+  END
+;
+.END
+.PROGRAM log.pc1(.$msg)@26/12/04 19:54 #36
+;
+  IF LEN(.$msg)>55 THEN
+    .$msg = $LEFT(.$msg,75)
+  END
+;
+  FOR .i = 1 TO log.max.count-1
+    $log.entry[.i] = $log.entry[.i+1]
+  END
+  $log.entry[log.max.count] = $TIME+" "+.$msg
+;
+  FOR .i = 0 TO 11
+    .$tmp[.i] = $log.entry[log.max.count-(11-.i)]
+  END
+;
+  IFPWPRINT 1,1,1,9,10=.$tmp[0],.$tmp[1],.$tmp[2],.$tmp[3]
+  IFPWPRINT 2,1,1,9,10=.$tmp[4],.$tmp[5],.$tmp[6],.$tmp[7]
+  IFPWPRINT 3,1,1,9,10=.$tmp[8],.$tmp[9],.$tmp[10],.$tmp[11]
+;
+.END
+.PROGRAM numpg()@26/12/04 19:54 #8621005
+;
+; Green lamp flicker
+  SFLK z.line.blink[1] = 2
+  SFLK z.line.blink[2] = 2
+;
+; Reset timers
+  STIM z.reset.tmr[1] = x.btn.stop[1], 5
+  STIM z.reset.tmr[2] = x.btn.stop[2], 5
+;
+; Input from ifp and physical
+  SOUT x.bag.ready[1] = s.bag.ready[1] OR i.bag.ready[1]
+  SOUT x.bag.ready[2] = s.bag.ready[2] OR i.bag.ready[2]
+;
+  SOUT x.line.safe[1] = s.line.safe[1] OR i.line.safe[1]
+  SOUT x.line.safe[2] = s.line.safe[2] OR i.line.safe[2]
+;
+  SOUT x.btn.stop[1] = s.btn.stop[1] OR i.btn.stop[1]
+  SOUT x.btn.stop[2] = s.btn.stop[2] OR i.btn.stop[2]
+;
+  SOUT x.btn.start[1] = s.btn.start[1] OR i.btn.start[1]
+  SOUT x.btn.start[2] = s.btn.start[2] OR i.btn.start[2]
+;
+  SOUT x.bag.defect[1] = s.bag.defect[1] OR i.bag.defect[1]
+  SOUT x.bag.defect[2] = s.bag.defect[2] OR i.bag.defect[2]
+;
+  SOUT x.fin.l.opened = s.fin.l.opened OR i.fin.l.opened
+  SOUT x.fin.r.opened = s.fin.r.opened OR i.fin.r.opened
+  SOUT x.fin.l.closed = s.fin.l.closed OR i.fin.l.closed
+  SOUT x.fin.r.closed = s.fin.r.closed OR i.fin.r.closed
+;
+  SOUT x.plt.l.opened = s.plt.l.opened OR i.plt.l.opened
+  SOUT x.plt.r.opened = s.plt.r.opened OR i.plt.r.opened
+  SOUT x.plt.l.closed = s.plt.l.closed OR i.plt.l.closed
+  SOUT x.plt.r.closed = s.plt.r.closed OR i.plt.r.closed
+;
+  SOUT x.clamp.up = s.clamp.up OR i.clamp.up
+  SOUT x.clamp.down = s.clamp.down OR i.clamp.down
+;
+  SOUT x.air.on = s.air.on OR i.air.on
+;
+  IF line.product.no[1]==-1 THEN
+    SIGNAL -x.pg.selected[1]
+  ELSE
+    SIGNAL x.pg.selected[1]
+  END
+  IF line.product.no[2]==-1 THEN
+    SIGNAL -x.pg.selected[2]
+  ELSE
+    SIGNAL x.pg.selected[2]
+  END
+;
+; Lamp if pallet is free
+  IF cur.layer[1]==1 AND cur.bag[1]==1 THEN
+    SIGNAL x.pallet.free[1]
+  ELSE
+    SIGNAL -x.pallet.free[1]
+  END
+  IF cur.layer[2]==1 AND cur.bag[2]==1 THEN
+    SIGNAL x.pallet.free[2]
+  ELSE
+    SIGNAL -x.pallet.free[2]
+  END
+;
+; Check if pallet is full
+  IF cur.layer[1]>w.max.layers[1] THEN
+    SIGNAL x.pallet.full[1]
+  ELSE
+    SIGNAL -x.pallet.full[1]
+  END
+  IF cur.layer[2]>w.max.layers[2] THEN
+    SIGNAL x.pallet.full[2]
+  ELSE
+    SIGNAL -x.pallet.full[2]
+  END
+; Line ready blink
+  SOUT o.lamp.green[1] = NOT x.pallet.full[1] AND (x.pg.selected[1] AND z.line.blink[1] OR x.line.started[1])
+  SOUT o.lamp.green[2] = NOT x.pallet.full[2] AND (x.pg.selected[2] AND z.line.blink[2] OR x.line.started[2])
+;
+; Stop conditions
+  SOUT x.stop[1] = x.btn.stop[1] OR x.pallet.full[1]
+  SOUT x.stop[2] = x.btn.stop[2] OR x.pallet.full[2]
+;
+; Line start/stop
+  SOUT x.line.started[1] = x.btn.start[1] AND x.pg.selected[1] OR x.line.started[1] AND NOT x.stop[1]
+  SOUT x.line.started[2] = x.btn.start[2] AND x.pg.selected[2] OR x.line.started[2] AND NOT x.stop[2]
+;
+; Bag pick ready
+  SOUT x.pick.ready[1] = x.line.started[1] AND x.line.safe[1] AND x.air.on AND x.bag.ready[1]
+  SOUT x.pick.ready[2] = x.line.started[2] AND x.line.safe[2] AND x.air.on AND x.bag.ready[2]
+;
+; Check if bag is defect
+  SOUT x.defect.put[1] = i.bag.defect[1] OR s.bag.defect[1] OR x.defect.put[1]
+  SOUT x.defect.put[2] = i.bag.defect[2] OR s.bag.defect[2] OR x.defect.put[2]
+;
+; Reset pallet
+  IF SIG(z.reset.tmr[1]) AND NOT SIG(x.line.started[1]) THEN
+    cur.layer[1] = 1
+    cur.bag[1] = 1
+  END
+  IF SIG(z.reset.tmr[2]) AND NOT SIG(x.line.started[2]) THEN
+    cur.layer[2] = 1
+    cur.bag[2] = 1
+  END
+;
+; Move to home
+  SOUT x.move.to.home = NOT x.line.started[1] AND NOT x.line.started[2] AND NOT do.home
+;
+.END
+.PROGRAM pallet.reset(.line.no)@26/12/04 19:54 #0
+;
+  CALL log("Pallet"+$ENCODE(.line.no)+" reset")
+  cur.layer[.line.no] = 1
+  cur.bag[.line.no] = 1
+;
+.END
+.PROGRAM pg0()@26/12/04 19:54 #0
+;
+  CALL a.main
+;
+.END
+.PROGRAM pick(.line.no)@26/12/04 19:54 #180
+;
+  .layer = cur.layer[.line.no]
+  .bag = cur.bag[.line.no]
+  CALL log("Pick bag from line:"+$ENCODE(.line.no)+"")
+;
+; Points calculation
+;
+  POINT .pick = #pick[.line.no]
+  POINT .put.base = #put[.line.no]
+  POINT .put = .put.base+put.base[.line.no,.layer,.bag]
+;
+  .pick.z = DZ(.pick)+pick.appro[.line.no]
+  .put.z = DZ(.put)+put.appro[.line.no]
+  .z.appro = MAXVAL(.put.z,.pick.z)
+;
+  CALL log("Calculated z.appro for pick:"+$ENCODE(.z.appro))
+;
+  POINT .pick = .pick+TRANS(pick.x.shift[.line.no],pick.y.shift[.line.no],pick.z.shift[.line.no],pick.a.shift[.line.no])
+;
+  POINT .pick.appro = .pick
+  POINT/Z .pick.appro = TRANS(0,0,.z.appro)
+  POINT .pick.depart = .pick.appro
+;
+; Open gripper for just in case
+  CALL grip.release
+;
+; Motion
   SPEED 100 ALWAYS
-  CALL open_grip
-  WHILE TRUE DO
-    IF SIG(int_perm_line[1]) AND SIG(i_bag[1]) AND cnt[1]<=bags[1] THEN
-      CALL calculation(1)
-      CALL new_bag
-      cnt[1] = cnt[1]+1
-      BREAK
-    END
-    IF cnt[1]>bags[1] THEN
-      SIGNAL -int_start[1]
-      SIGNAL -int_perm_line[1]
-      $green1 = "blink"
-    END
-    IF SIG(int_perm_line[2]) AND SIG(i_bag[2]) AND cnt[2]<=bags[2] THEN
-      CALL calculation(2)
-      CALL new_bag
-      cnt[2] = cnt[2]+1
-      BREAK
-    END
-    IF cnt[2]>bags[2] THEN
-      SIGNAL -int_start[2]
-      SIGNAL -int_perm_line[2]
-      $green2 = "blink"
-    END
-    IF SIG(-int_perm_line[1]) AND SIG(-int_perm_line[2]) THEN
-      CALL go_home
-      WAIT SIG(int_perm_line[1]) OR SIG(int_perm_line[2])
-    END
-  END
-.END
-.PROGRAM move_safe() #55959
-  HERE safeup
-  POINT/Z safeup = zsafe
-  IF INRANGE(safeup)!=0 THEN
-    IFPWOVERWRITE 2,3="MOVE TO HOME IN MANUAL (TRIGGER+GO)"
-    PAUSE
-    HOME
-    IFPWOVERWRITE 2,3="CHANGE TO AUTOMATIC AND PRESS \'CYCLE START\'"
-  ELSE
-    LMOVE safeup
-  END
-  RETURN
-.END
-.PROGRAM new_bag() #4130043;
-; *******************************************************************
+  ACCURACY 500 ALWAYS
 ;
-; Program:      new_bag
-; Comment:
-; Author:       Roman Tcekin
+; Approach
+  JMOVE .pick.appro
+  CALL grip.check.open
 ;
-; Date:         3/30/2021
-;
-; *******************************************************************
-;
-  CALL open_grip
-  ACCURACY 100
-  JMOVE pick_z
-;LAPPRO pick, 150
-;SPEED 50
-  ACCURACY 2
-  LMOVE pick
-  BREAK
-  CLOSEI 2
-  TWAIT 0.2 ;SWAIT i_dec_close
-  CLOSEI 1
-  TWAIT 0.2 ;SWAIT i_fin_close
-  SPEED 50
-  LDEPART 200
-  CLOSEI 3
-  ACCURACY 100
-  LMOVE pick_z
-  ACCURACY 100
-  JMOVE put_z
+; Pick point
   ACCURACY 1
-  LMOVE put
+  LMOVE .pick
   BREAK
-  TWAIT 0.2
-  OPENI 3
-  OPENI 1
-  TWAIT 0.2
-  ACCURACY 50
-  LDEPART 150
-  OPENI 2
-  ACCURACY 100
-  LMOVE put_z
-  JMOVE pick_z
+;
+; Close gripper
+  SIGNAL o.plate.close,-o.plate.open
+  TWAIT 0.1
+  SIGNAL o.fingers.close,-o.fingers.open
+;
+; Wait for sensors
+  SWAIT x.plt.l.closed,x.plt.r.closed
+  SWAIT x.fin.l.closed,x.fin.r.closed
+;
+; Depart
+  LMOVE .pick.depart
+;
+; Down clamp while move
+  SIGNAL o.clamp.down
+;
+.END
+.PROGRAM proc.correct.pc()@26/12/04 19:54 #6756068
+; Correction tool
+  FOR .line = 1 TO 2
+;
+    ifp.curr.layer[.line] = MAXVAL(ifp.curr.layer[.line],1)
+    ifp.curr.layer[.line] = MINVAL(ifp.curr.layer[.line],w.max.layers[.line])
+    ifp.curr.bag[.line] = MAXVAL(ifp.curr.bag[.line],1)
+    ifp.curr.bag[.line] = MINVAL(ifp.curr.bag[.line],w.layer.bags[.line,ifp.curr.layer[.line]])
+;
+;
+    .product = line.product.no[.line]
+    .layer = ifp.curr.layer[.line]
+    .bag = ifp.curr.bag[.line]
+;
+    .$line = $ENCODE(/L,.line)
+    .$prod = $ENCODE(/L,.product)
+    .$layer = $ENCODE(/L,.layer)
+    .$bag = $ENCODE(/L,.bag)
+;
+    .prod.chg = ifp.last.prod[.line]<>line.product.no[.line]
+    .prod.exist = line.product.no[.line]<>-1
+    .layer.chg = ifp.last.layer[.line]<>ifp.curr.layer[.line]
+    .bag.chg = ifp.last.bag[.line]<>ifp.curr.bag[.line]
+    .load.data = (.prod.chg OR .layer.chg OR .bag.chg) AND .prod.exist
+;
+    IF .load.data THEN
+;
+      IF .prod.chg THEN
+        ifp.curr.layer[.line] = 1
+        ifp.curr.bag[.line] = 1
+      END
+;
+      ifp.last.prod[.line] = line.product.no[.line]
+      ifp.last.layer[.line] = ifp.curr.layer[.line]
+      ifp.last.bag[.line] = ifp.curr.bag[.line]
+;
+; Global pallet shifts
+      IF .prod.chg THEN
+; Check if already exists
+        .$var = "pallet.shift["+.$prod+","+.$line+"]"
+        IF NOT EXISTTRANS(.$var) THEN
+          POINT pallet.shift[.product,.line] = NULL
+        END
+;
+; Decompose to global coordinates
+        DECOMPOSE .c[1] = pallet.shift[.product,.line]
+        ifp.pal.x.shift[.line] = .c[1]
+        ifp.pal.y.shift[.line] = .c[2]
+        ifp.pal.z.shift[.line] = .c[3]
+        ifp.pal.a.shift[.line] = .c[4]
+        CALL log.pc1("Loaded pallet correction for product: "+.$prod+" line: "+.$line)
+      END
+;
+      IF .line==1 THEN
+        .$var = "l1.bag.shift["+.$prod+","+.$layer+","+.$bag+"]"
+        IF NOT EXISTTRANS(.$var) THEN
+          POINT l1.bag.shift[.product,.layer,.bag] = NULL
+        END
+;
+; Decompose to global coordinates
+        DECOMPOSE .c[1] = l1.bag.shift[.product,.layer,.bag]
+      ELSE
+        .$var = "l2.bag.shift["+.$prod+","+.$layer+","+.$bag+"]"
+        IF NOT EXISTTRANS(.$var) THEN
+          POINT l2.bag.shift[.product,.layer,.bag] = NULL
+        END
+;
+; Decompose to global coordinates
+        DECOMPOSE .c[1] = l2.bag.shift[.product,.layer,.bag]
+      END
+      ifp.bag.x.shift[.line] = .c[1]
+      ifp.bag.y.shift[.line] = .c[2]
+      ifp.bag.z.shift[.line] = .c[3]
+      CALL log.pc1("Loaded bag correction for product: "+.$prod+" line: "+.$line+" layer: "+.$layer+" bag: "+.$bag)
+;
+    END
+;
+; Global corrections
+    IF SIG(s.apply.pal.sht[.line]) AND line.product.no[.line]<>-1 THEN
+      .c[1] = ifp.pal.x.shift[.line]
+      .c[2] = ifp.pal.y.shift[.line]
+      .c[3] = ifp.pal.z.shift[.line]
+      .c[4] = ifp.pal.a.shift[.line]
+;
+      POINT .temp = TRANS(.c[1],.c[2],.c[3],.c[4],0,0,0)
+      IF DISTANCE(.temp,pallet.shift[ifp.last.prod[.line],.line])>0 THEN
+        POINT pallet.shift[ifp.last.prod[.line],.line] = TRANS(.c[1],.c[2],.c[3],.c[4],0,0,0)
+        CALL log.pc1("Saved pallet correction for product: "+.$prod+" line: "+.$line)
+      END
+    END
+;
+    IF SIG(s.apply.bag[.line]) AND line.product.no[.line]<>-1 THEN
+      .c[1] = ifp.bag.x.shift[.line]
+      .c[2] = ifp.bag.y.shift[.line]
+      .c[3] = ifp.bag.z.shift[.line]
+;
+      POINT .temp = TRANS(.c[1],.c[2],.c[3],.c[4],0,0,0)
+      IF .line==1 THEN
+        IF DISTANCE(.temp,l1.bag.shift[.product,.layer,.bag])>0 THEN
+          POINT l1.bag.shift[.product,.layer,.bag] = TRANS(.c[1],.c[2],.c[3],.c[4],0,0,0)
+        END
+      ELSE
+        IF DISTANCE(.temp,l2.bag.shift[.product,.layer,.bag])>0 THEN
+          POINT l2.bag.shift[.product,.layer,.bag] = TRANS(.c[1],.c[2],.c[3],.c[4],0,0,0)
+        END
+      END
+      CALL log.pc1("Bag correction. Product: "+.$prod+" line: "+.$line+" layer: "+.$layer+" bag: "+.$bag)
+    END
+;
+  END
+;
+.END
+.PROGRAM product.demo()@26/12/04 19:54 #0
+;
+  $product.name = "Cement 41x37x11"
+;
+  bag.length = 445
+  bag.width = 305
+  bag.height = 120
+;
+  bag.weight = 25
+;
+  pallet.length = 1200
+  pallet.width = 1000
+  pallet.height = 150
+;
+  .l = bag.length
+  .w = bag.width
+  .h = bag.height
+  .g1 = 10
+  .d1 = 10
+  .g2 = (3*.w+3*.d1-2*.l)/2
+  .d2 = 3*.w+2*.g1-2*.l
+;
+  pallet.x.shift = (pallet.width-(2*.l+.d2))/2
+  pallet.y.shift = (pallet.length-(4*.w+3*.d1))/2
+;
+; Default layout
+;
+  max.layers = 7
+;
+  layer.bags[1] = 8
+  POINT pb[1,1] = TRANS(0.5*.w,0.5*.l,.h,0)
+  POINT pb[1,2] = TRANS(1.5*.w+.g1,0.5*.l,.h,0)
+  POINT pb[1,3] = TRANS(2.5*.w+2*.g1,0.5*.l,.h,0)
+  POINT pb[1,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,.h,0)
+  POINT pb[1,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,.h,0)
+  POINT pb[1,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,.h,0)
+  POINT pb[1,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,.h,90)
+  POINT pb[1,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,.h,90)
+;
+  layer.bags[2] = 8
+  POINT pb[2,1] = TRANS(0.5*.l,0.5*.w,2*.h,90)
+  POINT pb[2,2] = TRANS(0.5*.l,1.5*.w+.d1,2*.h,90)
+  POINT pb[2,3] = TRANS(0.5*.l,2.5*.w+2*.d1,2*.h,90)
+  POINT pb[2,4] = TRANS(0.5*.l,3.5*.w+3*.d1,2*.h,90)
+  POINT pb[2,5] = TRANS(1.5*.l+.d2,0.5*.w,2*.h,90)
+  POINT pb[2,6] = TRANS(1.5*.l+.d2,1.5*.w+.d1,2*.h,90)
+  POINT pb[2,7] = TRANS(1.5*.l+.d2,2.5*.w+2*.d1,2*.h,90)
+  POINT pb[2,8] = TRANS(1.5*.l+.d2,3.5*.w+3*.d1,2*.h,90)
+;
+  layer.bags[3] = 8
+  POINT pb[3,1] = TRANS(0.5*.w,0.5*.l,3*.h,0)
+  POINT pb[3,2] = TRANS(1.5*.w+.g1,0.5*.l,3*.h,0)
+  POINT pb[3,3] = TRANS(2.5*.w+2*.g1,0.5*.l,3*.h,0)
+  POINT pb[3,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,3*.h,0)
+  POINT pb[3,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,3*.h,0)
+  POINT pb[3,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,3*.h,0)
+  POINT pb[3,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,3*.h,90)
+  POINT pb[3,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,3*.h,90)
+;
+  layer.bags[4] = 8
+  POINT pb[4,1] = TRANS(0.5*.l,0.5*.w,4*.h,90)
+  POINT pb[4,2] = TRANS(0.5*.l,1.5*.w+.d1,4*.h,90)
+  POINT pb[4,3] = TRANS(0.5*.l,2.5*.w+2*.d1,4*.h,90)
+  POINT pb[4,4] = TRANS(0.5*.l,3.5*.w+3*.d1,4*.h,90)
+  POINT pb[4,5] = TRANS(1.5*.l+.d2,0.5*.w,4*.h,90)
+  POINT pb[4,6] = TRANS(1.5*.l+.d2,1.5*.w+.d1,4*.h,90)
+  POINT pb[4,7] = TRANS(1.5*.l+.d2,2.5*.w+2*.d1,4*.h,90)
+  POINT pb[4,8] = TRANS(1.5*.l+.d2,3.5*.w+3*.d1,4*.h,90)
+;
+  layer.bags[5] = 8
+  POINT pb[5,1] = TRANS(0.5*.w,0.5*.l,5*.h,0)
+  POINT pb[5,2] = TRANS(1.5*.w+.g1,0.5*.l,5*.h,0)
+  POINT pb[5,3] = TRANS(2.5*.w+2*.g1,0.5*.l,5*.h,0)
+  POINT pb[5,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,5*.h,0)
+  POINT pb[5,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,5*.h,0)
+  POINT pb[5,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,5*.h,0)
+  POINT pb[5,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,5*.h,90)
+  POINT pb[5,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,5*.h,90)
+;
+  layer.bags[6] = 8
+  POINT pb[6,1] = TRANS(0.5*.l,0.5*.w,6*.h,90)
+  POINT pb[6,2] = TRANS(0.5*.l,1.5*.w+.d1,6*.h,90)
+  POINT pb[6,3] = TRANS(0.5*.l,2.5*.w+2*.d1,6*.h,90)
+  POINT pb[6,4] = TRANS(0.5*.l,3.5*.w+3*.d1,6*.h,90)
+  POINT pb[6,5] = TRANS(1.5*.l+.d2,0.5*.w,6*.h,90)
+  POINT pb[6,6] = TRANS(1.5*.l+.d2,1.5*.w+.d1,6*.h,90)
+  POINT pb[6,7] = TRANS(1.5*.l+.d2,2.5*.w+2*.d1,6*.h,90)
+  POINT pb[6,8] = TRANS(1.5*.l+.d2,3.5*.w+3*.d1,6*.h,90)
+;
+  layer.bags[7] = 8
+  POINT pb[7,1] = TRANS(0.5*.w,0.5*.l,7*.h,0)
+  POINT pb[7,2] = TRANS(1.5*.w+.g1,0.5*.l,7*.h,0)
+  POINT pb[7,3] = TRANS(2.5*.w+2*.g1,0.5*.l,7*.h,0)
+  POINT pb[7,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,7*.h,0)
+  POINT pb[7,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,7*.h,0)
+  POINT pb[7,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,7*.h,0)
+  POINT pb[7,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,7*.h,90)
+  POINT pb[7,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,7*.h,90)
+;
+.END
+.PROGRAM product1()@26/12/04 19:54 #5
+;
+  $product.name = "Program  1: 58x49.5x11, 30kg, 9x5"
+;
+  bag.length = 620
+  bag.width = 420
+  bag.height = 120
+;
+  bag.weight = 30
+;
+  pallet.length = 1200
+  pallet.width = 1000
+  pallet.height = 150
+;
+  .l = bag.length
+  .w = bag.width
+  .h = bag.height
+  .g1 = 5
+  .g2 = 5
+  .g3 = 3*.w-2*.l+2*.g2
+;
+  pallet.x.shift = (pallet.width-(.w+.l+.g1))/2
+  pallet.y.shift = (pallet.length-(2*.l+.g2))/2
+;
+; Default layout
+;
+  max.layers = 9
+;
+  layer.bags[1] = 5
+  POINT pb[1,1] = TRANS(0.5*.w,0.5*.l,.h,0)
+  POINT pb[1,2] = TRANS(0.5*.w,1.5*.l+.g3,.h,0)
+  POINT pb[1,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,.h,90)
+  POINT pb[1,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,.h,90)
+  POINT pb[1,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,.h,90)
+;
+  layer.bags[2] = 5
+  POINT pb[2,1] = TRANS(0.5*.l,0.5*.w,2*.h,90)
+  POINT pb[2,2] = TRANS(0.5*.l,1.5*.w+.g1,2*.h,90)
+  POINT pb[2,3] = TRANS(0.5*.l,2.5*.w+2*.g1,2*.h,90)
+  POINT pb[2,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,2*.h,0)
+  POINT pb[2,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,2*.h,0)
+;
+  layer.bags[3] = 5
+  POINT pb[3,1] = TRANS(0.5*.w,0.5*.l,3*.h,0)
+  POINT pb[3,2] = TRANS(0.5*.w,1.5*.l+.g3,3*.h,0)
+  POINT pb[3,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,3*.h,90)
+  POINT pb[3,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,3*.h,90)
+  POINT pb[3,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,3*.h,90)
+;
+  layer.bags[4] = 5
+  POINT pb[4,1] = TRANS(0.5*.l,0.5*.w,4*.h,90)
+  POINT pb[4,2] = TRANS(0.5*.l,1.5*.w+.g1,4*.h,90)
+  POINT pb[4,3] = TRANS(0.5*.l,2.5*.w+2*.g1,4*.h,90)
+  POINT pb[4,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,4*.h,0)
+  POINT pb[4,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,4*.h,0)
+;
+  layer.bags[5] = 5
+  POINT pb[5,1] = TRANS(0.5*.w,0.5*.l,5*.h,0)
+  POINT pb[5,2] = TRANS(0.5*.w,1.5*.l+.g3,5*.h,0)
+  POINT pb[5,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,5*.h,90)
+  POINT pb[5,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,5*.h,90)
+  POINT pb[5,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,5*.h,90)
+;
+  layer.bags[6] = 5
+  POINT pb[6,1] = TRANS(0.5*.l,0.5*.w,6*.h,90)
+  POINT pb[6,2] = TRANS(0.5*.l,1.5*.w+.g1,6*.h,90)
+  POINT pb[6,3] = TRANS(0.5*.l,2.5*.w+2*.g1,6*.h,90)
+  POINT pb[6,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,6*.h,0)
+  POINT pb[6,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,6*.h,0)
+;
+  layer.bags[7] = 5
+  POINT pb[7,1] = TRANS(0.5*.w,0.5*.l,7*.h,0)
+  POINT pb[7,2] = TRANS(0.5*.w,1.5*.l+.g3,7*.h,0)
+  POINT pb[7,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,7*.h,90)
+  POINT pb[7,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,7*.h,90)
+  POINT pb[7,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,7*.h,90)
+;
+  layer.bags[8] = 5
+  POINT pb[8,1] = TRANS(0.5*.l,0.5*.w,8*.h,90)
+  POINT pb[8,2] = TRANS(0.5*.l,1.5*.w+.g1,8*.h,90)
+  POINT pb[8,3] = TRANS(0.5*.l,2.5*.w+2*.g1,8*.h,90)
+  POINT pb[8,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,8*.h,0)
+  POINT pb[8,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,8*.h,0)
+;
+  layer.bags[9] = 5
+  POINT pb[9,1] = TRANS(0.5*.w,0.5*.l,9*.h,0)
+  POINT pb[9,2] = TRANS(0.5*.w,1.5*.l+.g3,9*.h,0)
+  POINT pb[9,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,9*.h,90)
+  POINT pb[9,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,9*.h,90)
+  POINT pb[9,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,9*.h,90)
+;
+.END
+.PROGRAM product10()@26/12/04 19:54 #1
+;
+  $product.name = "Program 10: 54x45x11,   40kg, 9x5"
+;
+  bag.length = 580
+  bag.width = 380
+  bag.height = 120
+;
+  bag.weight = 25
+;
+  pallet.length = 1200
+  pallet.width = 1000
+  pallet.height = 150
+;
+  .l = bag.length
+  .w = bag.width
+  .h = bag.height
+  .g1 = 20
+  .g2 = 20
+  .g3 = 3*.w-2*.l+2*.g2
+;
+  pallet.x.shift = (pallet.width-(.w+.l+.g1))/2
+  pallet.y.shift = (pallet.length-(2*.l+.g2))/2
+;
+; Default layout
+;
+  max.layers = 9
+;
+  layer.bags[1] = 5
+  POINT pb[1,1] = TRANS(0.5*.w,0.5*.l,.h,0)
+  POINT pb[1,2] = TRANS(0.5*.w,1.5*.l+.g3,.h,0)
+  POINT pb[1,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,.h,90)
+  POINT pb[1,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,.h,90)
+  POINT pb[1,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,.h,90)
+;
+  layer.bags[2] = 5
+  POINT pb[2,1] = TRANS(0.5*.l,0.5*.w,2*.h,90)
+  POINT pb[2,2] = TRANS(0.5*.l,1.5*.w+.g1,2*.h,90)
+  POINT pb[2,3] = TRANS(0.5*.l,2.5*.w+2*.g1,2*.h,90)
+  POINT pb[2,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,2*.h,0)
+  POINT pb[2,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,2*.h,0)
+;
+  layer.bags[3] = 5
+  POINT pb[3,1] = TRANS(0.5*.w,0.5*.l,3*.h,0)
+  POINT pb[3,2] = TRANS(0.5*.w,1.5*.l+.g3,3*.h,0)
+  POINT pb[3,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,3*.h,90)
+  POINT pb[3,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,3*.h,90)
+  POINT pb[3,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,3*.h,90)
+;
+  layer.bags[4] = 5
+  POINT pb[4,1] = TRANS(0.5*.l,0.5*.w,4*.h,90)
+  POINT pb[4,2] = TRANS(0.5*.l,1.5*.w+.g1,4*.h,90)
+  POINT pb[4,3] = TRANS(0.5*.l,2.5*.w+2*.g1,4*.h,90)
+  POINT pb[4,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,4*.h,0)
+  POINT pb[4,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,4*.h,0)
+;
+  layer.bags[5] = 5
+  POINT pb[5,1] = TRANS(0.5*.w,0.5*.l,5*.h,0)
+  POINT pb[5,2] = TRANS(0.5*.w,1.5*.l+.g3,5*.h,0)
+  POINT pb[5,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,5*.h,90)
+  POINT pb[5,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,5*.h,90)
+  POINT pb[5,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,5*.h,90)
+;
+  layer.bags[6] = 5
+  POINT pb[6,1] = TRANS(0.5*.l,0.5*.w,6*.h,90)
+  POINT pb[6,2] = TRANS(0.5*.l,1.5*.w+.g1,6*.h,90)
+  POINT pb[6,3] = TRANS(0.5*.l,2.5*.w+2*.g1,6*.h,90)
+  POINT pb[6,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,6*.h,0)
+  POINT pb[6,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,6*.h,0)
+;
+  layer.bags[7] = 5
+  POINT pb[7,1] = TRANS(0.5*.w,0.5*.l,7*.h,0)
+  POINT pb[7,2] = TRANS(0.5*.w,1.5*.l+.g3,7*.h,0)
+  POINT pb[7,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,7*.h,90)
+  POINT pb[7,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,7*.h,90)
+  POINT pb[7,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,7*.h,90)
+;
+  layer.bags[8] = 5
+  POINT pb[8,1] = TRANS(0.5*.l,0.5*.w,8*.h,90)
+  POINT pb[8,2] = TRANS(0.5*.l,1.5*.w+.g1,8*.h,90)
+  POINT pb[8,3] = TRANS(0.5*.l,2.5*.w+2*.g1,8*.h,90)
+  POINT pb[8,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,8*.h,0)
+  POINT pb[8,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,8*.h,0)
+;
+  layer.bags[9] = 5
+  POINT pb[9,1] = TRANS(0.5*.w,0.5*.l,9*.h,0)
+  POINT pb[9,2] = TRANS(0.5*.w,1.5*.l+.g3,9*.h,0)
+  POINT pb[9,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,9*.h,90)
+  POINT pb[9,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,9*.h,90)
+  POINT pb[9,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,9*.h,90)
+;
+.END
+.PROGRAM product11()@26/12/04 19:54 #1
+;
+  $product.name = "Testing"
+;
+  bag.length = 620
+  bag.width = 420
+  bag.height = 120
+;
+  bag.weight = 30
+;
+  pallet.length = 1200
+  pallet.width = 1000
+  pallet.height = 150
+;
+  .l = bag.length
+  .w = bag.width
+  .h = bag.height
+  .g1 = 5
+  .g2 = 5
+  .g3 = 3*.w-2*.l+2*.g2
+;
+  pallet.x.shift = (pallet.width-(.w+.l+.g1))/2
+  pallet.y.shift = (pallet.length-(2*.l+.g2))/2
+;
+; Default layout
+;
+  max.layers = 3
+;
+  layer.bags[1] = 5
+  POINT pb[1,1] = TRANS(0.5*.w,0.5*.l,.h,0)
+  POINT pb[1,2] = TRANS(0.5*.w,1.5*.l+.g3,.h,0)
+  POINT pb[1,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,.h,90)
+  POINT pb[1,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,.h,90)
+  POINT pb[1,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,.h,90)
+;
+  layer.bags[2] = 5
+  POINT pb[2,1] = TRANS(0.5*.l,0.5*.w,2*.h,90)
+  POINT pb[2,2] = TRANS(0.5*.l,1.5*.w+.g1,2*.h,90)
+  POINT pb[2,3] = TRANS(0.5*.l,2.5*.w+2*.g1,2*.h,90)
+  POINT pb[2,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,2*.h,0)
+  POINT pb[2,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,2*.h,0)
+;
+  layer.bags[3] = 5
+  POINT pb[3,1] = TRANS(0.5*.w,0.5*.l,3*.h,0)
+  POINT pb[3,2] = TRANS(0.5*.w,1.5*.l+.g3,3*.h,0)
+  POINT pb[3,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,3*.h,90)
+  POINT pb[3,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,3*.h,90)
+  POINT pb[3,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,3*.h,90)
+;
+  layer.bags[4] = 5
+  POINT pb[4,1] = TRANS(0.5*.l,0.5*.w,4*.h,90)
+  POINT pb[4,2] = TRANS(0.5*.l,1.5*.w+.g1,4*.h,90)
+  POINT pb[4,3] = TRANS(0.5*.l,2.5*.w+2*.g1,4*.h,90)
+  POINT pb[4,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,4*.h,0)
+  POINT pb[4,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,4*.h,0)
+;
+  layer.bags[5] = 5
+  POINT pb[5,1] = TRANS(0.5*.w,0.5*.l,5*.h,0)
+  POINT pb[5,2] = TRANS(0.5*.w,1.5*.l+.g3,5*.h,0)
+  POINT pb[5,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,5*.h,90)
+  POINT pb[5,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,5*.h,90)
+  POINT pb[5,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,5*.h,90)
+;
+  layer.bags[6] = 5
+  POINT pb[6,1] = TRANS(0.5*.l,0.5*.w,6*.h,90)
+  POINT pb[6,2] = TRANS(0.5*.l,1.5*.w+.g1,6*.h,90)
+  POINT pb[6,3] = TRANS(0.5*.l,2.5*.w+2*.g1,6*.h,90)
+  POINT pb[6,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,6*.h,0)
+  POINT pb[6,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,6*.h,0)
+;
+  layer.bags[7] = 5
+  POINT pb[7,1] = TRANS(0.5*.w,0.5*.l,7*.h,0)
+  POINT pb[7,2] = TRANS(0.5*.w,1.5*.l+.g3,7*.h,0)
+  POINT pb[7,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,7*.h,90)
+  POINT pb[7,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,7*.h,90)
+  POINT pb[7,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,7*.h,90)
+;
+  layer.bags[8] = 5
+  POINT pb[8,1] = TRANS(0.5*.l,0.5*.w,8*.h,90)
+  POINT pb[8,2] = TRANS(0.5*.l,1.5*.w+.g1,8*.h,90)
+  POINT pb[8,3] = TRANS(0.5*.l,2.5*.w+2*.g1,8*.h,90)
+  POINT pb[8,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,8*.h,0)
+  POINT pb[8,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,8*.h,0)
+;
+  layer.bags[9] = 5
+  POINT pb[9,1] = TRANS(0.5*.w,0.5*.l,9*.h,0)
+  POINT pb[9,2] = TRANS(0.5*.w,1.5*.l+.g3,9*.h,0)
+  POINT pb[9,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,9*.h,90)
+  POINT pb[9,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,9*.h,90)
+  POINT pb[9,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,9*.h,90)
+;
+.END
+.PROGRAM product2()@26/12/04 19:54 #3
+;
+  $product.name = "Program  2: 54x45x11,   30kg, 9x5"
+;
+  bag.length = 580
+  bag.width = 380
+  bag.height = 120
+;
+  bag.weight = 25
+;
+  pallet.length = 1200
+  pallet.width = 1000
+  pallet.height = 150
+;
+  .l = bag.length
+  .w = bag.width
+  .h = bag.height
+  .g1 = 20
+  .g2 = 20
+  .g3 = 3*.w-2*.l+2*.g2
+;
+  pallet.x.shift = (pallet.width-(.w+.l+.g1))/2
+  pallet.y.shift = (pallet.length-(2*.l+.g2))/2
+;
+; Default layout
+;
+  max.layers = 9
+;
+  layer.bags[1] = 5
+  POINT pb[1,1] = TRANS(0.5*.w,0.5*.l,.h,0)
+  POINT pb[1,2] = TRANS(0.5*.w,1.5*.l+.g3,.h,0)
+  POINT pb[1,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,.h,90)
+  POINT pb[1,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,.h,90)
+  POINT pb[1,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,.h,90)
+;
+  layer.bags[2] = 5
+  POINT pb[2,1] = TRANS(0.5*.l,0.5*.w,2*.h,90)
+  POINT pb[2,2] = TRANS(0.5*.l,1.5*.w+.g1,2*.h,90)
+  POINT pb[2,3] = TRANS(0.5*.l,2.5*.w+2*.g1,2*.h,90)
+  POINT pb[2,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,2*.h,0)
+  POINT pb[2,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,2*.h,0)
+;
+  layer.bags[3] = 5
+  POINT pb[3,1] = TRANS(0.5*.w,0.5*.l,3*.h,0)
+  POINT pb[3,2] = TRANS(0.5*.w,1.5*.l+.g3,3*.h,0)
+  POINT pb[3,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,3*.h,90)
+  POINT pb[3,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,3*.h,90)
+  POINT pb[3,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,3*.h,90)
+;
+  layer.bags[4] = 5
+  POINT pb[4,1] = TRANS(0.5*.l,0.5*.w,4*.h,90)
+  POINT pb[4,2] = TRANS(0.5*.l,1.5*.w+.g1,4*.h,90)
+  POINT pb[4,3] = TRANS(0.5*.l,2.5*.w+2*.g1,4*.h,90)
+  POINT pb[4,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,4*.h,0)
+  POINT pb[4,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,4*.h,0)
+;
+  layer.bags[5] = 5
+  POINT pb[5,1] = TRANS(0.5*.w,0.5*.l,5*.h,0)
+  POINT pb[5,2] = TRANS(0.5*.w,1.5*.l+.g3,5*.h,0)
+  POINT pb[5,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,5*.h,90)
+  POINT pb[5,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,5*.h,90)
+  POINT pb[5,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,5*.h,90)
+;
+  layer.bags[6] = 5
+  POINT pb[6,1] = TRANS(0.5*.l,0.5*.w,6*.h,90)
+  POINT pb[6,2] = TRANS(0.5*.l,1.5*.w+.g1,6*.h,90)
+  POINT pb[6,3] = TRANS(0.5*.l,2.5*.w+2*.g1,6*.h,90)
+  POINT pb[6,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,6*.h,0)
+  POINT pb[6,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,6*.h,0)
+;
+  layer.bags[7] = 5
+  POINT pb[7,1] = TRANS(0.5*.w,0.5*.l,7*.h,0)
+  POINT pb[7,2] = TRANS(0.5*.w,1.5*.l+.g3,7*.h,0)
+  POINT pb[7,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,7*.h,90)
+  POINT pb[7,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,7*.h,90)
+  POINT pb[7,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,7*.h,90)
+;
+  layer.bags[8] = 5
+  POINT pb[8,1] = TRANS(0.5*.l,0.5*.w,8*.h,90)
+  POINT pb[8,2] = TRANS(0.5*.l,1.5*.w+.g1,8*.h,90)
+  POINT pb[8,3] = TRANS(0.5*.l,2.5*.w+2*.g1,8*.h,90)
+  POINT pb[8,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,8*.h,0)
+  POINT pb[8,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,8*.h,0)
+;
+  layer.bags[9] = 5
+  POINT pb[9,1] = TRANS(0.5*.w,0.5*.l,9*.h,0)
+  POINT pb[9,2] = TRANS(0.5*.w,1.5*.l+.g3,9*.h,0)
+  POINT pb[9,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,9*.h,90)
+  POINT pb[9,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,9*.h,90)
+  POINT pb[9,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,9*.h,90)
+;
+.END
+.PROGRAM product3()@26/12/04 19:54 #1
+;
+  $product.name = "Program  3: 54x45x11,   40kg, 7x5"
+;
+  bag.length = 580
+  bag.width = 380
+  bag.height = 120
+;
+  bag.weight = 40
+;
+  pallet.length = 1200
+  pallet.width = 1000
+  pallet.height = 150
+;
+  .l = bag.length
+  .w = bag.width
+  .h = bag.height
+  .g1 = 20
+  .g2 = 20
+  .g3 = 3*.w-2*.l+2*.g2
+;
+  pallet.x.shift = (pallet.width-(.w+.l+.g1))/2
+  pallet.y.shift = (pallet.length-(2*.l+.g2))/2
+;
+; Default layout
+;
+  max.layers = 7
+;
+  layer.bags[1] = 5
+  POINT pb[1,1] = TRANS(0.5*.w,0.5*.l,.h,0)
+  POINT pb[1,2] = TRANS(0.5*.w,1.5*.l+.g3,.h,0)
+  POINT pb[1,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,.h,90)
+  POINT pb[1,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,.h,90)
+  POINT pb[1,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,.h,90)
+;
+  layer.bags[2] = 5
+  POINT pb[2,1] = TRANS(0.5*.l,0.5*.w,2*.h,90)
+  POINT pb[2,2] = TRANS(0.5*.l,1.5*.w+.g1,2*.h,90)
+  POINT pb[2,3] = TRANS(0.5*.l,2.5*.w+2*.g1,2*.h,90)
+  POINT pb[2,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,2*.h,0)
+  POINT pb[2,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,2*.h,0)
+;
+  layer.bags[3] = 5
+  POINT pb[3,1] = TRANS(0.5*.w,0.5*.l,3*.h,0)
+  POINT pb[3,2] = TRANS(0.5*.w,1.5*.l+.g3,3*.h,0)
+  POINT pb[3,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,3*.h,90)
+  POINT pb[3,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,3*.h,90)
+  POINT pb[3,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,3*.h,90)
+;
+  layer.bags[4] = 5
+  POINT pb[4,1] = TRANS(0.5*.l,0.5*.w,4*.h,90)
+  POINT pb[4,2] = TRANS(0.5*.l,1.5*.w+.g1,4*.h,90)
+  POINT pb[4,3] = TRANS(0.5*.l,2.5*.w+2*.g1,4*.h,90)
+  POINT pb[4,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,4*.h,0)
+  POINT pb[4,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,4*.h,0)
+;
+  layer.bags[5] = 5
+  POINT pb[5,1] = TRANS(0.5*.w,0.5*.l,5*.h,0)
+  POINT pb[5,2] = TRANS(0.5*.w,1.5*.l+.g3,5*.h,0)
+  POINT pb[5,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,5*.h,90)
+  POINT pb[5,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,5*.h,90)
+  POINT pb[5,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,5*.h,90)
+;
+  layer.bags[6] = 5
+  POINT pb[6,1] = TRANS(0.5*.l,0.5*.w,6*.h,90)
+  POINT pb[6,2] = TRANS(0.5*.l,1.5*.w+.g1,6*.h,90)
+  POINT pb[6,3] = TRANS(0.5*.l,2.5*.w+2*.g1,6*.h,90)
+  POINT pb[6,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,6*.h,0)
+  POINT pb[6,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,6*.h,0)
+;
+  layer.bags[7] = 5
+  POINT pb[7,1] = TRANS(0.5*.w,0.5*.l,7*.h,0)
+  POINT pb[7,2] = TRANS(0.5*.w,1.5*.l+.g3,7*.h,0)
+  POINT pb[7,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,7*.h,90)
+  POINT pb[7,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,7*.h,90)
+  POINT pb[7,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,7*.h,90)
+;
+.END
+.PROGRAM product4()@26/12/04 19:54 #1
+;
+  $product.name = "Program  4: 41x37x11,   25kg, 7x8"
+;
+  bag.length = 445
+  bag.width = 305
+  bag.height = 120
+;
+  bag.weight = 25
+;
+  pallet.length = 1200
+  pallet.width = 1000
+  pallet.height = 150
+;
+  .l = bag.length
+  .w = bag.width
+  .h = bag.height
+  .g1 = 10
+  .d1 = 5
+  .g2 = (3*.w+3*.d1-2*.l)/2
+  .d2 = 3*.w+2*.g1-2*.l
+;
+  pallet.x.shift = (pallet.width-(2*.l+.d2))/2
+  pallet.y.shift = (pallet.length-(4*.w+3*.d1))/2
+;
+; Default layout
+;
+  max.layers = 7
+;
+  layer.bags[1] = 8
+  POINT pb[1,1] = TRANS(0.5*.w,0.5*.l,.h,0)
+  POINT pb[1,2] = TRANS(1.5*.w+.g1,0.5*.l,.h,0)
+  POINT pb[1,3] = TRANS(2.5*.w+2*.g1,0.5*.l,.h,0)
+  POINT pb[1,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,.h,0)
+  POINT pb[1,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,.h,0)
+  POINT pb[1,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,.h,0)
+  POINT pb[1,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,.h,90)
+  POINT pb[1,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,.h,90)
+;
+  layer.bags[2] = 8
+  POINT pb[2,1] = TRANS(0.5*.l,0.5*.w,2*.h,90)
+  POINT pb[2,2] = TRANS(0.5*.l,1.5*.w+.d1,2*.h,90)
+  POINT pb[2,3] = TRANS(0.5*.l,2.5*.w+2*.d1,2*.h,90)
+  POINT pb[2,4] = TRANS(0.5*.l,3.5*.w+3*.d1,2*.h,90)
+  POINT pb[2,5] = TRANS(1.5*.l+.d2,0.5*.w,2*.h,90)
+  POINT pb[2,6] = TRANS(1.5*.l+.d2,1.5*.w+.d1,2*.h,90)
+  POINT pb[2,7] = TRANS(1.5*.l+.d2,2.5*.w+2*.d1,2*.h,90)
+  POINT pb[2,8] = TRANS(1.5*.l+.d2,3.5*.w+3*.d1,2*.h,90)
+;
+  layer.bags[3] = 8
+  POINT pb[3,1] = TRANS(0.5*.w,0.5*.l,3*.h,0)
+  POINT pb[3,2] = TRANS(1.5*.w+.g1,0.5*.l,3*.h,0)
+  POINT pb[3,3] = TRANS(2.5*.w+2*.g1,0.5*.l,3*.h,0)
+  POINT pb[3,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,3*.h,0)
+  POINT pb[3,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,3*.h,0)
+  POINT pb[3,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,3*.h,0)
+  POINT pb[3,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,3*.h,90)
+  POINT pb[3,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,3*.h,90)
+;
+  layer.bags[4] = 8
+  POINT pb[4,1] = TRANS(0.5*.l,0.5*.w,4*.h,90)
+  POINT pb[4,2] = TRANS(0.5*.l,1.5*.w+.d1,4*.h,90)
+  POINT pb[4,3] = TRANS(0.5*.l,2.5*.w+2*.d1,4*.h,90)
+  POINT pb[4,4] = TRANS(0.5*.l,3.5*.w+3*.d1,4*.h,90)
+  POINT pb[4,5] = TRANS(1.5*.l+.d2,0.5*.w,4*.h,90)
+  POINT pb[4,6] = TRANS(1.5*.l+.d2,1.5*.w+.d1,4*.h,90)
+  POINT pb[4,7] = TRANS(1.5*.l+.d2,2.5*.w+2*.d1,4*.h,90)
+  POINT pb[4,8] = TRANS(1.5*.l+.d2,3.5*.w+3*.d1,4*.h,90)
+;
+  layer.bags[5] = 8
+  POINT pb[5,1] = TRANS(0.5*.w,0.5*.l,5*.h,0)
+  POINT pb[5,2] = TRANS(1.5*.w+.g1,0.5*.l,5*.h,0)
+  POINT pb[5,3] = TRANS(2.5*.w+2*.g1,0.5*.l,5*.h,0)
+  POINT pb[5,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,5*.h,0)
+  POINT pb[5,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,5*.h,0)
+  POINT pb[5,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,5*.h,0)
+  POINT pb[5,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,5*.h,90)
+  POINT pb[5,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,5*.h,90)
+;
+  layer.bags[6] = 8
+  POINT pb[6,1] = TRANS(0.5*.l,0.5*.w,6*.h,90)
+  POINT pb[6,2] = TRANS(0.5*.l,1.5*.w+.d1,6*.h,90)
+  POINT pb[6,3] = TRANS(0.5*.l,2.5*.w+2*.d1,6*.h,90)
+  POINT pb[6,4] = TRANS(0.5*.l,3.5*.w+3*.d1,6*.h,90)
+  POINT pb[6,5] = TRANS(1.5*.l+.d2,0.5*.w,6*.h,90)
+  POINT pb[6,6] = TRANS(1.5*.l+.d2,1.5*.w+.d1,6*.h,90)
+  POINT pb[6,7] = TRANS(1.5*.l+.d2,2.5*.w+2*.d1,6*.h,90)
+  POINT pb[6,8] = TRANS(1.5*.l+.d2,3.5*.w+3*.d1,6*.h,90)
+;
+  layer.bags[7] = 8
+  POINT pb[7,1] = TRANS(0.5*.w,0.5*.l,7*.h,0)
+  POINT pb[7,2] = TRANS(1.5*.w+.g1,0.5*.l,7*.h,0)
+  POINT pb[7,3] = TRANS(2.5*.w+2*.g1,0.5*.l,7*.h,0)
+  POINT pb[7,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,7*.h,0)
+  POINT pb[7,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,7*.h,0)
+  POINT pb[7,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,7*.h,0)
+  POINT pb[7,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,7*.h,90)
+  POINT pb[7,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,7*.h,90)
+;
+.END
+.PROGRAM product5()@26/12/04 19:54 #1
+;
+  $product.name = "Program  5: 49x40x11,   25kg, 7x8"
+;
+  bag.length = 500
+  bag.width = 330
+  bag.height = 120
+;
+  bag.weight = 25
+;
+  pallet.length = 1200
+  pallet.width = 1000
+  pallet.height = 150
+;
+  .l = bag.length
+  .w = bag.width
+  .h = bag.height
+  .g1 = 10
+  .d1 = 5
+  .g2 = (3*.w+3*.d1-2*.l)/2
+  .d2 = 3*.w+2*.g1-2*.l
+;
+  pallet.x.shift = (pallet.width-(2*.l+.d2))/2
+  pallet.y.shift = (pallet.length-(4*.w+3*.d1))/2
+;
+; Default layout
+;
+  max.layers = 7
+;
+  layer.bags[1] = 8
+  POINT pb[1,1] = TRANS(0.5*.w,0.5*.l,.h,0)
+  POINT pb[1,2] = TRANS(1.5*.w+.g1,0.5*.l,.h,0)
+  POINT pb[1,3] = TRANS(2.5*.w+2*.g1,0.5*.l,.h,0)
+  POINT pb[1,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,.h,0)
+  POINT pb[1,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,.h,0)
+  POINT pb[1,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,.h,0)
+  POINT pb[1,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,.h,90)
+  POINT pb[1,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,.h,90)
+;
+  layer.bags[2] = 8
+  POINT pb[2,1] = TRANS(0.5*.l,0.5*.w,2*.h,90)
+  POINT pb[2,2] = TRANS(0.5*.l,1.5*.w+.d1,2*.h,90)
+  POINT pb[2,3] = TRANS(0.5*.l,2.5*.w+2*.d1,2*.h,90)
+  POINT pb[2,4] = TRANS(0.5*.l,3.5*.w+3*.d1,2*.h,90)
+  POINT pb[2,5] = TRANS(1.5*.l+.d2,0.5*.w,2*.h,90)
+  POINT pb[2,6] = TRANS(1.5*.l+.d2,1.5*.w+.d1,2*.h,90)
+  POINT pb[2,7] = TRANS(1.5*.l+.d2,2.5*.w+2*.d1,2*.h,90)
+  POINT pb[2,8] = TRANS(1.5*.l+.d2,3.5*.w+3*.d1,2*.h,90)
+;
+  layer.bags[3] = 8
+  POINT pb[3,1] = TRANS(0.5*.w,0.5*.l,3*.h,0)
+  POINT pb[3,2] = TRANS(1.5*.w+.g1,0.5*.l,3*.h,0)
+  POINT pb[3,3] = TRANS(2.5*.w+2*.g1,0.5*.l,3*.h,0)
+  POINT pb[3,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,3*.h,0)
+  POINT pb[3,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,3*.h,0)
+  POINT pb[3,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,3*.h,0)
+  POINT pb[3,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,3*.h,90)
+  POINT pb[3,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,3*.h,90)
+;
+  layer.bags[4] = 8
+  POINT pb[4,1] = TRANS(0.5*.l,0.5*.w,4*.h,90)
+  POINT pb[4,2] = TRANS(0.5*.l,1.5*.w+.d1,4*.h,90)
+  POINT pb[4,3] = TRANS(0.5*.l,2.5*.w+2*.d1,4*.h,90)
+  POINT pb[4,4] = TRANS(0.5*.l,3.5*.w+3*.d1,4*.h,90)
+  POINT pb[4,5] = TRANS(1.5*.l+.d2,0.5*.w,4*.h,90)
+  POINT pb[4,6] = TRANS(1.5*.l+.d2,1.5*.w+.d1,4*.h,90)
+  POINT pb[4,7] = TRANS(1.5*.l+.d2,2.5*.w+2*.d1,4*.h,90)
+  POINT pb[4,8] = TRANS(1.5*.l+.d2,3.5*.w+3*.d1,4*.h,90)
+;
+  layer.bags[5] = 8
+  POINT pb[5,1] = TRANS(0.5*.w,0.5*.l,5*.h,0)
+  POINT pb[5,2] = TRANS(1.5*.w+.g1,0.5*.l,5*.h,0)
+  POINT pb[5,3] = TRANS(2.5*.w+2*.g1,0.5*.l,5*.h,0)
+  POINT pb[5,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,5*.h,0)
+  POINT pb[5,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,5*.h,0)
+  POINT pb[5,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,5*.h,0)
+  POINT pb[5,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,5*.h,90)
+  POINT pb[5,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,5*.h,90)
+;
+  layer.bags[6] = 8
+  POINT pb[6,1] = TRANS(0.5*.l,0.5*.w,6*.h,90)
+  POINT pb[6,2] = TRANS(0.5*.l,1.5*.w+.d1,6*.h,90)
+  POINT pb[6,3] = TRANS(0.5*.l,2.5*.w+2*.d1,6*.h,90)
+  POINT pb[6,4] = TRANS(0.5*.l,3.5*.w+3*.d1,6*.h,90)
+  POINT pb[6,5] = TRANS(1.5*.l+.d2,0.5*.w,6*.h,90)
+  POINT pb[6,6] = TRANS(1.5*.l+.d2,1.5*.w+.d1,6*.h,90)
+  POINT pb[6,7] = TRANS(1.5*.l+.d2,2.5*.w+2*.d1,6*.h,90)
+  POINT pb[6,8] = TRANS(1.5*.l+.d2,3.5*.w+3*.d1,6*.h,90)
+;
+  layer.bags[7] = 8
+  POINT pb[7,1] = TRANS(0.5*.w,0.5*.l,7*.h,0)
+  POINT pb[7,2] = TRANS(1.5*.w+.g1,0.5*.l,7*.h,0)
+  POINT pb[7,3] = TRANS(2.5*.w+2*.g1,0.5*.l,7*.h,0)
+  POINT pb[7,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,7*.h,0)
+  POINT pb[7,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,7*.h,0)
+  POINT pb[7,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,7*.h,0)
+  POINT pb[7,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,7*.h,90)
+  POINT pb[7,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,7*.h,90)
+;
+.END
+.PROGRAM product6()@26/12/04 19:54 #1
+;
+  $product.name = "Program  6: 54x45x11,   25kg, 10x5"
+;
+  bag.length = 580
+  bag.width = 380
+  bag.height = 120
+;
+  bag.weight = 25
+;
+  pallet.length = 1200
+  pallet.width = 1000
+  pallet.height = 150
+;
+  .l = bag.length
+  .w = bag.width
+  .h = bag.height
+  .g1 = 20
+  .g2 = 20
+  .g3 = 3*.w-2*.l+2*.g2
+;
+  pallet.x.shift = (pallet.width-(.w+.l+.g1))/2
+  pallet.y.shift = (pallet.length-(2*.l+.g2))/2
+;
+; Default layout
+;
+  max.layers = 10
+;
+  layer.bags[1] = 5
+  POINT pb[1,1] = TRANS(0.5*.w,0.5*.l,.h,0)
+  POINT pb[1,2] = TRANS(0.5*.w,1.5*.l+.g3,.h,0)
+  POINT pb[1,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,.h,90)
+  POINT pb[1,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,.h,90)
+  POINT pb[1,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,.h,90)
+;
+  layer.bags[2] = 5
+  POINT pb[2,1] = TRANS(0.5*.l,0.5*.w,2*.h,90)
+  POINT pb[2,2] = TRANS(0.5*.l,1.5*.w+.g1,2*.h,90)
+  POINT pb[2,3] = TRANS(0.5*.l,2.5*.w+2*.g1,2*.h,90)
+  POINT pb[2,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,2*.h,0)
+  POINT pb[2,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,2*.h,0)
+;
+  layer.bags[3] = 5
+  POINT pb[3,1] = TRANS(0.5*.w,0.5*.l,3*.h,0)
+  POINT pb[3,2] = TRANS(0.5*.w,1.5*.l+.g3,3*.h,0)
+  POINT pb[3,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,3*.h,90)
+  POINT pb[3,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,3*.h,90)
+  POINT pb[3,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,3*.h,90)
+;
+  layer.bags[4] = 5
+  POINT pb[4,1] = TRANS(0.5*.l,0.5*.w,4*.h,90)
+  POINT pb[4,2] = TRANS(0.5*.l,1.5*.w+.g1,4*.h,90)
+  POINT pb[4,3] = TRANS(0.5*.l,2.5*.w+2*.g1,4*.h,90)
+  POINT pb[4,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,4*.h,0)
+  POINT pb[4,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,4*.h,0)
+;
+  layer.bags[5] = 5
+  POINT pb[5,1] = TRANS(0.5*.w,0.5*.l,5*.h,0)
+  POINT pb[5,2] = TRANS(0.5*.w,1.5*.l+.g3,5*.h,0)
+  POINT pb[5,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,5*.h,90)
+  POINT pb[5,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,5*.h,90)
+  POINT pb[5,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,5*.h,90)
+;
+  layer.bags[6] = 5
+  POINT pb[6,1] = TRANS(0.5*.l,0.5*.w,6*.h,90)
+  POINT pb[6,2] = TRANS(0.5*.l,1.5*.w+.g1,6*.h,90)
+  POINT pb[6,3] = TRANS(0.5*.l,2.5*.w+2*.g1,6*.h,90)
+  POINT pb[6,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,6*.h,0)
+  POINT pb[6,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,6*.h,0)
+;
+  layer.bags[7] = 5
+  POINT pb[7,1] = TRANS(0.5*.w,0.5*.l,7*.h,0)
+  POINT pb[7,2] = TRANS(0.5*.w,1.5*.l+.g3,7*.h,0)
+  POINT pb[7,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,7*.h,90)
+  POINT pb[7,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,7*.h,90)
+  POINT pb[7,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,7*.h,90)
+;
+  layer.bags[8] = 5
+  POINT pb[8,1] = TRANS(0.5*.l,0.5*.w,8*.h,90)
+  POINT pb[8,2] = TRANS(0.5*.l,1.5*.w+.g1,8*.h,90)
+  POINT pb[8,3] = TRANS(0.5*.l,2.5*.w+2*.g1,8*.h,90)
+  POINT pb[8,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,8*.h,0)
+  POINT pb[8,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,8*.h,0)
+;
+  layer.bags[9] = 5
+  POINT pb[9,1] = TRANS(0.5*.w,0.5*.l,9*.h,0)
+  POINT pb[9,2] = TRANS(0.5*.w,1.5*.l+.g3,9*.h,0)
+  POINT pb[9,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,9*.h,90)
+  POINT pb[9,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,9*.h,90)
+  POINT pb[9,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,9*.h,90)
+;
+  layer.bags[10] = 5
+  POINT pb[10,1] = TRANS(0.5*.l,0.5*.w,10*.h,90)
+  POINT pb[10,2] = TRANS(0.5*.l,1.5*.w+.g1,10*.h,90)
+  POINT pb[10,3] = TRANS(0.5*.l,2.5*.w+2*.g1,10*.h,90)
+  POINT pb[10,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,10*.h,0)
+  POINT pb[10,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,10*.h,0)
+;
+.END
+.PROGRAM product7()@26/12/04 19:54 #1
+;
+  $product.name = "Program  7: 41x37x11,   20kg, 8x8"
+;
+  bag.length = 445
+  bag.width = 305
+  bag.height = 120
+;
+  bag.weight = 25
+;
+  pallet.length = 1200
+  pallet.width = 1000
+  pallet.height = 150
+;
+  .l = bag.length
+  .w = bag.width
+  .h = bag.height
+  .g1 = 10
+  .d1 = 5
+  .g2 = (3*.w+3*.d1-2*.l)/2
+  .d2 = 3*.w+2*.g1-2*.l
+;
+  pallet.x.shift = (pallet.width-(2*.l+.d2))/2
+  pallet.y.shift = (pallet.length-(4*.w+3*.d1))/2
+;
+; Default layout
+;
+  max.layers = 8
+;
+  layer.bags[1] = 8
+  POINT pb[1,1] = TRANS(0.5*.w,0.5*.l,.h,0)
+  POINT pb[1,2] = TRANS(1.5*.w+.g1,0.5*.l,.h,0)
+  POINT pb[1,3] = TRANS(2.5*.w+2*.g1,0.5*.l,.h,0)
+  POINT pb[1,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,.h,0)
+  POINT pb[1,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,.h,0)
+  POINT pb[1,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,.h,0)
+  POINT pb[1,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,.h,90)
+  POINT pb[1,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,.h,90)
+;
+  layer.bags[2] = 8
+  POINT pb[2,1] = TRANS(0.5*.l,0.5*.w,2*.h,90)
+  POINT pb[2,2] = TRANS(0.5*.l,1.5*.w+.d1,2*.h,90)
+  POINT pb[2,3] = TRANS(0.5*.l,2.5*.w+2*.d1,2*.h,90)
+  POINT pb[2,4] = TRANS(0.5*.l,3.5*.w+3*.d1,2*.h,90)
+  POINT pb[2,5] = TRANS(1.5*.l+.d2,0.5*.w,2*.h,90)
+  POINT pb[2,6] = TRANS(1.5*.l+.d2,1.5*.w+.d1,2*.h,90)
+  POINT pb[2,7] = TRANS(1.5*.l+.d2,2.5*.w+2*.d1,2*.h,90)
+  POINT pb[2,8] = TRANS(1.5*.l+.d2,3.5*.w+3*.d1,2*.h,90)
+;
+  layer.bags[3] = 8
+  POINT pb[3,1] = TRANS(0.5*.w,0.5*.l,3*.h,0)
+  POINT pb[3,2] = TRANS(1.5*.w+.g1,0.5*.l,3*.h,0)
+  POINT pb[3,3] = TRANS(2.5*.w+2*.g1,0.5*.l,3*.h,0)
+  POINT pb[3,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,3*.h,0)
+  POINT pb[3,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,3*.h,0)
+  POINT pb[3,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,3*.h,0)
+  POINT pb[3,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,3*.h,90)
+  POINT pb[3,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,3*.h,90)
+;
+  layer.bags[4] = 8
+  POINT pb[4,1] = TRANS(0.5*.l,0.5*.w,4*.h,90)
+  POINT pb[4,2] = TRANS(0.5*.l,1.5*.w+.d1,4*.h,90)
+  POINT pb[4,3] = TRANS(0.5*.l,2.5*.w+2*.d1,4*.h,90)
+  POINT pb[4,4] = TRANS(0.5*.l,3.5*.w+3*.d1,4*.h,90)
+  POINT pb[4,5] = TRANS(1.5*.l+.d2,0.5*.w,4*.h,90)
+  POINT pb[4,6] = TRANS(1.5*.l+.d2,1.5*.w+.d1,4*.h,90)
+  POINT pb[4,7] = TRANS(1.5*.l+.d2,2.5*.w+2*.d1,4*.h,90)
+  POINT pb[4,8] = TRANS(1.5*.l+.d2,3.5*.w+3*.d1,4*.h,90)
+;
+  layer.bags[5] = 8
+  POINT pb[5,1] = TRANS(0.5*.w,0.5*.l,5*.h,0)
+  POINT pb[5,2] = TRANS(1.5*.w+.g1,0.5*.l,5*.h,0)
+  POINT pb[5,3] = TRANS(2.5*.w+2*.g1,0.5*.l,5*.h,0)
+  POINT pb[5,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,5*.h,0)
+  POINT pb[5,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,5*.h,0)
+  POINT pb[5,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,5*.h,0)
+  POINT pb[5,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,5*.h,90)
+  POINT pb[5,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,5*.h,90)
+;
+  layer.bags[6] = 8
+  POINT pb[6,1] = TRANS(0.5*.l,0.5*.w,6*.h,90)
+  POINT pb[6,2] = TRANS(0.5*.l,1.5*.w+.d1,6*.h,90)
+  POINT pb[6,3] = TRANS(0.5*.l,2.5*.w+2*.d1,6*.h,90)
+  POINT pb[6,4] = TRANS(0.5*.l,3.5*.w+3*.d1,6*.h,90)
+  POINT pb[6,5] = TRANS(1.5*.l+.d2,0.5*.w,6*.h,90)
+  POINT pb[6,6] = TRANS(1.5*.l+.d2,1.5*.w+.d1,6*.h,90)
+  POINT pb[6,7] = TRANS(1.5*.l+.d2,2.5*.w+2*.d1,6*.h,90)
+  POINT pb[6,8] = TRANS(1.5*.l+.d2,3.5*.w+3*.d1,6*.h,90)
+;
+  layer.bags[7] = 8
+  POINT pb[7,1] = TRANS(0.5*.w,0.5*.l,7*.h,0)
+  POINT pb[7,2] = TRANS(1.5*.w+.g1,0.5*.l,7*.h,0)
+  POINT pb[7,3] = TRANS(2.5*.w+2*.g1,0.5*.l,7*.h,0)
+  POINT pb[7,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,7*.h,0)
+  POINT pb[7,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,7*.h,0)
+  POINT pb[7,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,7*.h,0)
+  POINT pb[7,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,7*.h,90)
+  POINT pb[7,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,7*.h,90)
+;
+  layer.bags[8] = 8
+  POINT pb[8,1] = TRANS(0.5*.l,0.5*.w,8*.h,90)
+  POINT pb[8,2] = TRANS(0.5*.l,1.5*.w+.d1,8*.h,90)
+  POINT pb[8,3] = TRANS(0.5*.l,2.5*.w+2*.d1,8*.h,90)
+  POINT pb[8,4] = TRANS(0.5*.l,3.5*.w+3*.d1,8*.h,90)
+  POINT pb[8,5] = TRANS(1.5*.l+.d2,0.5*.w,8*.h,90)
+  POINT pb[8,6] = TRANS(1.5*.l+.d2,1.5*.w+.d1,8*.h,90)
+  POINT pb[8,7] = TRANS(1.5*.l+.d2,2.5*.w+2*.d1,8*.h,90)
+  POINT pb[8,8] = TRANS(1.5*.l+.d2,3.5*.w+3*.d1,8*.h,90)
+;
+.END
+.PROGRAM product8()@26/12/04 19:54 #1
+;
+  $product.name = "Program  8: 58x49.5x11, 30kg, 12x5"
+;
+  bag.length = 620
+  bag.width = 420
+  bag.height = 120
+;
+  bag.weight = 30
+;
+  pallet.length = 1200
+  pallet.width = 1000
+  pallet.height = 150
+;
+  .l = bag.length
+  .w = bag.width
+  .h = bag.height
+  .g1 = 5
+  .g2 = 5
+  .g3 = 3*.w-2*.l+2*.g2
+;
+  pallet.x.shift = (pallet.width-(.w+.l+.g1))/2
+  pallet.y.shift = (pallet.length-(2*.l+.g2))/2
+;
+; Default layout
+;
+  max.layers = 12
+;
+  layer.bags[1] = 5
+  POINT pb[1,1] = TRANS(0.5*.w,0.5*.l,.h,0)
+  POINT pb[1,2] = TRANS(0.5*.w,1.5*.l+.g3,.h,0)
+  POINT pb[1,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,.h,90)
+  POINT pb[1,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,.h,90)
+  POINT pb[1,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,.h,90)
+;
+  layer.bags[2] = 5
+  POINT pb[2,1] = TRANS(0.5*.l,0.5*.w,2*.h,90)
+  POINT pb[2,2] = TRANS(0.5*.l,1.5*.w+.g1,2*.h,90)
+  POINT pb[2,3] = TRANS(0.5*.l,2.5*.w+2*.g1,2*.h,90)
+  POINT pb[2,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,2*.h,0)
+  POINT pb[2,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,2*.h,0)
+;
+  layer.bags[3] = 5
+  POINT pb[3,1] = TRANS(0.5*.w,0.5*.l,3*.h,0)
+  POINT pb[3,2] = TRANS(0.5*.w,1.5*.l+.g3,3*.h,0)
+  POINT pb[3,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,3*.h,90)
+  POINT pb[3,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,3*.h,90)
+  POINT pb[3,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,3*.h,90)
+;
+  layer.bags[4] = 5
+  POINT pb[4,1] = TRANS(0.5*.l,0.5*.w,4*.h,90)
+  POINT pb[4,2] = TRANS(0.5*.l,1.5*.w+.g1,4*.h,90)
+  POINT pb[4,3] = TRANS(0.5*.l,2.5*.w+2*.g1,4*.h,90)
+  POINT pb[4,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,4*.h,0)
+  POINT pb[4,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,4*.h,0)
+;
+  layer.bags[5] = 5
+  POINT pb[5,1] = TRANS(0.5*.w,0.5*.l,5*.h,0)
+  POINT pb[5,2] = TRANS(0.5*.w,1.5*.l+.g3,5*.h,0)
+  POINT pb[5,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,5*.h,90)
+  POINT pb[5,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,5*.h,90)
+  POINT pb[5,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,5*.h,90)
+;
+  layer.bags[6] = 5
+  POINT pb[6,1] = TRANS(0.5*.l,0.5*.w,6*.h,90)
+  POINT pb[6,2] = TRANS(0.5*.l,1.5*.w+.g1,6*.h,90)
+  POINT pb[6,3] = TRANS(0.5*.l,2.5*.w+2*.g1,6*.h,90)
+  POINT pb[6,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,6*.h,0)
+  POINT pb[6,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,6*.h,0)
+;
+  layer.bags[7] = 5
+  POINT pb[7,1] = TRANS(0.5*.w,0.5*.l,7*.h,0)
+  POINT pb[7,2] = TRANS(0.5*.w,1.5*.l+.g3,7*.h,0)
+  POINT pb[7,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,7*.h,90)
+  POINT pb[7,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,7*.h,90)
+  POINT pb[7,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,7*.h,90)
+;
+  layer.bags[8] = 5
+  POINT pb[8,1] = TRANS(0.5*.l,0.5*.w,8*.h,90)
+  POINT pb[8,2] = TRANS(0.5*.l,1.5*.w+.g1,8*.h,90)
+  POINT pb[8,3] = TRANS(0.5*.l,2.5*.w+2*.g1,8*.h,90)
+  POINT pb[8,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,8*.h,0)
+  POINT pb[8,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,8*.h,0)
+;
+  layer.bags[9] = 5
+  POINT pb[9,1] = TRANS(0.5*.w,0.5*.l,9*.h,0)
+  POINT pb[9,2] = TRANS(0.5*.w,1.5*.l+.g3,9*.h,0)
+  POINT pb[9,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,9*.h,90)
+  POINT pb[9,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,9*.h,90)
+  POINT pb[9,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,9*.h,90)
+;
+  layer.bags[10] = 5
+  POINT pb[10,1] = TRANS(0.5*.l,0.5*.w,10*.h,90)
+  POINT pb[10,2] = TRANS(0.5*.l,1.5*.w+.g1,10*.h,90)
+  POINT pb[10,3] = TRANS(0.5*.l,2.5*.w+2*.g1,10*.h,90)
+  POINT pb[10,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,10*.h,0)
+  POINT pb[10,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,10*.h,0)
+;
+  layer.bags[11] = 5
+  POINT pb[11,1] = TRANS(0.5*.w,0.5*.l,11*.h,0)
+  POINT pb[11,2] = TRANS(0.5*.w,1.5*.l+.g3,11*.h,0)
+  POINT pb[11,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,11*.h,90)
+  POINT pb[11,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,11*.h,90)
+  POINT pb[11,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,11*.h,90)
+;
+  layer.bags[12] = 5
+  POINT pb[12,1] = TRANS(0.5*.l,0.5*.w,12*.h,90)
+  POINT pb[12,2] = TRANS(0.5*.l,1.5*.w+.g1,12*.h,90)
+  POINT pb[12,3] = TRANS(0.5*.l,2.5*.w+2*.g1,12*.h,90)
+  POINT pb[12,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,12*.h,0)
+  POINT pb[12,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,12*.h,0)
+;
+.END
+.PROGRAM product9()@26/12/04 19:54 #1
+;
+  $product.name = "Program  9: 54x45x11,   30kg, 12x5"
+;
+  bag.length = 580
+  bag.width = 380
+  bag.height = 120
+;
+  bag.weight = 25
+;
+  pallet.length = 1200
+  pallet.width = 1000
+  pallet.height = 150
+;
+  .l = bag.length
+  .w = bag.width
+  .h = bag.height
+  .g1 = 20
+  .g2 = 20
+  .g3 = 3*.w-2*.l+2*.g2
+;
+  pallet.x.shift = (pallet.width-(.w+.l+.g1))/2
+  pallet.y.shift = (pallet.length-(2*.l+.g2))/2
+;
+; Default layout
+;
+  max.layers = 12
+;
+  layer.bags[1] = 5
+  POINT pb[1,1] = TRANS(0.5*.w,0.5*.l,.h,0)
+  POINT pb[1,2] = TRANS(0.5*.w,1.5*.l+.g3,.h,0)
+  POINT pb[1,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,.h,90)
+  POINT pb[1,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,.h,90)
+  POINT pb[1,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,.h,90)
+;
+  layer.bags[2] = 5
+  POINT pb[2,1] = TRANS(0.5*.l,0.5*.w,2*.h,90)
+  POINT pb[2,2] = TRANS(0.5*.l,1.5*.w+.g1,2*.h,90)
+  POINT pb[2,3] = TRANS(0.5*.l,2.5*.w+2*.g1,2*.h,90)
+  POINT pb[2,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,2*.h,0)
+  POINT pb[2,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,2*.h,0)
+;
+  layer.bags[3] = 5
+  POINT pb[3,1] = TRANS(0.5*.w,0.5*.l,3*.h,0)
+  POINT pb[3,2] = TRANS(0.5*.w,1.5*.l+.g3,3*.h,0)
+  POINT pb[3,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,3*.h,90)
+  POINT pb[3,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,3*.h,90)
+  POINT pb[3,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,3*.h,90)
+;
+  layer.bags[4] = 5
+  POINT pb[4,1] = TRANS(0.5*.l,0.5*.w,4*.h,90)
+  POINT pb[4,2] = TRANS(0.5*.l,1.5*.w+.g1,4*.h,90)
+  POINT pb[4,3] = TRANS(0.5*.l,2.5*.w+2*.g1,4*.h,90)
+  POINT pb[4,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,4*.h,0)
+  POINT pb[4,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,4*.h,0)
+;
+  layer.bags[5] = 5
+  POINT pb[5,1] = TRANS(0.5*.w,0.5*.l,5*.h,0)
+  POINT pb[5,2] = TRANS(0.5*.w,1.5*.l+.g3,5*.h,0)
+  POINT pb[5,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,5*.h,90)
+  POINT pb[5,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,5*.h,90)
+  POINT pb[5,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,5*.h,90)
+;
+  layer.bags[6] = 5
+  POINT pb[6,1] = TRANS(0.5*.l,0.5*.w,6*.h,90)
+  POINT pb[6,2] = TRANS(0.5*.l,1.5*.w+.g1,6*.h,90)
+  POINT pb[6,3] = TRANS(0.5*.l,2.5*.w+2*.g1,6*.h,90)
+  POINT pb[6,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,6*.h,0)
+  POINT pb[6,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,6*.h,0)
+;
+  layer.bags[7] = 5
+  POINT pb[7,1] = TRANS(0.5*.w,0.5*.l,7*.h,0)
+  POINT pb[7,2] = TRANS(0.5*.w,1.5*.l+.g3,7*.h,0)
+  POINT pb[7,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,7*.h,90)
+  POINT pb[7,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,7*.h,90)
+  POINT pb[7,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,7*.h,90)
+;
+  layer.bags[8] = 5
+  POINT pb[8,1] = TRANS(0.5*.l,0.5*.w,8*.h,90)
+  POINT pb[8,2] = TRANS(0.5*.l,1.5*.w+.g1,8*.h,90)
+  POINT pb[8,3] = TRANS(0.5*.l,2.5*.w+2*.g1,8*.h,90)
+  POINT pb[8,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,8*.h,0)
+  POINT pb[8,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,8*.h,0)
+;
+  layer.bags[9] = 5
+  POINT pb[9,1] = TRANS(0.5*.w,0.5*.l,9*.h,0)
+  POINT pb[9,2] = TRANS(0.5*.w,1.5*.l+.g3,9*.h,0)
+  POINT pb[9,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,9*.h,90)
+  POINT pb[9,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,9*.h,90)
+  POINT pb[9,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,9*.h,90)
+;
+  layer.bags[10] = 5
+  POINT pb[10,1] = TRANS(0.5*.l,0.5*.w,10*.h,90)
+  POINT pb[10,2] = TRANS(0.5*.l,1.5*.w+.g1,10*.h,90)
+  POINT pb[10,3] = TRANS(0.5*.l,2.5*.w+2*.g1,10*.h,90)
+  POINT pb[10,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,10*.h,0)
+  POINT pb[10,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,10*.h,0)
+;
+  layer.bags[11] = 5
+  POINT pb[11,1] = TRANS(0.5*.w,0.5*.l,11*.h,0)
+  POINT pb[11,2] = TRANS(0.5*.w,1.5*.l+.g3,11*.h,0)
+  POINT pb[11,3] = TRANS(.w+0.5*.l+.g1,0.5*.w,11*.h,90)
+  POINT pb[11,4] = TRANS(.w+0.5*.l+.g1,1.5*.w+.g2,11*.h,90)
+  POINT pb[11,5] = TRANS(.w+0.5*.l+.g1,2.5*.w+2*.g2,11*.h,90)
+;
+  layer.bags[12] = 5
+  POINT pb[12,1] = TRANS(0.5*.l,0.5*.w,12*.h,90)
+  POINT pb[12,2] = TRANS(0.5*.l,1.5*.w+.g1,12*.h,90)
+  POINT pb[12,3] = TRANS(0.5*.l,2.5*.w+2*.g1,12*.h,90)
+  POINT pb[12,4] = TRANS(.l+0.5*.w+.g1,0.5*.l,12*.h,0)
+  POINT pb[12,5] = TRANS(.l+0.5*.w+.g1,1.5*.l+.g3,12*.h,0)
+;
+.END
+.PROGRAM put.defect(.line.no)@26/12/04 19:54 #0
+;
+  CALL log("Put bag from line:"+$ENCODE(.line.no)+" to defect")
+;
+; Points calculation
+;
+  POINT .pick = #pick[.line.no]
+  POINT .put = #put.defect
+;
+  .pick.z = DZ(.pick)+pick.appro[.line.no]
+;
+  POINT .put.appro = .put
+  POINT/Z .put.appro = TRANS(0,0,.pick.z)
+  POINT .put.depart = .put.appro
+;
+; Motion
+  SPEED 100 ALWAYS
+  ACCURACY 500 ALWAYS
+;
+; Approach
+  JMOVE .put.appro
+; Put point
+  ACCURACY 1
+  LMOVE .put
   BREAK
-  RETURN
+; Open gripper
+  SIGNAL -o.clamp.down
+  SIGNAL o.fingers.open,-o.fingers.close
+  SIGNAL o.plate.open,-o.plate.close
+;
+  CALL grip.check.open
+;
+  LMOVE .put.depart
+;
 .END
-.PROGRAM open_grip() #3425847
-  OPENI 3
-  OPENI 1
-  TWAIT 0.2
-  OPENI 2
-  RETURN
-.END
-.PROGRAM service() #52
-; *******************************************************************
+.PROGRAM put.pallet(.line.no)@26/12/04 19:54 #225
 ;
-; Program:      service
-; Comment:      
-; Author:       Roman Tcekin
+  .product = line.product.no[.line.no]
+  .layer = cur.layer[.line.no]
+  .bag = cur.bag[.line.no]
+  .t.shift = pick.shift[.line.no]-w.bag.length[.line.no]/2
 ;
-; Date:         4/19/2021
+  .$prod = $ENCODE(/L,.product)
+  .$line = $ENCODE(/L,.line.no)
+  .$layer = $ENCODE(/L,.layer)
+  .$bag = $ENCODE(/L,.bag)
 ;
-; *******************************************************************
+  .$no = $ENCODE(/L,.line.no)
+  .$l = $ENCODE(/L,.layer)
+  .$b = $ENCODE(/L,.bag)
+  .$temp = "Put bag from line: "+.$no+" to layer: "+.$l+" bag: "+.$b
+  CALL log(.$temp)
 ;
-  IFPWOVERWRITE 2=" "," MOVING TO SERVICE POSITION "," AFTER PRESS CYCLE START"," "
-  CALL go_home
-  LMOVE #service
-  PAUSE
-  IFPWOVERWRITE 2=" "," RETURNING TO HOME POSITION","AND START MAIN PROG"," "
-  JUMP main
-.END
-.PROGRAM setio() #767
-;******  OUTPUT  ******
-  o_teach = 1 ;to PILS DEDICATED
-  o_green_1 = 2
-  o_green_2 = 3
-; = 4
-; = 5
-; = 6
-; = 7
-; = 8
-; = 9
-; = 10
-; = 11
-; = 12
-; = 13
-; = 14
-; = 15
-; = 16
-; GRIPPER
-  o_clamp_up = 35
-  o_dec_open = 34
-  o_fin_open = 33
-;******  INPUT  ******
-  i_bag[1] = 1001
-  i_bag[2] = 1002
-  i_perm_line[1] = 1003
-  i_perm_line[2] = 1004
-  i_reset[1] = 1005;1005
-  i_reset[2] = 1006;1006
-  i_start[1] = 1007;1007
-  i_start[2] = 1008;1008
-; GRIPPER
-  i_clamp_up = 1037
-  i_dec_close = 1036
-  i_dec_open = 1035
-  i_fin_close = 1034
-  i_fin_open = 1033
-;******  INTERNAL  ******
-  in_home = 2001
-  if_change[1] = 2010
-  if_change[2] = 2011
-  if_reset[1] = 2012
-  if_reset[2] = 2013
-  int_perm_line[1] = 2021
-  int_perm_line[2] = 2022
-  if_line[1] = 2210
-  if_line[2] = 2211
-  int_start[1] = 2251
-  int_start[2] = 2252
-;******  INIT ******
-  IF OPEINFO(1)>=prev_mnt+5000 THEN
-    IFPDISP 2
+; Points calculation
+;
+  POINT .pick = #pick[.line.no]
+  POINT .put.base = #put[.line.no]
+;
+; Calculate shifts
+  .$var = "pallet.shift["+.$prod+","+.$line+"]"
+  IF NOT EXISTTRANS(.$var) THEN
+    POINT pallet.shift[.product,.line.no] = NULL
   END
-  CALL setreal
-.END
-.PROGRAM setreal() #1639
-  sy[1] = 0
-  sy[2] = 0  ;
-.END
-.PROGRAM teach_pick() #0
-  LMOVE pick_point[1]
-  PAUSE
-  LMOVE pick_point[2]
-.END
-.PROGRAM teachframes.pc() #0;
-; *******************************************************************
 ;
-; Program:      teachframes.pc
-; Comment:
-; Author:       Dmitrii Bogachev
+  POINT .put.base = .put.base+pallet.shift[.product,.line.no]
 ;
-; Date:         4/9/2021
-;
-; *******************************************************************
-;
-  .btn_a1 = 2900
-  .lamp_a1 = 2920
-  .btn_b1 = 2901
-  .lamp_b1 = 2921
-  .btn_c1 = 2902
-  .lamp_c1 = 2922
-  .btn_o1 = 2903
-  .lamp_o1 = 2923
-  .btn_set1 = 2930
-  .btn_reset1 = 2931
-  .lamp_f1ok = 2934
-  .btn_a2 = 2904
-  .lamp_a2 = 2924
-  .btn_b2 = 2905
-  .lamp_b2 = 2925
-  .btn_c2 = 2906
-  .lamp_c2 = 2926
-  .btn_o2 = 2907
-  .lamp_o2 = 2927
-  .btn_set2 = 2932
-  .btn_reset2 = 2933
-  .lamp_f2ok = 2935
-  BITS .lamp_a1,8 = 0
-  SIGNAL -.lamp_f1ok
-  SIGNAL -.lamp_f2ok
-  WHILE TRUE DO
-    IF SIG(.btn_a1) THEN
-      HERE a[1]
-      SIGNAL .lamp_a1
-      TWAIT 1
+  IF .line.no==1 THEN
+    .$var = "l1.bag.shift["+.$prod+","+.$layer+","+.$bag+"]"
+    IF NOT EXISTTRANS(.$var) THEN
+      POINT l1.bag.shift[.product,.layer,.bag] = NULL
     END
-;
-    IF SIG(.btn_b1) THEN
-      HERE b[1]
-      SIGNAL .lamp_b1
-      TWAIT 1
-    END
-;
-    IF SIG(.btn_c1) THEN
-      HERE c[1]
-      SIGNAL .lamp_c1
-      TWAIT 1
-    END
-;
-    IF SIG(.btn_o1) THEN
-      HERE o[1]
-      SIGNAL .lamp_o1
-      TWAIT 1
-    END
-;
-    IF SIG(.btn_set1) THEN
-      POINT frm[1] = FRAME(a[1],b[1],c[1],o[1])
-      SIGNAL .lamp_f1ok
-      BITS .lamp_a1,4 = 0
-      TWAIT 1
-    END
-    IF SIG(.btn_reset1) THEN
-      SIGNAL -.lamp_f1ok
-      BITS .lamp_a1,4 = 0
-      TWAIT 1
-    END
-;
-;
-    IF SIG(.btn_a2) THEN
-      HERE a[2]
-      SIGNAL .lamp_a2
-      TWAIT 1
-    END
-;
-    IF SIG(.btn_b2) THEN
-      HERE b[2]
-      SIGNAL .lamp_b2
-      TWAIT 1
-    END
-;
-    IF SIG(.btn_c2) THEN
-      HERE c[2]
-      SIGNAL .lamp_c2
-      TWAIT 1
-    END
-;
-    IF SIG(.btn_o2) THEN
-      HERE o[2]
-      SIGNAL .lamp_o2
-      TWAIT 1
-    END
-;
-    IF SIG(.btn_set2) THEN
-      POINT frm[2] = FRAME(a[2],b[2],c[2],o[2])
-      SIGNAL .lamp_f2ok
-      BITS .lamp_a2,4 = 0
-      TWAIT 1
-    END
-    IF SIG(.btn_reset2) THEN
-      SIGNAL -.lamp_f2ok
-      BITS .lamp_a2,4 = 0
-      TWAIT 1
-    END
-  END
-.END
-.PROGRAM type_1(.line) #95; 445x305x120 1200x800
-; *******************************************************************
-;
-; Program:      type_1
-; Comment:      445x305x120 1200x800
-; Author:       Roman Tcekin
-;
-; Date:         3/26/2021
-;
-; *******************************************************************
-;
-  WHILE FALSE DO
-    .line = 1
-    PAUSE
-    .line = 2
-    PAUSE
-  END
-  h[.line] = 120 ; Z
-  l[.line] = 445 ; Y
-  w[.line] = 297   ; X
-  layers[.line] = 7
-  bags[.line] = 56
-  pattern[.line] = 1
-  h_coeff[.line] = 0.9
-  IF .line==1 THEN
-    y_tool_corr[.line] = 35
-    sy[.line] = 0
+    POINT .put.base = .put.base+l1.bag.shift[.product,.layer,.bag]
   ELSE
-    y_tool_corr[.line] = 0
-    sy[.line] = 50
+    .$var = "l2.bag.shift["+.$prod+","+.$layer+","+.$bag+"]"
+    IF NOT EXISTTRANS(.$var) THEN
+      POINT l2.bag.shift[.product,.layer,.bag] = NULL
+    END
+    POINT .put.base = .put.base+l2.bag.shift[.product,.layer,.bag]
   END
-  RETURN
+;
+  POINT .put = .put.base+put.base[.line.no,.layer,.bag]
+  POINT .put = .put+TRANS(0,-.t.shift,0)
+;
+  .pick.z = DZ(.pick)+pick.appro[.line.no]
+  .put.z = DZ(.put)+put.appro[.line.no]
+  .z.appro = MAXVAL(.put.z,.pick.z)
+  CALL log("Calculated z.appro for put:"+$ENCODE(.z.appro))
+;
+  POINT .put.appro = .put
+  POINT .pick.appro = .pick
+  POINT/Z .put.appro = TRANS(0,0,.z.appro)
+  POINT/Z .pick.appro = .put.appro
+  POINT .put.depart = .put.appro
+;
+; Motion
+  SPEED 100 ALWAYS
+  ACCURACY 500 ALWAYS
+;
+; Approach
+  JMOVE .put.appro
+; Put point
+  ACCURACY 1
+  LMOVE .put
+  BREAK
+; Open gripper
+  SIGNAL -o.clamp.down
+  SIGNAL o.fingers.open,-o.fingers.close
+  SIGNAL o.plate.open,-o.plate.close
+;
+  CALL grip.check.open
+;
+  cur.bag[.line.no] = cur.bag[.line.no]+1
+  IF cur.bag[.line.no]>w.layer.bags[.line.no,.layer] THEN
+    cur.layer[.line.no] = cur.layer[.line.no]+1
+    cur.bag[.line.no] = 1
+  END
+;
+  LMOVE .put.depart
+  JMOVE .pick.appro
+;
 .END
-.PROGRAM type_2(.line) #27; 460x300x120 1200x800
-; *******************************************************************
+.PROGRAM safe.home()@26/12/04 19:54 #6;
 ;
-; Program:      type_2
-; Comment:      460x300x120 1200x800
-; Author:       Roman Tcekin
-;
-; Date:         3/26/2021
-;
-; *******************************************************************
-;
-  WHILE FALSE DO
-    .line = 1
-    PAUSE
-    .line = 2
-    PAUSE
+; Check if robot already in home
+  IF SIG(do.home) THEN
+    CALL log("Robot is already in home position")
+    CALL grip.release
+    RETURN
   END
-  h[.line] = 125 ; Z
-  l[.line] = 440 ; Y
-  w[.line] = 300; X
-  layers[.line] = 7
-  bags[.line] = 56
-  pattern[.line] = 2
-  h_coeff[.line] = 0.9
-  IF .line==1 THEN
-    y_tool_corr[.line] = 35
-    sx[.line] = 0
-  ELSE
-    y_tool_corr[.line] = 0
-    sx[.line] = 0
-  END
+;
+; Set small speed
+  SPEED 10 ALWAYS
+  ACCURACY 50 ALWAYS
+;
+; Motion
+  HERE .pose
+  POINT/Z .pose = #HOME(1)
+  LMOVE .pose
+  CALL log("Perform safe motion to home position: going up")
+  HOME
+  CALL log("Perform safe motion to home position: move to home")
+  CALL grip.release
+  TWAIT 2
   RETURN
+;
 .END
-.PROGRAM type_3(.line) #65; 580x380x120 1200x1000
-; *******************************************************************
+.PROGRAM set.io.pc()@26/12/04 19:54 #8
 ;
-; Program:      type_3
-; Comment:      580x380x120 1200x1000
-; Author:       Roman Tcekin
+; Robot internal I/O
 ;
-; Date:         3/26/2021
+; Outputs
 ;
-; *******************************************************************
+  do.teach = 1
+  o.lamp.green[1] = 2
+  o.lamp.green[2] = 3
 ;
-  WHILE FALSE DO
-    .line = 1
-    PAUSE
-    .line = 2
-    PAUSE
-  END
-  h[.line] = 130 ; Z
-  l[.line] = 580 ; Y
-  w[.line] = 380 ; X
-  layers[.line] = 9
-  bags[.line] = 45
-  pattern[.line] = 3
-  h_coeff[.line] = 0.9
-  IF .line==1 THEN
-    y_tool_corr[.line] = 50;35
-    sx[.line] = 0
-  ELSE
-    y_tool_corr[.line] = 0
-    sx[.line] = 0
-  END
-  RETURN
+  do.error = 30
+  do.cs = 31
+  do.motor = 32
+;
+; Inputs
+;
+  i.bag.ready[1] = 1001
+  s.bag.ready[1] = 2101
+  x.bag.ready[1] = 2201
+;
+  i.bag.ready[2] = 1002
+  s.bag.ready[2] = 2102
+  x.bag.ready[2] = 2202
+;
+  i.line.safe[1] = 1003
+  s.line.safe[1] = 2103
+  x.line.safe[1] = 2203
+;
+  i.line.safe[2] = 1004
+  s.line.safe[2] = 2104
+  x.line.safe[2] = 2204
+;
+  i.btn.stop[1] = 1005
+  s.btn.stop[1] = 2105
+  x.btn.stop[1] = 2205
+;
+  i.btn.stop[2] = 1006
+  s.btn.stop[2] = 2106
+  x.btn.stop[2] = 2206
+;
+  i.btn.start[1] = 1007
+  s.btn.start[1] = 2107
+  x.btn.start[1] = 2207
+;
+  i.btn.start[2] = 1008
+  s.btn.start[2] = 2108
+  x.btn.start[2] = 2208
+;
+  i.bag.defect[1] = 1011
+  s.bag.defect[1] = 2111
+  x.bag.defect[1] = 2211
+;
+  i.bag.defect[2] = 1012
+  s.bag.defect[2] = 2112
+  x.bag.defect[2] = 2212
+;
+  di.error = 1030
+  di.cs = 1031
+  di.motor = 1032
+;
+;
+; Gripper IO
+;
+; Gripper outputs
+;
+  o.fingers.open = 33
+  o.fingers.close = 34
+  o.plate.open = 35
+  o.plate.close = 36
+  o.clamp.down = 37
+;
+; Gripper input
+;
+  i.fin.l.opened = 1033
+  s.fin.l.opened = 2133
+  x.fin.l.opened = 2233
+;
+  i.fin.r.opened = 1034
+  s.fin.r.opened = 2134
+  x.fin.r.opened = 2234
+;
+  i.fin.l.closed = 1035
+  s.fin.l.closed = 2135
+  x.fin.l.closed = 2235
+;
+  i.fin.r.closed = 1036
+  s.fin.r.closed = 2136
+  x.fin.r.closed = 2236
+;
+  i.plt.l.opened = 1037
+  s.plt.l.opened = 2137
+  x.plt.l.opened = 2237
+;
+  i.plt.r.opened = 1038
+  s.plt.r.opened = 2138
+  x.plt.r.opened = 2238
+;
+  i.plt.l.closed = 1039
+  s.plt.l.closed = 2139
+  x.plt.l.closed = 2239
+;
+  i.plt.r.closed = 1040
+  s.plt.r.closed = 2140
+  x.plt.r.closed = 2240
+;
+  i.clamp.up = 1041
+  s.clamp.up = 2141
+  x.clamp.up = 2241
+;
+  i.clamp.down = 1042
+  s.clamp.down = 2142
+  x.clamp.down = 2242
+;
+  i.air.on = 1043
+  s.air.on = 2143
+  x.air.on = 2243
+;
+; Internal signals
+; IFP page change 2001-2008
+  di.ifp.page[1] = 2001
+  di.ifp.page[2] = 2002
+  di.ifp.page[3] = 2003
+  di.ifp.page[4] = 2004
+  di.ifp.page[5] = 2005
+  di.ifp.page[6] = 2006
+  di.ifp.page[7] = 2007
+  di.ifp.page[8] = 2008
+  di.reset.main = 2009
+;
+  do.home = 2010
+;
+  s.apply.product[1] = 2011
+  s.apply.product[2] = 2012
+;
+  s.upd.prod.list = 2013
+;
+  s.prime.main = 2014
+  s.prime.home = 2015
+  s.prime.teach = 2016
+  s.prime.service = 2017
+  s.prime.test = 2018
+;
+  s.apply.pal.sht[1] = 2019
+  s.apply.pal.sht[2] = 2020
+;
+  s.apply.bag[1] = 2021
+  s.apply.bag[2] = 2022
+;
+  s.apply.layer[1] = 2023
+  s.apply.layer[2] = 2024
+;
+;s.apply.even[1] 
+;s.apply.even[2] 
+;
+  x.line.started[1] = 2300
+  x.line.started[2] = 2301
+;
+  x.pick.ready[1] = 2302
+  x.pick.ready[2] = 2303
+;
+  x.pallet.full[1] = 2304
+  x.pallet.full[2] = 2305
+;
+  x.stop[1] = 2306
+  x.stop[2] = 2307
+;
+  x.defect.put[1] = 2308
+  x.defect.put[2] = 2309
+;
+  x.move.to.home = 2310
+;
+  x.pallet.free[1] = 2311
+  x.pallet.free[2] = 2312
+;
+  x.pg.selected[1] = 2313
+  x.pg.selected[2] = 2314
+;
+  z.line.blink[1] = 3065
+  z.line.blink[2] = 3066
+;
+  z.reset.tmr[1] = 3001
+  z.reset.tmr[2] = 3002
+;
 .END
-.PROGRAM type_4(.line) #249; 620x420x120 1200x1000
-; *******************************************************************
+.PROGRAM set.product(.line.no)@26/12/04 19:54 #5
 ;
-; Program:      type_4
-; Comment:      620x420x120 1200x1000
-; Author:       Roman Tcekin
+  IF $product.names[ifp.prod.no[.line.no]]<>"Empty" THEN
 ;
-; Date:         3/26/2021
+    line.product.no[.line.no] = ifp.prod.no[.line.no]
+    CALL load.prod.data(.line.no)
+    CALL calc.points(.line.no)
 ;
-; *******************************************************************
+    cur.layer[.line.no] = 1
+    cur.bag[.line.no] = 1
 ;
-  WHILE FALSE DO
-    .line = 1
-    PAUSE
-    .line = 2
-    PAUSE
-  END
-  h[.line] = 120 ; Z
-  l[.line] = 620 ; Y
-  w[.line] = 420 ; X
-  layers[.line] = 9
-  bags[.line] = 45
-  pattern[.line] = 4
-  h_coeff[.line] = 0.9
-  IF .line==1 THEN
-    y_tool_corr[.line] = 35
-    sx[.line] = 10
   ELSE
-    y_tool_corr[.line] = 35
-    sx[.line] = -20
+;
+    line.product.no[.line.no] = -1
   END
-  RETURN
+;
+  CALL disp.product
+;
 .END
-.PROGRAM type_5(.line) #132; 570x370x110 1200x1000
-; *******************************************************************
+.PROGRAM set.switches.pc()@26/12/04 19:54 #2
 ;
-; Program:      type_5
-; Comment:      570x370x120 1200x1000
-; Author:       Roman Tcekin
+; System switches
+  CP ON
+  PREFETCH.SIGINS OFF
+  QTOOL OFF
+  REP_ONCE ON
+  HOLD.STEP ON
+  DISP.EXESTEP ON
+  PROG.DATE ON
+  ABS.SPEED ON
+  ERRSTART.PC ON
+  AUTOSTART.PC ON
 ;
-; Date:         3/26/2021
-;
-; *******************************************************************
-;
-  WHILE FALSE DO
-    .line = 1
-    PAUSE
-    .line = 2
-    PAUSE
-  END
-  h[.line] = 120 ; Z
-  l[.line] = 570 ; Y
-  w[.line] = 370 ; X
-  layers[.line] = 9
-  bags[.line] = 45
-  pattern[.line] = 5
-  IF .line==1 THEN
-    y_tool_corr[.line] = 35
-    sx[.line] = 10
-    h_coeff[.line] = 1
-  ELSE
-    y_tool_corr[.line] = 25
-    sx[.line] = 0
-    h_coeff[.line] = 1
-  END
-  RETURN
 .END
-.PROGRAM type_6(.line) #55; 600x380x120 1200x1000
-; *******************************************************************
+.PROGRAM set.vars.pc()@26/12/04 19:54 #2
 ;
-; Program:      type_6
-; Comment:      600x380x120 1200x1000
-; Author:       Roman Tcekin
+  POINT tool.gripper = TRANS(0,0,350,0,0,0)
+  SETHOME 100,#PPOINT(0,0,0,0)
+  POINT #transport = #PPOINT(0,-46,-34,0)
 ;
-; Date:         3/26/2021
+  max.product.cnt = 255
 ;
-; *******************************************************************
+  color.green = 4
+  color.pink = 8
+  color.yellow = 6
+  color.black = 10
+  color.white = 15
 ;
-  WHILE FALSE DO
-    .line = 1
-    PAUSE
-    .line = 2
-    PAUSE
-  END
-  h[.line] = 120 ; Z
-  l[.line] = 600 ; Y
-  w[.line] = 410 ; X
-  layers[.line] = 7
-  bags[.line] = 35
-  pattern[.line] = 6
-  h_coeff[.line] = 0.9
-  IF .line==1 THEN
-    y_tool_corr[.line] = 35
-    sx[.line] = 0
-  ELSE
-    y_tool_corr[.line] = 0
-    sx[.line] = 0
-  END
-  RETURN
+; Default pick and put approach distances
+  CALL ciner("pick.appro[1]",pick.appro[1],400)
+  CALL ciner("pick.appro[2]",pick.appro[2],400)
+;
+  CALL ciner("clamp.appro[1]",clamp.appro[1],100)
+  CALL ciner("clamp.appro[2]",clamp.appro[2],100)
+;
+  CALL ciner("put.appro[1]",put.appro[1],400)
+  CALL ciner("put.appro[2]",put.appro[2],400)
+;
+  CALL ciner("drop.appro[1]",drop.appro[1],100)
+  CALL ciner("drop.appro[2]",drop.appro[2],100)
+;
+  CALL ciner("line.product.no[1]",line.product.no[1],-1)
+  CALL ciner("line.product.no[2]",line.product.no[2],-1)
+;
+  CALL ciner("pick.shift[1]",pick.shift[1],342)
+  CALL ciner("pick.shift[2]",pick.shift[2],342)
+;
+  CALL ciner("drop.appro.def",drop.appro.def,200)
+;
+  CALL ciner("pick.x.shift[1]",pick.x.shift[1],0)
+  CALL ciner("pick.x.shift[2]",pick.x.shift[2],0)
+  CALL ciner("pick.y.shift[1]",pick.y.shift[1],0)
+  CALL ciner("pick.y.shift[2]",pick.y.shift[2],0)
+  CALL ciner("pick.z.shift[1]",pick.z.shift[1],0)
+  CALL ciner("pick.z.shift[2]",pick.z.shift[2],0)
+  CALL ciner("pick.a.shift[1]",pick.a.shift[1],0)
+  CALL ciner("pick.a.shift[2]",pick.a.shift[2],0)
+;
+  ifp.prod.no[1] = -1
+  ifp.prod.no[2] = -1
+;
+  ifp.list.page = 1
+  ifp.last.page = 1
+;
+; Last selected elements for correction tool
+  ifp.last.prod[1] = -1
+  ifp.last.prod[2] = -1
+;
+  ifp.curr.layer[1] = 1
+  ifp.curr.layer[2] = 1
+  ifp.last.layer[1] = -1
+  ifp.last.layer[2] = -1
+;
+  ifp.curr.bag[1] = 1
+  ifp.curr.bag[2] = 1
+  ifp.last.bag[1] = -1
+  ifp.last.bag[2] = -1
+;
+; Corrections on interface panel
+  ifp.pal.x.shift[1] = 0
+  ifp.pal.x.shift[2] = 0
+  ifp.pal.y.shift[1] = 0
+  ifp.pal.y.shift[2] = 0
+  ifp.pal.z.shift[1] = 0
+  ifp.pal.z.shift[2] = 0
+  ifp.pal.a.shift[1] = 0
+  ifp.pal.a.shift[2] = 0
+;
+  ifp.bag.x.shift[1] = 0
+  ifp.bag.x.shift[2] = 0
+  ifp.bag.y.shift[1] = 0
+  ifp.bag.y.shift[2] = 0
+  ifp.bag.z.shift[1] = 0
+  ifp.bag.z.shift[2] = 0
+;
+;ifp.l1.x.shift
+;ifp.locv.cur.y = 0
+;ifp.locv.cur.z = 0
+;ifp.locv.cur.a = 0
+;
+;
 .END
-.PROGRAM type_7(.line) #180; 580x380x120 1200x1000
-; *******************************************************************
+.PROGRAM t.pick(.line.no)@26/12/04 19:54 #0
 ;
-; Program:      type_3
-; Comment:      580x380x120 1200x1000
-; Author:       Roman Tcekin
+; Points calculation
 ;
-; Date:         3/26/2021
+  .layer = cur.layer[.line.no]
+  .bag = cur.bag[.line.no]
 ;
-; *******************************************************************
+  POINT .pick = #pick[.line.no]
 ;
-  WHILE FALSE DO
-    .line = 1
-    PAUSE
-    .line = 2
-    PAUSE
-  END
-  h[.line] = 120 ; Z
-  l[.line] = 580 ; Y
-  w[.line] = 380 ; X
-  layers[.line] = 10
-  bags[.line] = 50
-  pattern[.line] = 7
-  h_coeff[.line] = 0.9
-  IF .line==1 THEN
-    y_tool_corr[.line] = 50
-    sx[.line] = 0
-  ELSE
-    y_tool_corr[.line] = 0
-    sx[.line] = 0
-  END
-  RETURN
+  .pick.z = DZ(.pick)+pick.appro[.line.no]
+  .put.z = DZ(put.base[.line.no,.layer,.bag])+put.appro[.line.no]
+  .z.appro = MAXVAL(.put.z,.pick.z)
+;
+  POINT .pick.appro = .pick
+  POINT .clamp.appro = .pick
+  POINT/Z .pick.appro = TRANS(0,0,.z.appro)
+  POINT .clamp.appro = .clamp.appro+TRANS(0,0,-clamp.appro[.line.no])
+  POINT .pick.depart = .pick.appro
+;
+; Open gripper for just in case
+  CALL grip.release
+;
+; Motion
+  SPEED 100 ALWAYS
+  ACCURACY 500 ALWAYS
+;
+; Approach
+  JMOVE .pick.appro
+  CALL grip.check.open
+;
+; Approach to clamp
+  ACCURACY 10
+  LMOVE .clamp.appro
+; Close gripper without BREAK
+  SIGNAL o.plate.close,-o.plate.open
+  SIGNAL o.fingers.close,-o.fingers.open
+; Pick point
+  ACCURACY 1
+  LMOVE .pick
+;BREAK
+;
+; Close gripper
+  SWAIT x.plt.l.closed,x.plt.r.closed
+  SWAIT x.fin.l.closed,x.fin.r.closed
+;
+; Depart
+  LMOVE .pick.depart
+;
+; Down clamp while move
+  SIGNAL o.clamp.down
+;
 .END
-.PROGRAM type_8(.line) #2; 500x330x120 1200x1000
-; *******************************************************************
+.PROGRAM t.put.defect(.line.no)@26/12/04 19:54 #0
 ;
-; Program:      type_8
-; Comment:      500x330x120 1200x1000
-; Author:       Roman Tcekin
+; Points calculation
 ;
-; Date:         3/26/2021
+  POINT .pick = #pick[.line.no]
+  POINT .put = #put.defect
 ;
-; *******************************************************************
+  .pick.z = DZ(.pick)+pick.appro[.line.no]
 ;
-  WHILE FALSE DO
-    .line = 1
-    PAUSE
-    .line = 2
-    PAUSE
+  POINT .put.appro = .put
+  POINT .drop.appro = .put
+  POINT/Z .put.appro = TRANS(0,0,.pick.z)
+  POINT .drop.appro = .drop.appro+TRANS(0,0,-drop.appro.def)
+  POINT .put.depart = .put.appro
+;
+; Motion
+  SPEED 100 ALWAYS
+  ACCURACY 500 ALWAYS
+;
+; Approach
+  JMOVE .put.appro
+; Approach to drop
+  ACCURACY 10
+  LMOVE .drop.appro
+; Open gripper without BREAK
+  SIGNAL -o.clamp.down
+  SIGNAL o.fingers.open,-o.fingers.close
+  SIGNAL o.plate.open,-o.plate.close
+; Put point
+  ACCURACY 1
+  LMOVE .put
+;
+  CALL grip.check.open
+;
+  LMOVE .put.depart
+;
+.END
+.PROGRAM t.put.pallet(.line.no)@26/12/04 19:54 #0
+;
+; Points calculation
+;
+  .layer = cur.layer[.line.no]
+  .bag = cur.bag[.line.no]
+  .t.shift = pick.shift[.line.no]-w.bag.length[.line.no]/2
+;
+  POINT .pick = #pick[.line.no]
+  POINT .put.base = #put[.line.no]
+  POINT .put = .put.base+put.base[.line.no,.layer,.bag]
+  POINT .put = .put+TRANS(0,-.t.shift,0)
+;
+  .pick.z = DZ(.pick)+pick.appro[.line.no]
+  .put.z = DZ(put.base[.line.no,.layer,.bag])+put.appro[.line.no]
+  .z.appro = MAXVAL(.put.z,.pick.z)
+;
+  POINT .put.appro = .put
+  POINT .drop.appro = .put
+  POINT/Z .put.appro = TRANS(0,0,.z.appro)
+  POINT .drop.appro = .drop.appro+TRANS(0,0,-drop.appro[.line.no])
+  POINT .put.depart = .put.appro
+;
+; Motion
+  SPEED 100 ALWAYS
+  ACCURACY 500 ALWAYS
+;
+; Approach
+  JMOVE .put.appro
+; Approach to drop
+  ACCURACY 10
+  LMOVE .drop.appro
+; Open gripper without BREAK
+  SIGNAL -o.clamp.down
+  SIGNAL o.fingers.open,-o.fingers.close
+  SIGNAL o.plate.open,-o.plate.close
+; Put point
+  ACCURACY 1
+  LMOVE .put
+;
+  CALL grip.check.open
+;
+  cur.bag[.line.no] = cur.bag[.line.no]+1
+  IF cur.bag[.line.no]>w.layer.bags[.line.no,.layer] THEN
+    cur.layer[.line.no] = cur.layer[.line.no]+1
+    cur.bag[.line.no] = 1
   END
-  h[.line] = 120 ; Z
-  l[.line] = 500 ; Y
-  w[.line] = 330 ; X
-  layers[.line] = 8
-  bags[.line] = 56
-  pattern[.line] = 8
-  h_coeff[.line] = 0.9
-  IF .line==1 THEN
-    y_tool_corr[.line] = 30
-  ELSE
-    y_tool_corr[.line] = 0
-  END
-  RETURN
+;
+  LMOVE .put.depart
+;
 .END
 .TRANS
-a[1] -2639.592773 157.946289 -14.629530 -178.795166 180.000000 0.000000
-a[2] 1565.615845 340.258087 75.956642 49.900494 180.000000 0.000000
-b[1] -1687.093872 156.334076 -14.636172 -178.794724 180.000000 0.000000
-b[2] 2342.375244 372.783936 75.951988 49.900711 180.000000 0.000000
-c[1] -1683.895874 -958.318176 -14.633610 -178.794525 180.000000 0.000000
-c[2] 1569.737549 -811.354553 75.961037 49.901577 180.000000 0.000000
-frm[1] -2626.593018 212.945999 35.370468 -161.615891 179.999588 18.481085
-frm[2] 1550.513794 344.954376 35.000000 -64.121529 179.999710 115.876862
-frm_tmp 1540.513184 364.954102 34.999886 -64.121529 179.999710 115.876862
-o[1] -2466.541016 156.000275 -14.633040 -178.793396 180.000000 0.000000
-o[2] 1565.922241 340.214874 75.956306 49.900650 180.000000 0.000000
-pick 837.139099 1439.870728 737.758484 88.317970 180.000000 0.000000
-pick_point[1] -976.170349 1106.177246 739.848755 -178.597443 180.000000 0.000000
-pick_point[2] 837.139099 1439.870728 737.758484 88.317970 180.000000 0.000000
-pick_z 837.139099 1439.870728 1507.002930 88.317970 180.000000 0.000000
-put 1575.528687 -265.040405 1007.002869 -64.121529 179.999710 -154.123138
-put_z 1575.528687 -265.040405 1507.002930 -64.121529 179.999710 -154.123138
-safeup 959.950745 1337.819946 1600.000000 88.499931 180.000000 0.000000
-zsafe 0.000000 0.000000 1600.000000 0.000000 0.000000 0.000000
+bp[1,1] 247.500000 290.000000 110.000000 90.000053 0.000000 0.000000
+bp[1,2] 247.500000 870.000000 110.000000 90.000053 0.000000 0.000000
+bp[1,3] 785.000000 247.500000 110.000000 0.000000 0.000000 0.000000
+bp[1,4] 785.000000 742.500000 110.000000 0.000000 0.000000 0.000000
+bp[1,5] 785.000000 1237.500000 110.000000 0.000000 0.000000 0.000000
+bp[2,1] 290.000000 247.500000 220.000000 0.000000 0.000000 0.000000
+bp[2,2] 290.000000 742.500000 220.000000 0.000000 0.000000 0.000000
+bp[2,3] 290.000000 1237.500000 220.000000 0.000000 0.000000 0.000000
+bp[2,4] 827.500000 290.000000 220.000000 90.000053 0.000000 0.000000
+bp[2,5] 827.500000 870.000000 220.000000 90.000053 0.000000 0.000000
+bp[3,1] 247.500000 290.000000 330.000000 90.000053 0.000000 0.000000
+bp[3,2] 247.500000 870.000000 330.000000 90.000053 0.000000 0.000000
+bp[3,3] 785.000000 247.500000 330.000000 0.000000 0.000000 0.000000
+bp[3,4] 785.000000 742.500000 330.000000 0.000000 0.000000 0.000000
+bp[3,5] 785.000000 1237.500000 330.000000 0.000000 0.000000 0.000000
+bp[4,1] 290.000000 247.500000 440.000000 0.000000 0.000000 0.000000
+bp[4,2] 290.000000 742.500000 440.000000 0.000000 0.000000 0.000000
+bp[4,3] 290.000000 1237.500000 440.000000 0.000000 0.000000 0.000000
+bp[4,4] 827.500000 290.000000 440.000000 90.000053 0.000000 0.000000
+bp[4,5] 827.500000 870.000000 440.000000 90.000053 0.000000 0.000000
+bp[5,1] 247.500000 290.000000 550.000000 90.000053 0.000000 0.000000
+bp[5,2] 247.500000 870.000000 550.000000 90.000053 0.000000 0.000000
+bp[5,3] 785.000000 247.500000 550.000000 0.000000 0.000000 0.000000
+bp[5,4] 785.000000 742.500000 550.000000 0.000000 0.000000 0.000000
+bp[5,5] 785.000000 1237.500000 550.000000 0.000000 0.000000 0.000000
+bp[6,1] 290.000000 247.500000 660.000000 0.000000 0.000000 0.000000
+bp[6,2] 290.000000 742.500000 660.000000 0.000000 0.000000 0.000000
+bp[6,3] 290.000000 1237.500000 660.000000 0.000000 0.000000 0.000000
+bp[6,4] 827.500000 290.000000 660.000000 90.000053 0.000000 0.000000
+bp[6,5] 827.500000 870.000000 660.000000 90.000053 0.000000 0.000000
+bp[7,1] 247.500000 290.000000 770.000000 90.000053 0.000000 0.000000
+bp[7,2] 247.500000 870.000000 770.000000 90.000053 0.000000 0.000000
+bp[7,3] 785.000000 247.500000 770.000000 0.000000 0.000000 0.000000
+bp[7,4] 785.000000 742.500000 770.000000 0.000000 0.000000 0.000000
+bp[7,5] 785.000000 1237.500000 770.000000 0.000000 0.000000 0.000000
+bp[8,1] 290.000000 247.500000 880.000000 0.000000 0.000000 0.000000
+bp[8,2] 290.000000 742.500000 880.000000 0.000000 0.000000 0.000000
+bp[8,3] 290.000000 1237.500000 880.000000 0.000000 0.000000 0.000000
+bp[8,4] 827.500000 290.000000 880.000000 90.000053 0.000000 0.000000
+bp[8,5] 827.500000 870.000000 880.000000 90.000053 0.000000 0.000000
+bp[9,1] 247.500000 290.000000 990.000000 90.000053 0.000000 0.000000
+bp[9,2] 247.500000 870.000000 990.000000 90.000053 0.000000 0.000000
+bp[9,3] 785.000000 247.500000 990.000000 0.000000 0.000000 0.000000
+bp[9,4] 785.000000 742.500000 990.000000 0.000000 0.000000 0.000000
+bp[9,5] 785.000000 1237.500000 990.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,1,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,1,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,1,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,1,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,1,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,2,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,2,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,2,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,2,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,2,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,3,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,3,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,3,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,3,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,3,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,4,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,4,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,4,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,4,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,4,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,5,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,5,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,5,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,5,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,5,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,6,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,6,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,6,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,6,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,6,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,7,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,7,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,7,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,7,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,7,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,8,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,8,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,8,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,8,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,8,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,9,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,9,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,9,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,9,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,9,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[5,1,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[1,1,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[2,1,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[2,1,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+pallet.shift[1,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+pallet.shift[2,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+pallet.shift[2,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+pallet.shift[5,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+pb[1,1] 190.000000 290.000000 120.000000 0.000000 0.000000 0.000000
+pb[1,2] 190.000000 890.000000 120.000000 0.000000 0.000000 0.000000
+pb[1,3] 690.000000 190.000000 120.000000 90.000008 0.000000 0.000000
+pb[1,4] 690.000000 590.000000 120.000000 90.000008 0.000000 0.000000
+pb[1,5] 690.000000 990.000000 120.000000 90.000008 0.000000 0.000000
+pb[1,6] 782.500000 1012.500000 120.000000 0.000000 0.000000 0.000000
+pb[1,7] 222.500000 617.500000 120.000000 90.000008 0.000000 0.000000
+pb[1,8] 712.500000 617.500000 120.000000 90.000008 0.000000 0.000000
+pb[2,1] 290.000000 190.000000 240.000000 90.000008 0.000000 0.000000
+pb[2,2] 290.000000 590.000000 240.000000 90.000008 0.000000 0.000000
+pb[2,3] 290.000000 990.000000 240.000000 90.000008 0.000000 0.000000
+pb[2,4] 790.000000 290.000000 240.000000 0.000000 0.000000 0.000000
+pb[2,5] 790.000000 890.000000 240.000000 0.000000 0.000000 0.000000
+pb[2,6] 712.500000 462.500000 240.000000 90.000008 0.000000 0.000000
+pb[2,7] 712.500000 772.500000 240.000000 90.000008 0.000000 0.000000
+pb[2,8] 712.500000 1082.500000 240.000000 90.000008 0.000000 0.000000
+pb[3,1] 190.000000 290.000000 360.000000 0.000000 0.000000 0.000000
+pb[3,2] 190.000000 890.000000 360.000000 0.000000 0.000000 0.000000
+pb[3,3] 690.000000 190.000000 360.000000 90.000008 0.000000 0.000000
+pb[3,4] 690.000000 590.000000 360.000000 90.000008 0.000000 0.000000
+pb[3,5] 690.000000 990.000000 360.000000 90.000008 0.000000 0.000000
+pb[3,6] 782.500000 1012.500000 360.000000 0.000000 0.000000 0.000000
+pb[3,7] 222.500000 617.500000 360.000000 90.000008 0.000000 0.000000
+pb[3,8] 712.500000 617.500000 360.000000 90.000008 0.000000 0.000000
+pb[4,1] 290.000000 190.000000 480.000000 90.000008 0.000000 0.000000
+pb[4,2] 290.000000 590.000000 480.000000 90.000008 0.000000 0.000000
+pb[4,3] 290.000000 990.000000 480.000000 90.000008 0.000000 0.000000
+pb[4,4] 790.000000 290.000000 480.000000 0.000000 0.000000 0.000000
+pb[4,5] 790.000000 890.000000 480.000000 0.000000 0.000000 0.000000
+pb[4,6] 712.500000 462.500000 480.000000 90.000008 0.000000 0.000000
+pb[4,7] 712.500000 772.500000 480.000000 90.000008 0.000000 0.000000
+pb[4,8] 712.500000 1082.500000 480.000000 90.000008 0.000000 0.000000
+pb[5,1] 190.000000 290.000000 600.000000 0.000000 0.000000 0.000000
+pb[5,2] 190.000000 890.000000 600.000000 0.000000 0.000000 0.000000
+pb[5,3] 690.000000 190.000000 600.000000 90.000008 0.000000 0.000000
+pb[5,4] 690.000000 590.000000 600.000000 90.000008 0.000000 0.000000
+pb[5,5] 690.000000 990.000000 600.000000 90.000008 0.000000 0.000000
+pb[5,6] 782.500000 1012.500000 600.000000 0.000000 0.000000 0.000000
+pb[5,7] 222.500000 617.500000 600.000000 90.000008 0.000000 0.000000
+pb[5,8] 712.500000 617.500000 600.000000 90.000008 0.000000 0.000000
+pb[6,1] 290.000000 190.000000 720.000000 90.000008 0.000000 0.000000
+pb[6,2] 290.000000 590.000000 720.000000 90.000008 0.000000 0.000000
+pb[6,3] 290.000000 990.000000 720.000000 90.000008 0.000000 0.000000
+pb[6,4] 790.000000 290.000000 720.000000 0.000000 0.000000 0.000000
+pb[6,5] 790.000000 890.000000 720.000000 0.000000 0.000000 0.000000
+pb[6,6] 712.500000 462.500000 720.000000 90.000008 0.000000 0.000000
+pb[6,7] 712.500000 772.500000 720.000000 90.000008 0.000000 0.000000
+pb[6,8] 712.500000 1082.500000 720.000000 90.000008 0.000000 0.000000
+pb[7,1] 190.000000 290.000000 840.000000 0.000000 0.000000 0.000000
+pb[7,2] 190.000000 890.000000 840.000000 0.000000 0.000000 0.000000
+pb[7,3] 690.000000 190.000000 840.000000 90.000008 0.000000 0.000000
+pb[7,4] 690.000000 590.000000 840.000000 90.000008 0.000000 0.000000
+pb[7,5] 690.000000 990.000000 840.000000 90.000008 0.000000 0.000000
+pb[7,6] 782.500000 1012.500000 840.000000 0.000000 0.000000 0.000000
+pb[7,7] 222.500000 617.500000 840.000000 90.000008 0.000000 0.000000
+pb[7,8] 712.500000 617.500000 840.000000 90.000008 0.000000 0.000000
+pb[8,1] 290.000000 190.000000 960.000000 90.000008 0.000000 0.000000
+pb[8,2] 290.000000 590.000000 960.000000 90.000008 0.000000 0.000000
+pb[8,3] 290.000000 990.000000 960.000000 90.000008 0.000000 0.000000
+pb[8,4] 790.000000 290.000000 960.000000 0.000000 0.000000 0.000000
+pb[8,5] 790.000000 890.000000 960.000000 0.000000 0.000000 0.000000
+pb[8,6] 712.500000 462.500000 960.000000 90.000008 0.000000 0.000000
+pb[8,7] 712.500000 772.500000 960.000000 90.000008 0.000000 0.000000
+pb[8,8] 712.500000 1082.500000 960.000000 90.000008 0.000000 0.000000
+pb[9,1] 190.000000 290.000000 1080.000000 0.000000 0.000000 0.000000
+pb[9,2] 190.000000 890.000000 1080.000000 0.000000 0.000000 0.000000
+pb[9,3] 690.000000 190.000000 1080.000000 90.000008 0.000000 0.000000
+pb[9,4] 690.000000 590.000000 1080.000000 90.000008 0.000000 0.000000
+pb[9,5] 690.000000 990.000000 1080.000000 90.000008 0.000000 0.000000
+pb[10,1] 290.000000 190.000000 1200.000000 90.000008 0.000000 0.000000
+pb[10,2] 290.000000 590.000000 1200.000000 90.000008 0.000000 0.000000
+pb[10,3] 290.000000 990.000000 1200.000000 90.000008 0.000000 0.000000
+pb[10,4] 790.000000 290.000000 1200.000000 0.000000 0.000000 0.000000
+pb[10,5] 790.000000 890.000000 1200.000000 0.000000 0.000000 0.000000
+pb[11,1] 190.000000 290.000000 1320.000000 0.000000 0.000000 0.000000
+pb[11,2] 190.000000 890.000000 1320.000000 0.000000 0.000000 0.000000
+pb[11,3] 690.000000 190.000000 1320.000000 90.000008 0.000000 0.000000
+pb[11,4] 690.000000 590.000000 1320.000000 90.000008 0.000000 0.000000
+pb[11,5] 690.000000 990.000000 1320.000000 90.000008 0.000000 0.000000
+pb[12,1] 290.000000 190.000000 1440.000000 90.000008 0.000000 0.000000
+pb[12,2] 290.000000 590.000000 1440.000000 90.000008 0.000000 0.000000
+pb[12,3] 290.000000 990.000000 1440.000000 90.000008 0.000000 0.000000
+pb[12,4] 790.000000 290.000000 1440.000000 0.000000 0.000000 0.000000
+pb[12,5] 790.000000 890.000000 1440.000000 0.000000 0.000000 0.000000
+put.base[1,1,1] 200.000000 300.000000 -120.000000 0.000000 0.000000 0.000000
+put.base[1,1,2] 200.000000 900.000000 -120.000000 0.000000 0.000000 0.000000
+put.base[1,1,3] 700.000000 200.000000 -120.000000 90.000015 0.000000 0.000000
+put.base[1,1,4] 700.000000 600.000000 -120.000000 90.000015 0.000000 0.000000
+put.base[1,1,5] 700.000000 1000.000000 -120.000000 90.000015 0.000000 0.000000
+put.base[1,1,6] 840.000000 1017.500000 -120.000000 0.000000 0.000000 0.000000
+put.base[1,1,7] 245.000000 600.000000 -120.000000 90.000053 0.000000 0.000000
+put.base[1,1,8] 755.000000 600.000000 -120.000000 90.000053 0.000000 0.000000
+put.base[1,2,1] 300.000000 200.000000 -240.000000 90.000015 0.000000 0.000000
+put.base[1,2,2] 300.000000 600.000000 -240.000000 90.000015 0.000000 0.000000
+put.base[1,2,3] 300.000000 1000.000000 -240.000000 90.000015 0.000000 0.000000
+put.base[1,2,4] 800.000000 300.000000 -240.000000 0.000000 0.000000 0.000000
+put.base[1,2,5] 800.000000 900.000000 -240.000000 0.000000 0.000000 0.000000
+put.base[1,2,6] 755.000000 432.500000 -240.000000 90.000053 0.000000 0.000000
+put.base[1,2,7] 755.000000 767.500000 -240.000000 90.000053 0.000000 0.000000
+put.base[1,2,8] 755.000000 1102.500000 -240.000000 90.000053 0.000000 0.000000
+put.base[1,3,1] 200.000000 300.000000 -360.000000 0.000000 0.000000 0.000000
+put.base[1,3,2] 200.000000 900.000000 -360.000000 0.000000 0.000000 0.000000
+put.base[1,3,3] 700.000000 200.000000 -360.000000 90.000015 0.000000 0.000000
+put.base[1,3,4] 700.000000 600.000000 -360.000000 90.000015 0.000000 0.000000
+put.base[1,3,5] 700.000000 1000.000000 -360.000000 90.000015 0.000000 0.000000
+put.base[1,3,6] 840.000000 1017.500000 -360.000000 0.000000 0.000000 0.000000
+put.base[1,3,7] 245.000000 600.000000 -360.000000 90.000053 0.000000 0.000000
+put.base[1,3,8] 755.000000 600.000000 -360.000000 90.000053 0.000000 0.000000
+put.base[1,4,1] 300.000000 200.000000 -480.000000 90.000015 0.000000 0.000000
+put.base[1,4,2] 300.000000 600.000000 -480.000000 90.000015 0.000000 0.000000
+put.base[1,4,3] 300.000000 1000.000000 -480.000000 90.000015 0.000000 0.000000
+put.base[1,4,4] 800.000000 300.000000 -480.000000 0.000000 0.000000 0.000000
+put.base[1,4,5] 800.000000 900.000000 -480.000000 0.000000 0.000000 0.000000
+put.base[1,4,6] 755.000000 432.500000 -480.000000 90.000053 0.000000 0.000000
+put.base[1,4,7] 755.000000 767.500000 -480.000000 90.000053 0.000000 0.000000
+put.base[1,4,8] 755.000000 1102.500000 -480.000000 90.000053 0.000000 0.000000
+put.base[1,5,1] 200.000000 300.000000 -600.000000 0.000000 0.000000 0.000000
+put.base[1,5,2] 200.000000 900.000000 -600.000000 0.000000 0.000000 0.000000
+put.base[1,5,3] 700.000000 200.000000 -600.000000 90.000015 0.000000 0.000000
+put.base[1,5,4] 700.000000 600.000000 -600.000000 90.000015 0.000000 0.000000
+put.base[1,5,5] 700.000000 1000.000000 -600.000000 90.000015 0.000000 0.000000
+put.base[1,5,6] 840.000000 1017.500000 -600.000000 0.000000 0.000000 0.000000
+put.base[1,5,7] 245.000000 600.000000 -600.000000 90.000053 0.000000 0.000000
+put.base[1,5,8] 755.000000 600.000000 -600.000000 90.000053 0.000000 0.000000
+put.base[1,6,1] 300.000000 200.000000 -720.000000 90.000015 0.000000 0.000000
+put.base[1,6,2] 300.000000 600.000000 -720.000000 90.000015 0.000000 0.000000
+put.base[1,6,3] 300.000000 1000.000000 -720.000000 90.000015 0.000000 0.000000
+put.base[1,6,4] 800.000000 300.000000 -720.000000 0.000000 0.000000 0.000000
+put.base[1,6,5] 800.000000 900.000000 -720.000000 0.000000 0.000000 0.000000
+put.base[1,6,6] 755.000000 432.500000 -720.000000 90.000053 0.000000 0.000000
+put.base[1,6,7] 755.000000 767.500000 -720.000000 90.000053 0.000000 0.000000
+put.base[1,6,8] 755.000000 1102.500000 -720.000000 90.000053 0.000000 0.000000
+put.base[1,7,1] 200.000000 300.000000 -840.000000 0.000000 0.000000 0.000000
+put.base[1,7,2] 200.000000 900.000000 -840.000000 0.000000 0.000000 0.000000
+put.base[1,7,3] 700.000000 200.000000 -840.000000 90.000015 0.000000 0.000000
+put.base[1,7,4] 700.000000 600.000000 -840.000000 90.000015 0.000000 0.000000
+put.base[1,7,5] 700.000000 1000.000000 -840.000000 90.000015 0.000000 0.000000
+put.base[1,7,6] 840.000000 1017.500000 -840.000000 0.000000 0.000000 0.000000
+put.base[1,7,7] 245.000000 600.000000 -840.000000 90.000053 0.000000 0.000000
+put.base[1,7,8] 755.000000 600.000000 -840.000000 90.000053 0.000000 0.000000
+put.base[1,8,1] 300.000000 200.000000 -960.000000 90.000015 0.000000 0.000000
+put.base[1,8,2] 300.000000 600.000000 -960.000000 90.000015 0.000000 0.000000
+put.base[1,8,3] 300.000000 1000.000000 -960.000000 90.000015 0.000000 0.000000
+put.base[1,8,4] 800.000000 300.000000 -960.000000 0.000000 0.000000 0.000000
+put.base[1,8,5] 800.000000 900.000000 -960.000000 0.000000 0.000000 0.000000
+put.base[1,9,1] 200.000000 300.000000 -1080.000000 0.000000 0.000000 0.000000
+put.base[1,9,2] 200.000000 900.000000 -1080.000000 0.000000 0.000000 0.000000
+put.base[1,9,3] 700.000000 200.000000 -1080.000000 90.000015 0.000000 0.000000
+put.base[1,9,4] 700.000000 600.000000 -1080.000000 90.000015 0.000000 0.000000
+put.base[1,9,5] 700.000000 1000.000000 -1080.000000 90.000015 0.000000 0.000000
+put.base[1,10,1] 300.000000 200.000000 -1200.000000 90.000053 0.000000 0.000000
+put.base[1,10,2] 300.000000 600.000000 -1200.000000 90.000053 0.000000 0.000000
+put.base[1,10,3] 300.000000 1000.000000 -1200.000000 90.000053 0.000000 0.000000
+put.base[1,10,4] 800.000000 300.000000 -1200.000000 0.000000 0.000000 0.000000
+put.base[1,10,5] 800.000000 900.000000 -1200.000000 0.000000 0.000000 0.000000
+put.base[2,1,1] 200.000000 300.000000 -120.000000 0.000000 0.000000 0.000000
+put.base[2,1,2] 200.000000 900.000000 -120.000000 0.000000 0.000000 0.000000
+put.base[2,1,3] 700.000000 200.000000 -120.000000 90.000015 0.000000 0.000000
+put.base[2,1,4] 700.000000 600.000000 -120.000000 90.000015 0.000000 0.000000
+put.base[2,1,5] 700.000000 1000.000000 -120.000000 90.000015 0.000000 0.000000
+put.base[2,2,1] 300.000000 200.000000 -240.000000 90.000015 0.000000 0.000000
+put.base[2,2,2] 300.000000 600.000000 -240.000000 90.000015 0.000000 0.000000
+put.base[2,2,3] 300.000000 1000.000000 -240.000000 90.000015 0.000000 0.000000
+put.base[2,2,4] 800.000000 300.000000 -240.000000 0.000000 0.000000 0.000000
+put.base[2,2,5] 800.000000 900.000000 -240.000000 0.000000 0.000000 0.000000
+put.base[2,3,1] 200.000000 300.000000 -360.000000 0.000000 0.000000 0.000000
+put.base[2,3,2] 200.000000 900.000000 -360.000000 0.000000 0.000000 0.000000
+put.base[2,3,3] 700.000000 200.000000 -360.000000 90.000015 0.000000 0.000000
+put.base[2,3,4] 700.000000 600.000000 -360.000000 90.000015 0.000000 0.000000
+put.base[2,3,5] 700.000000 1000.000000 -360.000000 90.000015 0.000000 0.000000
+put.base[2,4,1] 300.000000 200.000000 -480.000000 90.000015 0.000000 0.000000
+put.base[2,4,2] 300.000000 600.000000 -480.000000 90.000015 0.000000 0.000000
+put.base[2,4,3] 300.000000 1000.000000 -480.000000 90.000015 0.000000 0.000000
+put.base[2,4,4] 800.000000 300.000000 -480.000000 0.000000 0.000000 0.000000
+put.base[2,4,5] 800.000000 900.000000 -480.000000 0.000000 0.000000 0.000000
+put.base[2,5,1] 200.000000 300.000000 -600.000000 0.000000 0.000000 0.000000
+put.base[2,5,2] 200.000000 900.000000 -600.000000 0.000000 0.000000 0.000000
+put.base[2,5,3] 700.000000 200.000000 -600.000000 90.000015 0.000000 0.000000
+put.base[2,5,4] 700.000000 600.000000 -600.000000 90.000015 0.000000 0.000000
+put.base[2,5,5] 700.000000 1000.000000 -600.000000 90.000015 0.000000 0.000000
+put.base[2,6,1] 300.000000 200.000000 -720.000000 90.000015 0.000000 0.000000
+put.base[2,6,2] 300.000000 600.000000 -720.000000 90.000015 0.000000 0.000000
+put.base[2,6,3] 300.000000 1000.000000 -720.000000 90.000015 0.000000 0.000000
+put.base[2,6,4] 800.000000 300.000000 -720.000000 0.000000 0.000000 0.000000
+put.base[2,6,5] 800.000000 900.000000 -720.000000 0.000000 0.000000 0.000000
+put.base[2,7,1] 200.000000 300.000000 -840.000000 0.000000 0.000000 0.000000
+put.base[2,7,2] 200.000000 900.000000 -840.000000 0.000000 0.000000 0.000000
+put.base[2,7,3] 700.000000 200.000000 -840.000000 90.000015 0.000000 0.000000
+put.base[2,7,4] 700.000000 600.000000 -840.000000 90.000015 0.000000 0.000000
+put.base[2,7,5] 700.000000 1000.000000 -840.000000 90.000015 0.000000 0.000000
+put.base[2,8,1] 300.000000 200.000000 -960.000000 90.000015 0.000000 0.000000
+put.base[2,8,2] 300.000000 600.000000 -960.000000 90.000015 0.000000 0.000000
+put.base[2,8,3] 300.000000 1000.000000 -960.000000 90.000015 0.000000 0.000000
+put.base[2,8,4] 800.000000 300.000000 -960.000000 0.000000 0.000000 0.000000
+put.base[2,8,5] 800.000000 900.000000 -960.000000 0.000000 0.000000 0.000000
+put.base[2,9,1] 200.000000 300.000000 -1080.000000 0.000000 0.000000 0.000000
+put.base[2,9,2] 200.000000 900.000000 -1080.000000 0.000000 0.000000 0.000000
+put.base[2,9,3] 700.000000 200.000000 -1080.000000 90.000015 0.000000 0.000000
+put.base[2,9,4] 700.000000 600.000000 -1080.000000 90.000015 0.000000 0.000000
+put.base[2,9,5] 700.000000 1000.000000 -1080.000000 90.000015 0.000000 0.000000
+tool.gripper 0.000000 0.000000 350.000000 0.000000 0.000000 0.000000
 .END
 .JOINTS
-#service -11.531548 -11.130953 -42.469311 11.528009 0.000000 0.000000
+#pick[1] -34.336189 12.556730 -50.816589 32.933620 0.000000 0.000000
+#pick[2] 39.336769 16.551800 -49.721909 52.344799 0.000000 0.000000
+#put[1] -78.213707 70.963997 -47.698101 78.310722 0.000000 0.000000
+#put[2] 70.766350 49.537300 -81.693642 -70.669212 0.000000 0.000000
+#put.defect 3.796430 37.918758 -82.519531 -5.198590 0.000000 0.000000
+#transport 0.000000 -46.000000 -34.000000 0.000000 0.000000 0.000000
 .END
 .REALS
-bag_in_l = 5
-bag_no = 5
-bags[1] = 45
-bags[2] = 45
-c_cnt = 45
-cnt[1] = 46
-cnt[2] = 46
-force_l1 = 2041
-force_l2 = 2042
-gx = 6.66666
-gx_1 = 1
-gx_2 = 0
-gy = 0
-gy_1 = 20
-gy_2 = 0
-h[1] = 120
-h[2] = 120
-h_coeff[1] = 0.9
-h_coeff[2] = 0.9
-height[1] = 120
-height[2] = 120
-height_calc = -972
-i_bag[1] = 1001
-i_bag[2] = 1002
-i_clamp_up = 1037
-i_dec_close = 1036
-i_dec_open = 1035
-i_fin_close = 1034
-i_fin_open = 1033
-i_perm_line[1] = 1003
-i_perm_line[2] = 1004
-i_reset[1] = 1005
-i_reset[2] = 1006
-i_start[1] = 1007
-i_start[2] = 1008
-if_change[1] = 2010
-if_change[2] = 2011
-if_line[1] = 2210
-if_line[2] = 2211
-if_reset[1] = 2012
-if_reset[2] = 2013
-ifp_empty[1] = 2014
-ifp_empty[2] = 2015
-ifp_reset_pall[1] = 2016
-ifp_reset_pall[2] = 2017
-ifp_x[1] = -30
-ifp_x[2] = 10
-ifp_y[1] = 10
-ifp_y[2] = 10
-ifp_z[1] = 0
-ifp_z[2] = 0
-in_home = 2001
-int_pall_full[1] = 2031
-int_pall_full[2] = 2032
-int_perm_line[1] = 2021
-int_perm_line[2] = 2022
-int_start[1] = 2251
-int_start[2] = 2252
-int_stop = 2002
-l[1] = 620
-l[2] = 620
-l_old[1] = 570
-l_old[2] = 570
-layer = 9
-layers[1] = 9
-layers[2] = 9
-left_h_corr = 0
-length[1] = 455
-length[2] = 600
-o_clamp_up = 35
-o_dec_close = 37
-o_dec_open = 34
-o_fin_close = 38
-o_fin_open = 33
-o_green_1 = 2
-o_green_2 = 3
-o_teach = 1
-odd_calc = 1
-odd_layer = -1
-pattern[1] = 0
-pattern[2] = 4
-pause[1] = 0
-pause[2] = 0
-pic[1] = 837.139
-pic[2] = 1439.87
-pic[3] = 737.758
-pic[4] = 88.318
-pic[5] = 180
-pic[6] = 0
-prev_mnt = 7529.8
-prodtype[1] = 3
-prodtype[2] = 3
-prodtype_old[1] = 4
-prodtype_old[2] = 4
-put[1] = 1575.53
-put[2] = -265.04
-put[3] = 1007
-put[4] = -64.1215
-put[5] = 180
-put[6] = -154.123
-reset_pall[1] = 2005
-reset_pall[2] = 2006
-right_h_corr = 0
-rotz[1] = -90
-rotz[2] = 90
-shift_x = 20
-shift_y = 30
-sx[1] = 10
-sx[2] = -20
-sy[1] = 0
-sy[2] = 0
-time_c = 0
-tmp1 = 5
-tmp2 = 2
-tmp3 = 1
-tmp4 = 0
-w[1] = 420
-w[2] = 420
-w_old[1] = 370
-w_old[2] = 370
-width[1] = 305
-width[2] = 380
-x_corr = 0
-y_tool_corr[1] = 35
-y_tool_corr[2] = 35
-zc[1] = -1
-zc[2] = -1
+bag.height = 120
+bag.length = 580
+bag.weight = 25
+bag.width = 380
+clamp.appro[1] = 100
+clamp.appro[2] = 100
+color.black = 10
+color.green = 4
+color.pink = 8
+color.white = 15
+color.yellow = 6
+cur.bag[1] = 1
+cur.bag[2] = 1
+cur.layer[1] = 10
+cur.layer[2] = 1
+di.cs = 1031
+di.error = 1030
+di.ifp.page[1] = 2001
+di.ifp.page[2] = 2002
+di.ifp.page[3] = 2003
+di.ifp.page[4] = 2004
+di.ifp.page[5] = 2005
+di.ifp.page[6] = 2006
+di.ifp.page[7] = 2007
+di.ifp.page[8] = 2008
+di.motor = 1032
+di.reset.main = 2009
+do.cs = 31
+do.error = 30
+do.home = 2010
+do.motor = 32
+do.teach = 1
+drop.appro[1] = 100
+drop.appro[2] = 100
+drop.appro.def = 200
+i.air.on = 1043
+i.bag.defect[1] = 1011
+i.bag.defect[2] = 1012
+i.bag.ready[1] = 1001
+i.bag.ready[2] = 1002
+i.btn.start[1] = 1007
+i.btn.start[2] = 1008
+i.btn.stop[1] = 1005
+i.btn.stop[2] = 1006
+i.clamp.down = 1042
+i.clamp.up = 1041
+i.fin.l.closed = 1035
+i.fin.l.opened = 1033
+i.fin.r.closed = 1036
+i.fin.r.opened = 1034
+i.line.safe[1] = 1003
+i.line.safe[2] = 1004
+i.plt.l.closed = 1039
+i.plt.l.opened = 1037
+i.plt.r.closed = 1040
+i.plt.r.opened = 1038
+ifp.bag.x.shift[1] = 0
+ifp.bag.x.shift[2] = 0
+ifp.bag.y.shift[1] = 0
+ifp.bag.y.shift[2] = 0
+ifp.bag.z.shift[1] = 0
+ifp.bag.z.shift[2] = 0
+ifp.curr.bag[1] = 1
+ifp.curr.bag[2] = 2
+ifp.curr.layer[1] = 1
+ifp.curr.layer[2] = 1
+ifp.last.bag[1] = 1
+ifp.last.bag[2] = 2
+ifp.last.layer[1] = 1
+ifp.last.layer[2] = 1
+ifp.last.page = 1
+ifp.last.prod[1] = 2
+ifp.last.prod[2] = 2
+ifp.list.page = 1
+ifp.pal.a.shift[1] = 0
+ifp.pal.a.shift[2] = 0
+ifp.pal.x.shift[1] = 0
+ifp.pal.x.shift[2] = 0
+ifp.pal.y.shift[1] = 0
+ifp.pal.y.shift[2] = 0
+ifp.pal.z.shift[1] = 0
+ifp.pal.z.shift[2] = 0
+ifp.prod.no[1] = -1
+ifp.prod.no[2] = -1
+layer.bags[1] = 5
+layer.bags[2] = 5
+layer.bags[3] = 5
+layer.bags[4] = 5
+layer.bags[5] = 5
+layer.bags[6] = 5
+layer.bags[7] = 5
+layer.bags[8] = 5
+layer.bags[9] = 5
+layer.bags[10] = 5
+layer.bags[11] = 5
+layer.bags[12] = 5
+line.product.no[1] = 2
+line.product.no[2] = 2
+log.max.count = 256
+max.layers = 9
+max.product.cnt = 255
+o.clamp.down = 37
+o.fingers.close = 34
+o.fingers.open = 33
+o.lamp.green[1] = 2
+o.lamp.green[2] = 3
+o.plate.close = 36
+o.plate.open = 35
+pallet.height = 150
+pallet.length = 1200
+pallet.width = 1000
+pallet.x.shift = 10
+pallet.y.shift = 10
+pick.a.shift[1] = 0
+pick.a.shift[2] = 0
+pick.appro[1] = 400
+pick.appro[2] = 400
+pick.shift[1] = 342
+pick.shift[2] = 342
+pick.x.shift[1] = 0
+pick.x.shift[2] = 0
+pick.y.shift[1] = 0
+pick.y.shift[2] = 0
+pick.z.shift[1] = 0
+pick.z.shift[2] = 0
+put.appro[1] = 400
+put.appro[2] = 400
+s.air.on = 2143
+s.apply.bag[1] = 2021
+s.apply.bag[2] = 2022
+s.apply.layer[1] = 2023
+s.apply.layer[2] = 2024
+s.apply.pal.sht[1] = 2019
+s.apply.pal.sht[2] = 2020
+s.apply.product[1] = 2011
+s.apply.product[2] = 2012
+s.bag.defect[1] = 2111
+s.bag.defect[2] = 2112
+s.bag.ready[1] = 2101
+s.bag.ready[2] = 2102
+s.btn.start[1] = 2107
+s.btn.start[2] = 2108
+s.btn.stop[1] = 2105
+s.btn.stop[2] = 2106
+s.clamp.down = 2142
+s.clamp.up = 2141
+s.fin.l.closed = 2135
+s.fin.l.opened = 2133
+s.fin.r.closed = 2136
+s.fin.r.opened = 2134
+s.line.safe[1] = 2103
+s.line.safe[2] = 2104
+s.plt.l.closed = 2139
+s.plt.l.opened = 2137
+s.plt.r.closed = 2140
+s.plt.r.opened = 2138
+s.prime.home = 2015
+s.prime.main = 2014
+s.prime.service = 2017
+s.prime.teach = 2016
+s.prime.test = 2018
+s.upd.prod.list = 2013
+w.bag.height[1] = 120
+w.bag.height[2] = 120
+w.bag.length[1] = 580
+w.bag.length[2] = 580
+w.bag.weight[1] = 25
+w.bag.weight[2] = 25
+w.bag.width[1] = 380
+w.bag.width[2] = 380
+w.layer.bags[1,1] = 5
+w.layer.bags[1,2] = 5
+w.layer.bags[1,3] = 5
+w.layer.bags[1,4] = 5
+w.layer.bags[1,5] = 5
+w.layer.bags[1,6] = 5
+w.layer.bags[1,7] = 5
+w.layer.bags[1,8] = 5
+w.layer.bags[1,9] = 5
+w.layer.bags[1,10] = 5
+w.layer.bags[1,11] = 5
+w.layer.bags[1,12] = 5
+w.layer.bags[2,1] = 5
+w.layer.bags[2,2] = 5
+w.layer.bags[2,3] = 5
+w.layer.bags[2,4] = 5
+w.layer.bags[2,5] = 5
+w.layer.bags[2,6] = 5
+w.layer.bags[2,7] = 5
+w.layer.bags[2,8] = 5
+w.layer.bags[2,9] = 5
+w.layer.bags[2,10] = 5
+w.layer.bags[2,11] = 5
+w.layer.bags[2,12] = 5
+w.max.layers[1] = 9
+w.max.layers[2] = 9
+w.pallet.height[1] = 150
+w.pallet.height[2] = 150
+w.pallet.length[1] = 1200
+w.pallet.length[2] = 1200
+w.pallet.width[1] = 1000
+w.pallet.width[2] = 1000
+w.pallet.x.shif[1] = 10
+w.pallet.x.shif[2] = 10
+w.pallet.y.shif[1] = 10
+w.pallet.y.shif[2] = 10
+x.air.on = 2243
+x.bag.defect[1] = 2211
+x.bag.defect[2] = 2212
+x.bag.ready[1] = 2201
+x.bag.ready[2] = 2202
+x.btn.start[1] = 2207
+x.btn.start[2] = 2208
+x.btn.stop[1] = 2205
+x.btn.stop[2] = 2206
+x.clamp.down = 2242
+x.clamp.up = 2241
+x.defect.put[1] = 2308
+x.defect.put[2] = 2309
+x.fin.l.closed = 2235
+x.fin.l.opened = 2233
+x.fin.r.closed = 2236
+x.fin.r.opened = 2234
+x.line.ready[1] = 2300
+x.line.ready[2] = 2301
+x.line.safe[1] = 2203
+x.line.safe[2] = 2204
+x.line.started[1] = 2300
+x.line.started[2] = 2301
+x.move.to.home = 2310
+x.pal.free[1] = 2311
+x.pal.free[2] = 2312
+x.pallet.free[1] = 2311
+x.pallet.free[2] = 2312
+x.pallet.full[1] = 2304
+x.pallet.full[2] = 2305
+x.pg.selected[1] = 2313
+x.pg.selected[2] = 2314
+x.pick.ready[1] = 2302
+x.pick.ready[2] = 2303
+x.plt.l.closed = 2239
+x.plt.l.opened = 2237
+x.plt.r.closed = 2240
+x.plt.r.opened = 2238
+x.start[1] = 2030
+x.start[2] = 2031
+x.stop[1] = 2306
+x.stop[2] = 2307
+z.line.blink[1] = 3065
+z.line.blink[2] = 3066
+z.reset.tmr[1] = 3001
+z.reset.tmr[2] = 3002
 .END
 .STRINGS
 $green1 = "blink"
 $green2 = "blink"
+$log.entry[1] = "19:55:46 Check if gripper is opened"
+$log.entry[2] = "19:55:46 Pick bag from line: 1"
+$log.entry[3] = "19:55:46 Calculated z.appro for pick: 789.84985"
+$log.entry[4] = "19:55:46 Open gripper"
+$log.entry[5] = "19:55:48 Check if gripper is opened"
+$log.entry[6] = "19:55:48 Put bag from line: 1 to layer: 3 bag: 1"
+$log.entry[7] = "19:55:48 Calculated z.appro for put: 789.84985"
+$log.entry[8] = "19:55:50 Check if gripper is opened"
+$log.entry[9] = "19:55:50 Pick bag from line: 1"
+$log.entry[10] = "19:55:50 Calculated z.appro for pick: 789.84985"
+$log.entry[11] = "19:55:50 Open gripper"
+$log.entry[12] = "19:55:51 Check if gripper is opened"
+$log.entry[13] = "19:55:51 Put bag from line: 1 to layer: 3 bag: 2"
+$log.entry[14] = "19:55:52 Calculated z.appro for put: 789.84985"
+$log.entry[15] = "19:55:54 Check if gripper is opened"
+$log.entry[16] = "19:55:54 Pick bag from line: 1"
+$log.entry[17] = "19:55:54 Calculated z.appro for pick: 789.84985"
+$log.entry[18] = "19:55:54 Open gripper"
+$log.entry[19] = "19:55:55 Check if gripper is opened"
+$log.entry[20] = "19:55:55 Put bag from line: 1 to layer: 3 bag: 3"
+$log.entry[21] = "19:55:56 Calculated z.appro for put: 789.84985"
+$log.entry[22] = "19:55:57 Check if gripper is opened"
+$log.entry[23] = "19:55:57 Pick bag from line: 1"
+$log.entry[24] = "19:55:57 Calculated z.appro for pick: 789.84985"
+$log.entry[25] = "19:55:57 Open gripper"
+$log.entry[26] = "19:55:59 Check if gripper is opened"
+$log.entry[27] = "19:55:59 Put bag from line: 1 to layer: 3 bag: 4"
+$log.entry[28] = "19:55:59 Calculated z.appro for put: 789.84985"
+$log.entry[29] = "19:56:01 Check if gripper is opened"
+$log.entry[30] = "19:56:02 Pick bag from line: 1"
+$log.entry[31] = "19:56:02 Calculated z.appro for pick: 789.84985"
+$log.entry[32] = "19:56:02 Open gripper"
+$log.entry[33] = "19:56:03 Check if gripper is opened"
+$log.entry[34] = "19:56:04 Put bag from line: 1 to layer: 3 bag: 5"
+$log.entry[35] = "19:56:04 Calculated z.appro for put: 789.84985"
+$log.entry[36] = "19:56:06 Check if gripper is opened"
+$log.entry[37] = "19:56:06 Pick bag from line: 1"
+$log.entry[38] = "19:56:06 Calculated z.appro for pick: 789.84985"
+$log.entry[39] = "19:56:06 Open gripper"
+$log.entry[40] = "19:56:09 Check if gripper is opened"
+$log.entry[41] = "19:56:10 Put bag from line: 1 to layer: 4 bag: 1"
+$log.entry[42] = "19:56:10 Calculated z.appro for put: 789.84985"
+$log.entry[43] = "19:56:11 Check if gripper is opened"
+$log.entry[44] = "19:56:12 Pick bag from line: 1"
+$log.entry[45] = "19:56:12 Calculated z.appro for pick: 789.84985"
+$log.entry[46] = "19:56:12 Open gripper"
+$log.entry[47] = "19:56:14 Check if gripper is opened"
+$log.entry[48] = "19:56:14 Put bag from line: 1 to layer: 4 bag: 2"
+$log.entry[49] = "19:56:14 Calculated z.appro for put: 789.84985"
+$log.entry[50] = "19:56:16 Check if gripper is opened"
+$log.entry[51] = "19:56:16 Pick bag from line: 1"
+$log.entry[52] = "19:56:16 Calculated z.appro for pick: 789.84985"
+$log.entry[53] = "19:56:16 Open gripper"
+$log.entry[54] = "19:56:18 Check if gripper is opened"
+$log.entry[55] = "19:56:18 Put bag from line: 1 to layer: 4 bag: 3"
+$log.entry[56] = "19:56:18 Calculated z.appro for put: 789.84985"
+$log.entry[57] = "19:56:20 Check if gripper is opened"
+$log.entry[58] = "19:56:20 Pick bag from line: 1"
+$log.entry[59] = "19:56:20 Calculated z.appro for pick: 789.84985"
+$log.entry[60] = "19:56:21 Open gripper"
+$log.entry[61] = "19:56:23 Check if gripper is opened"
+$log.entry[62] = "19:56:23 Put bag from line: 1 to layer: 4 bag: 4"
+$log.entry[63] = "19:56:23 Calculated z.appro for put: 789.84985"
+$log.entry[64] = "19:56:24 Check if gripper is opened"
+$log.entry[65] = "19:56:25 Pick bag from line: 1"
+$log.entry[66] = "19:56:25 Calculated z.appro for pick: 789.84985"
+$log.entry[67] = "19:56:25 Open gripper"
+$log.entry[68] = "19:56:26 Check if gripper is opened"
+$log.entry[69] = "19:56:26 Put bag from line: 1 to layer: 4 bag: 5"
+$log.entry[70] = "19:56:27 Calculated z.appro for put: 789.84985"
+$log.entry[71] = "19:56:28 Check if gripper is opened"
+$log.entry[72] = "19:56:28 Pick bag from line: 1"
+$log.entry[73] = "19:56:29 Calculated z.appro for pick: 789.84985"
+$log.entry[74] = "19:56:29 Open gripper"
+$log.entry[75] = "19:56:31 Check if gripper is opened"
+$log.entry[76] = "19:56:31 Put bag from line: 1 to layer: 5 bag: 1"
+$log.entry[77] = "19:56:31 Calculated z.appro for put: 789.84985"
+$log.entry[78] = "19:56:32 Check if gripper is opened"
+$log.entry[79] = "19:56:32 Pick bag from line: 1"
+$log.entry[80] = "19:56:32 Calculated z.appro for pick: 789.84985"
+$log.entry[81] = "19:56:33 Open gripper"
+$log.entry[82] = "19:56:34 Check if gripper is opened"
+$log.entry[83] = "19:56:34 Put bag from line: 1 to layer: 5 bag: 2"
+$log.entry[84] = "19:56:34 Calculated z.appro for put: 789.84985"
+$log.entry[85] = "19:56:36 Check if gripper is opened"
+$log.entry[86] = "19:56:36 Pick bag from line: 1"
+$log.entry[87] = "19:56:36 Calculated z.appro for pick: 789.84985"
+$log.entry[88] = "19:56:36 Open gripper"
+$log.entry[89] = "19:56:37 Loaded bag correction for product: 2 line: 2 layer: 1 bag: 2"
+$log.entry[90] = "19:56:38 Check if gripper is opened"
+$log.entry[91] = "19:56:38 Put bag from line: 1 to layer: 5 bag: 3"
+$log.entry[92] = "19:56:38 Calculated z.appro for put: 789.84985"
+$log.entry[93] = "19:56:40 Check if gripper is opened"
+$log.entry[94] = "19:56:40 Pick bag from line: 1"
+$log.entry[95] = "19:56:40 Calculated z.appro for pick: 789.84985"
+$log.entry[96] = "19:56:40 Open gripper"
+$log.entry[97] = "19:56:41 Bag correction. Product: 2 line: 2 layer: 1 bag: 2"
+$log.entry[98] = "19:56:41 Bag correction. Product: 2 line: 2 layer: 1 bag: 2"
+$log.entry[99] = "19:56:41 Check if gripper is opened"
+$log.entry[100] = "19:56:41 Bag correction. Product: 2 line: 2 layer: 1 bag: 2"
+$log.entry[101] = "19:56:41 Bag correction. Product: 2 line: 2 layer: 1 bag: 2"
+$log.entry[102] = "19:56:42 Bag correction. Product: 2 line: 2 layer: 1 bag: 2"
+$log.entry[103] = "19:56:42 Put bag from line: 1 to layer: 5 bag: 4"
+$log.entry[104] = "19:56:42 Bag correction. Product: 2 line: 2 layer: 1 bag: 2"
+$log.entry[105] = "19:56:42 Calculated z.appro for put: 789.84985"
+$log.entry[106] = "19:56:43 Check if gripper is opened"
+$log.entry[107] = "19:56:44 Pick bag from line: 1"
+$log.entry[108] = "19:56:44 Calculated z.appro for pick: 789.84985"
+$log.entry[109] = "19:56:44 Open gripper"
+$log.entry[110] = "19:56:45 Check if gripper is opened"
+$log.entry[111] = "19:56:46 Put bag from line: 1 to layer: 5 bag: 5"
+$log.entry[112] = "19:56:46 Calculated z.appro for put: 789.84985"
+$log.entry[113] = "19:56:49 Check if gripper is opened"
+$log.entry[114] = "19:56:49 Pick bag from line: 1"
+$log.entry[115] = "19:56:49 Calculated z.appro for pick: 789.84985"
+$log.entry[116] = "19:56:49 Open gripper"
+$log.entry[117] = "19:56:52 Check if gripper is opened"
+$log.entry[118] = "19:56:52 Put bag from line: 1 to layer: 6 bag: 1"
+$log.entry[119] = "19:56:52 Calculated z.appro for put: 789.84985"
+$log.entry[120] = "19:56:54 Check if gripper is opened"
+$log.entry[121] = "19:56:54 Pick bag from line: 1"
+$log.entry[122] = "19:56:54 Calculated z.appro for pick: 789.84985"
+$log.entry[123] = "19:56:54 Open gripper"
+$log.entry[124] = "19:56:55 Check if gripper is opened"
+$log.entry[125] = "19:56:55 Put bag from line: 1 to layer: 6 bag: 2"
+$log.entry[126] = "19:56:56 Calculated z.appro for put: 789.84985"
+$log.entry[127] = "19:56:57 Check if gripper is opened"
+$log.entry[128] = "19:56:57 Pick bag from line: 1"
+$log.entry[129] = "19:56:57 Calculated z.appro for pick: 789.84985"
+$log.entry[130] = "19:56:57 Open gripper"
+$log.entry[131] = "19:56:59 Check if gripper is opened"
+$log.entry[132] = "19:56:59 Put bag from line: 1 to layer: 6 bag: 3"
+$log.entry[133] = "19:56:59 Calculated z.appro for put: 789.84985"
+$log.entry[134] = "19:57:01 Check if gripper is opened"
+$log.entry[135] = "19:57:01 Pick bag from line: 1"
+$log.entry[136] = "19:57:01 Calculated z.appro for pick: 789.84985"
+$log.entry[137] = "19:57:01 Open gripper"
+$log.entry[138] = "19:57:03 Check if gripper is opened"
+$log.entry[139] = "19:57:03 Put bag from line: 1 to layer: 6 bag: 4"
+$log.entry[140] = "19:57:03 Calculated z.appro for put: 789.84985"
+$log.entry[141] = "19:57:05 Check if gripper is opened"
+$log.entry[142] = "19:57:05 Pick bag from line: 1"
+$log.entry[143] = "19:57:05 Calculated z.appro for pick: 789.84985"
+$log.entry[144] = "19:57:05 Open gripper"
+$log.entry[145] = "19:57:06 Check if gripper is opened"
+$log.entry[146] = "19:57:06 Put bag from line: 1 to layer: 6 bag: 5"
+$log.entry[147] = "19:57:07 Calculated z.appro for put: 789.84985"
+$log.entry[148] = "19:57:08 Check if gripper is opened"
+$log.entry[149] = "19:57:08 Pick bag from line: 1"
+$log.entry[150] = "19:57:08 Calculated z.appro for pick: 905.0011"
+$log.entry[151] = "19:57:09 Open gripper"
+$log.entry[152] = "19:57:10 Check if gripper is opened"
+$log.entry[153] = "19:57:11 Put bag from line: 1 to layer: 7 bag: 1"
+$log.entry[154] = "19:57:11 Calculated z.appro for put: 905.0011"
+$log.entry[155] = "19:57:12 Check if gripper is opened"
+$log.entry[156] = "19:57:13 Pick bag from line: 1"
+$log.entry[157] = "19:57:13 Calculated z.appro for pick: 905.0011"
+$log.entry[158] = "19:57:13 Open gripper"
+$log.entry[159] = "19:57:14 Check if gripper is opened"
+$log.entry[160] = "19:57:14 Put bag from line: 1 to layer: 7 bag: 2"
+$log.entry[161] = "19:57:14 Calculated z.appro for put: 905.0011"
+$log.entry[162] = "19:57:16 Check if gripper is opened"
+$log.entry[163] = "19:57:16 Pick bag from line: 1"
+$log.entry[164] = "19:57:16 Calculated z.appro for pick: 905.0011"
+$log.entry[165] = "19:57:16 Open gripper"
+$log.entry[166] = "19:57:18 Check if gripper is opened"
+$log.entry[167] = "19:57:18 Put bag from line: 1 to layer: 7 bag: 3"
+$log.entry[168] = "19:57:19 Calculated z.appro for put: 905.0011"
+$log.entry[169] = "19:57:20 Check if gripper is opened"
+$log.entry[170] = "19:57:20 Pick bag from line: 1"
+$log.entry[171] = "19:57:20 Calculated z.appro for pick: 905.0011"
+$log.entry[172] = "19:57:20 Open gripper"
+$log.entry[173] = "19:57:22 Check if gripper is opened"
+$log.entry[174] = "19:57:22 Put bag from line: 1 to layer: 7 bag: 4"
+$log.entry[175] = "19:57:22 Calculated z.appro for put: 905.0011"
+$log.entry[176] = "19:57:24 Check if gripper is opened"
+$log.entry[177] = "19:57:24 Pick bag from line: 1"
+$log.entry[178] = "19:57:24 Calculated z.appro for pick: 905.0011"
+$log.entry[179] = "19:57:24 Open gripper"
+$log.entry[180] = "19:57:26 Check if gripper is opened"
+$log.entry[181] = "19:57:26 Put bag from line: 1 to layer: 7 bag: 5"
+$log.entry[182] = "19:57:26 Calculated z.appro for put: 905.0011"
+$log.entry[183] = "19:57:28 Check if gripper is opened"
+$log.entry[184] = "19:57:28 Pick bag from line: 1"
+$log.entry[185] = "19:57:28 Calculated z.appro for pick: 1025.0011"
+$log.entry[186] = "19:57:28 Open gripper"
+$log.entry[187] = "19:57:30 Check if gripper is opened"
+$log.entry[188] = "19:57:30 Put bag from line: 1 to layer: 8 bag: 1"
+$log.entry[189] = "19:57:30 Calculated z.appro for put: 1025.0011"
+$log.entry[190] = "19:57:32 Check if gripper is opened"
+$log.entry[191] = "19:57:32 Pick bag from line: 1"
+$log.entry[192] = "19:57:32 Calculated z.appro for pick: 1025.0011"
+$log.entry[193] = "19:57:32 Open gripper"
+$log.entry[194] = "19:57:34 Check if gripper is opened"
+$log.entry[195] = "19:57:34 Put bag from line: 1 to layer: 8 bag: 2"
+$log.entry[196] = "19:57:34 Calculated z.appro for put: 1025.0011"
+$log.entry[197] = "19:57:36 Check if gripper is opened"
+$log.entry[198] = "19:57:36 Pick bag from line: 1"
+$log.entry[199] = "19:57:36 Calculated z.appro for pick: 1025.0011"
+$log.entry[200] = "19:57:36 Open gripper"
+$log.entry[201] = "19:57:38 Check if gripper is opened"
+$log.entry[202] = "19:57:38 Put bag from line: 1 to layer: 8 bag: 3"
+$log.entry[203] = "19:57:38 Calculated z.appro for put: 1025.0011"
+$log.entry[204] = "19:57:40 Check if gripper is opened"
+$log.entry[205] = "19:57:40 Pick bag from line: 1"
+$log.entry[206] = "19:57:40 Calculated z.appro for pick: 1025.0011"
+$log.entry[207] = "19:57:40 Open gripper"
+$log.entry[208] = "19:57:42 Check if gripper is opened"
+$log.entry[209] = "19:57:42 Put bag from line: 1 to layer: 8 bag: 4"
+$log.entry[210] = "19:57:42 Calculated z.appro for put: 1025.0011"
+$log.entry[211] = "19:57:44 Check if gripper is opened"
+$log.entry[212] = "19:57:44 Pick bag from line: 1"
+$log.entry[213] = "19:57:44 Calculated z.appro for pick: 1025.0011"
+$log.entry[214] = "19:57:44 Open gripper"
+$log.entry[215] = "19:57:45 Check if gripper is opened"
+$log.entry[216] = "19:57:46 Put bag from line: 1 to layer: 8 bag: 5"
+$log.entry[217] = "19:57:46 Calculated z.appro for put: 1025.0011"
+$log.entry[218] = "19:57:48 Check if gripper is opened"
+$log.entry[219] = "19:57:48 Pick bag from line: 1"
+$log.entry[220] = "19:57:48 Calculated z.appro for pick: 1145.0011"
+$log.entry[221] = "19:57:48 Open gripper"
+$log.entry[222] = "19:57:49 Check if gripper is opened"
+$log.entry[223] = "19:57:50 Put bag from line: 1 to layer: 9 bag: 1"
+$log.entry[224] = "19:57:50 Calculated z.appro for put: 1145.0011"
+$log.entry[225] = "19:57:51 Check if gripper is opened"
+$log.entry[226] = "19:57:52 Pick bag from line: 1"
+$log.entry[227] = "19:57:52 Calculated z.appro for pick: 1145.0011"
+$log.entry[228] = "19:57:52 Open gripper"
+$log.entry[229] = "19:57:53 Check if gripper is opened"
+$log.entry[230] = "19:57:54 Put bag from line: 1 to layer: 9 bag: 2"
+$log.entry[231] = "19:57:54 Calculated z.appro for put: 1145.0011"
+$log.entry[232] = "19:57:56 Check if gripper is opened"
+$log.entry[233] = "19:57:56 Pick bag from line: 1"
+$log.entry[234] = "19:57:56 Calculated z.appro for pick: 1145.0011"
+$log.entry[235] = "19:57:56 Open gripper"
+$log.entry[236] = "19:57:58 Check if gripper is opened"
+$log.entry[237] = "19:57:58 Put bag from line: 1 to layer: 9 bag: 3"
+$log.entry[238] = "19:57:58 Calculated z.appro for put: 1145.0011"
+$log.entry[239] = "19:58:00 Check if gripper is opened"
+$log.entry[240] = "19:58:00 Pick bag from line: 1"
+$log.entry[241] = "19:58:00 Calculated z.appro for pick: 1145.0011"
+$log.entry[242] = "19:58:00 Open gripper"
+$log.entry[243] = "19:58:01 Check if gripper is opened"
+$log.entry[244] = "19:58:02 Put bag from line: 1 to layer: 9 bag: 4"
+$log.entry[245] = "19:58:02 Calculated z.appro for put: 1145.0011"
+$log.entry[246] = "19:58:03 Check if gripper is opened"
+$log.entry[247] = "19:58:03 Pick bag from line: 1"
+$log.entry[248] = "19:58:03 Calculated z.appro for pick: 1145.0011"
+$log.entry[249] = "19:58:04 Open gripper"
+$log.entry[250] = "19:58:05 Check if gripper is opened"
+$log.entry[251] = "19:58:06 Put bag from line: 1 to layer: 9 bag: 5"
+$log.entry[252] = "19:58:06 Calculated z.appro for put: 1145.0011"
+$log.entry[253] = "19:58:08 Check if gripper is opened"
+$log.entry[254] = "19:58:10 Perform safe motion to home position: going up"
+$log.entry[255] = "19:58:10 Perform safe motion to home position: move to home"
+$log.entry[256] = "19:58:10 Open gripper"
 $message_1 = "For line 1 - type  0"
 $message_2 = "For line 2 - type  4"
-.END
-.INTEGER
-@green1 = 4862362
-@green2 = 4862362
-@gripper_test = 1841258
-@res_pall_tmr = 4862602
-@reset_tmr = 4862602
-@start_tmr = 4862594
-@type_list = 9099160
+$product.name = "Program  2: 54x45x11,   30kg, 9x5"
+$product.names[1] = "Program  1: 58x49.5x11, 30kg, 9x5"
+$product.names[2] = "Program  2: 54x45x11,   30kg, 9x5"
+$product.names[3] = "Program  3: 54x45x11,   40kg, 7x5"
+$product.names[4] = "Program  4: 41x37x11,   25kg, 7x8"
+$product.names[5] = "Program  5: 49x40x11,   25kg, 7x8"
+$product.names[6] = "Program  6: 54x45x11,   25kg, 10x5"
+$product.names[7] = "Program  7: 41x37x11,   20kg, 8x8"
+$product.names[8] = "Program  8: 58x49.5x11, 30kg, 12x5"
+$product.names[9] = "Program  9: 54x45x11,   30kg, 12x5"
+$product.names[10] = "Program 10: 54x45x11,   40kg, 9x5"
+$product.names[11] = "Testing"
+$product.names[12] = "Empty"
+$product.names[13] = "Empty"
+$product.names[14] = "Empty"
+$product.names[15] = "Empty"
+$product.names[16] = "Empty"
+$product.names[17] = "Empty"
+$product.names[18] = "Empty"
+$product.names[19] = "Empty"
+$product.names[20] = "Empty"
+$product.names[21] = "Empty"
+$product.names[22] = "Empty"
+$product.names[23] = "Empty"
+$product.names[24] = "Empty"
+$product.names[25] = "Empty"
+$product.names[26] = "Empty"
+$product.names[27] = "Empty"
+$product.names[28] = "Empty"
+$product.names[29] = "Empty"
+$product.names[30] = "Empty"
+$product.names[31] = "Empty"
+$product.names[32] = "Empty"
+$product.names[33] = "Empty"
+$product.names[34] = "Empty"
+$product.names[35] = "Empty"
+$product.names[36] = "Empty"
+$product.names[37] = "Empty"
+$product.names[38] = "Empty"
+$product.names[39] = "Empty"
+$product.names[40] = "Empty"
+$product.names[41] = "Empty"
+$product.names[42] = "Empty"
+$product.names[43] = "Empty"
+$product.names[44] = "Empty"
+$product.names[45] = "Empty"
+$product.names[46] = "Empty"
+$product.names[47] = "Empty"
+$product.names[48] = "Empty"
+$product.names[49] = "Empty"
+$product.names[50] = "Empty"
+$product.names[51] = "Empty"
+$product.names[52] = "Empty"
+$product.names[53] = "Empty"
+$product.names[54] = "Empty"
+$product.names[55] = "Empty"
+$product.names[56] = "Empty"
+$product.names[57] = "Empty"
+$product.names[58] = "Empty"
+$product.names[59] = "Empty"
+$product.names[60] = "Empty"
+$product.names[61] = "Empty"
+$product.names[62] = "Empty"
+$product.names[63] = "Empty"
+$product.names[64] = "Empty"
+$product.names[65] = "Empty"
+$product.names[66] = "Empty"
+$product.names[67] = "Empty"
+$product.names[68] = "Empty"
+$product.names[69] = "Empty"
+$product.names[70] = "Empty"
+$product.names[71] = "Empty"
+$product.names[72] = "Empty"
+$product.names[73] = "Empty"
+$product.names[74] = "Empty"
+$product.names[75] = "Empty"
+$product.names[76] = "Empty"
+$product.names[77] = "Empty"
+$product.names[78] = "Empty"
+$product.names[79] = "Empty"
+$product.names[80] = "Empty"
+$product.names[81] = "Empty"
+$product.names[82] = "Empty"
+$product.names[83] = "Empty"
+$product.names[84] = "Empty"
+$product.names[85] = "Empty"
+$product.names[86] = "Empty"
+$product.names[87] = "Empty"
+$product.names[88] = "Empty"
+$product.names[89] = "Empty"
+$product.names[90] = "Empty"
+$product.names[91] = "Empty"
+$product.names[92] = "Empty"
+$product.names[93] = "Empty"
+$product.names[94] = "Empty"
+$product.names[95] = "Empty"
+$product.names[96] = "Empty"
+$product.names[97] = "Empty"
+$product.names[98] = "Empty"
+$product.names[99] = "Empty"
+$product.names[100] = "Empty"
+$product.names[101] = "Empty"
+$product.names[102] = "Empty"
+$product.names[103] = "Empty"
+$product.names[104] = "Empty"
+$product.names[105] = "Empty"
+$product.names[106] = "Empty"
+$product.names[107] = "Empty"
+$product.names[108] = "Empty"
+$product.names[109] = "Empty"
+$product.names[110] = "Empty"
+$product.names[111] = "Empty"
+$product.names[112] = "Empty"
+$product.names[113] = "Empty"
+$product.names[114] = "Empty"
+$product.names[115] = "Empty"
+$product.names[116] = "Empty"
+$product.names[117] = "Empty"
+$product.names[118] = "Empty"
+$product.names[119] = "Empty"
+$product.names[120] = "Empty"
+$product.names[121] = "Empty"
+$product.names[122] = "Empty"
+$product.names[123] = "Empty"
+$product.names[124] = "Empty"
+$product.names[125] = "Empty"
+$product.names[126] = "Empty"
+$product.names[127] = "Empty"
+$product.names[128] = "Empty"
+$product.names[129] = "Empty"
+$product.names[130] = "Empty"
+$product.names[131] = "Empty"
+$product.names[132] = "Empty"
+$product.names[133] = "Empty"
+$product.names[134] = "Empty"
+$product.names[135] = "Empty"
+$product.names[136] = "Empty"
+$product.names[137] = "Empty"
+$product.names[138] = "Empty"
+$product.names[139] = "Empty"
+$product.names[140] = "Empty"
+$product.names[141] = "Empty"
+$product.names[142] = "Empty"
+$product.names[143] = "Empty"
+$product.names[144] = "Empty"
+$product.names[145] = "Empty"
+$product.names[146] = "Empty"
+$product.names[147] = "Empty"
+$product.names[148] = "Empty"
+$product.names[149] = "Empty"
+$product.names[150] = "Empty"
+$product.names[151] = "Empty"
+$product.names[152] = "Empty"
+$product.names[153] = "Empty"
+$product.names[154] = "Empty"
+$product.names[155] = "Empty"
+$product.names[156] = "Empty"
+$product.names[157] = "Empty"
+$product.names[158] = "Empty"
+$product.names[159] = "Empty"
+$product.names[160] = "Empty"
+$product.names[161] = "Empty"
+$product.names[162] = "Empty"
+$product.names[163] = "Empty"
+$product.names[164] = "Empty"
+$product.names[165] = "Empty"
+$product.names[166] = "Empty"
+$product.names[167] = "Empty"
+$product.names[168] = "Empty"
+$product.names[169] = "Empty"
+$product.names[170] = "Empty"
+$product.names[171] = "Empty"
+$product.names[172] = "Empty"
+$product.names[173] = "Empty"
+$product.names[174] = "Empty"
+$product.names[175] = "Empty"
+$product.names[176] = "Empty"
+$product.names[177] = "Empty"
+$product.names[178] = "Empty"
+$product.names[179] = "Empty"
+$product.names[180] = "Empty"
+$product.names[181] = "Empty"
+$product.names[182] = "Empty"
+$product.names[183] = "Empty"
+$product.names[184] = "Empty"
+$product.names[185] = "Empty"
+$product.names[186] = "Empty"
+$product.names[187] = "Empty"
+$product.names[188] = "Empty"
+$product.names[189] = "Empty"
+$product.names[190] = "Empty"
+$product.names[191] = "Empty"
+$product.names[192] = "Empty"
+$product.names[193] = "Empty"
+$product.names[194] = "Empty"
+$product.names[195] = "Empty"
+$product.names[196] = "Empty"
+$product.names[197] = "Empty"
+$product.names[198] = "Empty"
+$product.names[199] = "Empty"
+$product.names[200] = "Empty"
+$product.names[201] = "Empty"
+$product.names[202] = "Empty"
+$product.names[203] = "Empty"
+$product.names[204] = "Empty"
+$product.names[205] = "Empty"
+$product.names[206] = "Empty"
+$product.names[207] = "Empty"
+$product.names[208] = "Empty"
+$product.names[209] = "Empty"
+$product.names[210] = "Empty"
+$product.names[211] = "Empty"
+$product.names[212] = "Empty"
+$product.names[213] = "Empty"
+$product.names[214] = "Empty"
+$product.names[215] = "Empty"
+$product.names[216] = "Empty"
+$product.names[217] = "Empty"
+$product.names[218] = "Empty"
+$product.names[219] = "Empty"
+$product.names[220] = "Empty"
+$product.names[221] = "Empty"
+$product.names[222] = "Empty"
+$product.names[223] = "Empty"
+$product.names[224] = "Empty"
+$product.names[225] = "Empty"
+$product.names[226] = "Empty"
+$product.names[227] = "Empty"
+$product.names[228] = "Empty"
+$product.names[229] = "Empty"
+$product.names[230] = "Empty"
+$product.names[231] = "Empty"
+$product.names[232] = "Empty"
+$product.names[233] = "Empty"
+$product.names[234] = "Empty"
+$product.names[235] = "Empty"
+$product.names[236] = "Empty"
+$product.names[237] = "Empty"
+$product.names[238] = "Empty"
+$product.names[239] = "Empty"
+$product.names[240] = "Empty"
+$product.names[241] = "Empty"
+$product.names[242] = "Empty"
+$product.names[243] = "Empty"
+$product.names[244] = "Empty"
+$product.names[245] = "Empty"
+$product.names[246] = "Empty"
+$product.names[247] = "Empty"
+$product.names[248] = "Empty"
+$product.names[249] = "Empty"
+$product.names[250] = "Empty"
+$product.names[251] = "Empty"
+$product.names[252] = "Empty"
+$product.names[253] = "Empty"
+$product.names[254] = "Empty"
+$product.names[255] = "Empty"
 .END

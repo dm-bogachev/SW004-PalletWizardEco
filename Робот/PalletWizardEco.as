@@ -999,78 +999,85 @@ N_INT314    "x.pg.selected[2]"
   max.layers = 7
   ;
   layer.bags[1] = 8
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .h, 0)
-  POINT pb[1, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .h, 0)
-  POINT pb[1, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .h, 0)
-  POINT pb[1, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .h, 0)
-  POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .h, 0)
-  POINT pb[1, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .h, 0)
-  POINT pb[1, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .h, 90)
-  POINT pb[1, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .h, 90)
+  .lh = 1 * .h
+  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[1, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[1, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[1, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[1, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
   ;
   layer.bags[2] = 8
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, 2*.h, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, 2*.h, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, 2*.h, 90)
-  POINT pb[2, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, 2*.h, 90)
-  POINT pb[2, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, 2*.h, 90)
-  POINT pb[2, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, 2*.h, 90)
-  POINT pb[2, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, 2*.h, 90)
-  POINT pb[2, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, 2*.h, 90)
+  .lh = 2 * .h
+  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[2, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
+  POINT pb[2, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[2, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[2, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[2, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
   ;
   layer.bags[3] = 8
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, 3*.h, 0)
-  POINT pb[3, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, 3*.h, 0)
-  POINT pb[3, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, 3*.h, 0)
-  POINT pb[3, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, 3*.h, 0)
-  POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, 3*.h, 0)
-  POINT pb[3, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, 3*.h, 0)
-  POINT pb[3, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, 3*.h, 90)
-  POINT pb[3, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, 3*.h, 90)
+  .lh = 3 * .h
+  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[3, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[3, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[3, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[3, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
   ;
   layer.bags[4] = 8
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, 4*.h, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, 4*.h, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, 4*.h, 90)
-  POINT pb[4, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, 4*.h, 90)
-  POINT pb[4, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, 4*.h, 90)
-  POINT pb[4, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, 4*.h, 90)
-  POINT pb[4, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, 4*.h, 90)
-  POINT pb[4, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, 4*.h, 90)
+  .lh = 4 * .h
+  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[4, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
+  POINT pb[4, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[4, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[4, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[4, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
   ;
   layer.bags[5] = 8
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, 5*.h, 0)
-  POINT pb[5, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, 5*.h, 0)
-  POINT pb[5, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, 5*.h, 0)
-  POINT pb[5, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, 5*.h, 0)
-  POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, 5*.h, 0)
-  POINT pb[5, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, 5*.h, 0)
-  POINT pb[5, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, 5*.h, 90)
-  POINT pb[5, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, 5*.h, 90)
+  .lh = 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[5, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[5, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[5, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[5, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
   ;
   layer.bags[6] = 8
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, 6*.h, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, 6*.h, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, 6*.h, 90)
-  POINT pb[6, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, 6*.h, 90)
-  POINT pb[6, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, 6*.h, 90)
-  POINT pb[6, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, 6*.h, 90)
-  POINT pb[6, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, 6*.h, 90)
-  POINT pb[6, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, 6*.h, 90)
+  .lh = 6 * .h
+  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[6, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
+  POINT pb[6, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[6, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[6, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[6, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
   ;
   layer.bags[7] = 8
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, 7*.h, 0)
-  POINT pb[7, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, 7*.h, 0)
-  POINT pb[7, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, 7*.h, 0)
-  POINT pb[7, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, 7*.h, 0)
-  POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, 7*.h, 0)
-  POINT pb[7, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, 7*.h, 0)
-  POINT pb[7, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, 7*.h, 90)
-  POINT pb[7, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, 7*.h, 90)
+  .lh = 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[7, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[7, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[7, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[7, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
   ;
 .END
 .PROGRAM product1()@26/10/13 16:54 #4
-  ;
+ ;
   $product.name = "Program  1: 58x49.5x11, 30kg, 9x5"
   ;
   bag.length = 620
@@ -1098,67 +1105,76 @@ N_INT314    "x.pg.selected[2]"
   max.layers = 9
   ;
   layer.bags[1] = 5
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .h, 0)
-  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .h, 0)
-  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .h, 90)
-  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .h, 90)
-  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .h, 90)
+  .lh = .h
+  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[2] = 5
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, 2 * .h, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 2 * .h, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 2 * .h, 90)
-  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 2 * .h, 0)
-  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 2 * .h, 0)
+  .lh = 2 * .h
+  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[3] = 5
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, 3 * .h, 0)
-  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 3 * .h, 0)
-  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 3 * .h, 90)
-  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 3 * .h, 90)
-  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 3 * .h, 90)
+  .lh = 3 * .h
+  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[4] = 5
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, 4 * .h, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 4 * .h, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 4 * .h, 90)
-  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 4 * .h, 0)
-  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 4 * .h, 0)
+  .lh = 4 * .h
+  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[5] = 5
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, 5 * .h, 0)
-  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 5 * .h, 0)
-  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 5 * .h, 90)
-  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 5 * .h, 90)
-  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 5 * .h, 90)
+  .lh = 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[6] = 5
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, 6 * .h, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 6 * .h, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 6 * .h, 90)
-  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 6 * .h, 0)
-  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 6 * .h, 0)
+  .lh = 6 * .h
+  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[7] = 5
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, 7 * .h, 0)
-  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 7 * .h, 0)
-  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 7 * .h, 90)
-  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 7 * .h, 90)
-  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 7 * .h, 90)
+  .lh = 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[8] = 5
-  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, 8 * .h, 90)
-  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 8 * .h, 90)
-  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 8 * .h, 90)
-  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 8 * .h, 0)
-  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 8 * .h, 0)
+  .lh = 8 * .h
+  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[9] = 5
-  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, 9 * .h, 0)
-  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 9 * .h, 0)
-  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 9 * .h, 90)
-  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 9 * .h, 90)
-  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 9 * .h, 90)
+  .lh = 9 * .h
+  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
 .END
 .PROGRAM product10 ()
@@ -1190,67 +1206,76 @@ N_INT314    "x.pg.selected[2]"
   max.layers = 9
   ;
   layer.bags[1] = 5
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .h, 0)
-  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .h, 0)
-  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .h, 90)
-  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .h, 90)
-  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .h, 90)
+  .lh = 1 * .h
+  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[2] = 5
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, 2 * .h, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 2 * .h, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 2 * .h, 90)
-  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 2 * .h, 0)
-  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 2 * .h, 0)
+  .lh = 2 * .h
+  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[3] = 5
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, 3 * .h, 0)
-  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 3 * .h, 0)
-  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 3 * .h, 90)
-  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 3 * .h, 90)
-  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 3 * .h, 90)
+  .lh = 3 * .h
+  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[4] = 5
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, 4 * .h, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 4 * .h, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 4 * .h, 90)
-  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 4 * .h, 0)
-  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 4 * .h, 0)
+  .lh = 4 * .h
+  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[5] = 5
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, 5 * .h, 0)
-  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 5 * .h, 0)
-  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 5 * .h, 90)
-  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 5 * .h, 90)
-  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 5 * .h, 90)
+  .lh = 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[6] = 5
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, 6 * .h, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 6 * .h, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 6 * .h, 90)
-  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 6 * .h, 0)
-  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 6 * .h, 0)
+  .lh = 6 * .h
+  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[7] = 5
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, 7 * .h, 0)
-  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 7 * .h, 0)
-  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 7 * .h, 90)
-  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 7 * .h, 90)
-  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 7 * .h, 90)
+  .lh = 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[8] = 5
-  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, 8 * .h, 90)
-  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 8 * .h, 90)
-  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 8 * .h, 90)
-  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 8 * .h, 0)
-  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 8 * .h, 0)
+  .lh = 8 * .h
+  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[9] = 5
-  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, 9 * .h, 0)
-  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 9 * .h, 0)
-  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 9 * .h, 90)
-  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 9 * .h, 90)
-  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 9 * .h, 90)
+  .lh = 9 * .h
+  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
 .END
 .PROGRAM product11 ()
@@ -1282,67 +1307,76 @@ N_INT314    "x.pg.selected[2]"
   max.layers = 3
   ;
   layer.bags[1] = 5
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .h, 0)
-  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .h, 0)
-  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .h, 90)
-  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .h, 90)
-  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .h, 90)
+  .lh = 1 * .h
+  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[2] = 5
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, 2 * .h, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 2 * .h, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 2 * .h, 90)
-  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 2 * .h, 0)
-  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 2 * .h, 0)
+  .lh = 2 * .h
+  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[3] = 5
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, 3 * .h, 0)
-  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 3 * .h, 0)
-  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 3 * .h, 90)
-  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 3 * .h, 90)
-  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 3 * .h, 90)
+  .lh = 3 * .h
+  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[4] = 5
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, 4 * .h, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 4 * .h, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 4 * .h, 90)
-  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 4 * .h, 0)
-  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 4 * .h, 0)
+  .lh = 4 * .h
+  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[5] = 5
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, 5 * .h, 0)
-  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 5 * .h, 0)
-  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 5 * .h, 90)
-  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 5 * .h, 90)
-  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 5 * .h, 90)
+  .lh = 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[6] = 5
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, 6 * .h, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 6 * .h, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 6 * .h, 90)
-  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 6 * .h, 0)
-  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 6 * .h, 0)
+  .lh = 6 * .h
+  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[7] = 5
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, 7 * .h, 0)
-  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 7 * .h, 0)
-  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 7 * .h, 90)
-  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 7 * .h, 90)
-  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 7 * .h, 90)
+  .lh = 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[8] = 5
-  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, 8 * .h, 90)
-  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 8 * .h, 90)
-  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 8 * .h, 90)
-  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 8 * .h, 0)
-  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 8 * .h, 0)
+  .lh = 8 * .h
+  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[9] = 5
-  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, 9 * .h, 0)
-  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 9 * .h, 0)
-  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 9 * .h, 90)
-  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 9 * .h, 90)
-  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 9 * .h, 90)
+  .lh = 9 * .h
+  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
 .END
 .PROGRAM product2 ()
@@ -1374,67 +1408,76 @@ N_INT314    "x.pg.selected[2]"
   max.layers = 9
   ;
   layer.bags[1] = 5
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .h, 0)
-  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .h, 0)
-  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .h, 90)
-  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .h, 90)
-  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .h, 90)
+  .lh = 1 * .h
+  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[2] = 5
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, 2 * .h, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 2 * .h, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 2 * .h, 90)
-  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 2 * .h, 0)
-  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 2 * .h, 0)
+  .lh = 2 * .h
+  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[3] = 5
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, 3 * .h, 0)
-  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 3 * .h, 0)
-  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 3 * .h, 90)
-  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 3 * .h, 90)
-  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 3 * .h, 90)
+  .lh = 3 * .h
+  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[4] = 5
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, 4 * .h, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 4 * .h, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 4 * .h, 90)
-  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 4 * .h, 0)
-  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 4 * .h, 0)
+  .lh = 4 * .h
+  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[5] = 5
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, 5 * .h, 0)
-  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 5 * .h, 0)
-  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 5 * .h, 90)
-  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 5 * .h, 90)
-  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 5 * .h, 90)
+  .lh = 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[6] = 5
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, 6 * .h, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 6 * .h, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 6 * .h, 90)
-  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 6 * .h, 0)
-  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 6 * .h, 0)
+  .lh = 6 * .h
+  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[7] = 5
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, 7 * .h, 0)
-  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 7 * .h, 0)
-  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 7 * .h, 90)
-  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 7 * .h, 90)
-  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 7 * .h, 90)
+  .lh = 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[8] = 5
-  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, 8 * .h, 90)
-  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 8 * .h, 90)
-  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 8 * .h, 90)
-  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 8 * .h, 0)
-  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 8 * .h, 0)
+  .lh = 8 * .h
+  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[9] = 5
-  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, 9 * .h, 0)
-  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 9 * .h, 0)
-  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 9 * .h, 90)
-  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 9 * .h, 90)
-  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 9 * .h, 90)
+  .lh = 9 * .h
+  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
 .END
 .PROGRAM product3 ()
@@ -1466,53 +1509,60 @@ N_INT314    "x.pg.selected[2]"
   max.layers = 7
   ;
   layer.bags[1] = 5
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .h, 0)
-  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .h, 0)
-  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .h, 90)
-  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .h, 90)
-  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .h, 90)
+  .lh = 1 * .h
+  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[2] = 5
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, 2 * .h, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 2 * .h, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 2 * .h, 90)
-  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 2 * .h, 0)
-  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 2 * .h, 0)
+  .lh = 2 * .h
+  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[3] = 5
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, 3 * .h, 0)
-  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 3 * .h, 0)
-  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 3 * .h, 90)
-  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 3 * .h, 90)
-  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 3 * .h, 90)
+  .lh = 3 * .h
+  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[4] = 5
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, 4 * .h, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 4 * .h, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 4 * .h, 90)
-  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 4 * .h, 0)
-  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 4 * .h, 0)
+  .lh = 4 * .h
+  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[5] = 5
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, 5 * .h, 0)
-  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 5 * .h, 0)
-  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 5 * .h, 90)
-  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 5 * .h, 90)
-  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 5 * .h, 90)
+  .lh = 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[6] = 5
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, 6 * .h, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 6 * .h, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 6 * .h, 90)
-  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 6 * .h, 0)
-  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 6 * .h, 0)
+  .lh = 6 * .h
+  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[7] = 5
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, 7 * .h, 0)
-  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 7 * .h, 0)
-  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 7 * .h, 90)
-  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 7 * .h, 90)
-  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 7 * .h, 90)
+  .lh = 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
 .END
 .PROGRAM product4 ()
@@ -1545,74 +1595,81 @@ N_INT314    "x.pg.selected[2]"
   max.layers = 7
   ;
   layer.bags[1] = 8
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .h, 0)
-  POINT pb[1, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .h, 0)
-  POINT pb[1, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .h, 0)
-  POINT pb[1, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .h, 0)
-  POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .h, 0)
-  POINT pb[1, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .h, 0)
-  POINT pb[1, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .h, 90)
-  POINT pb[1, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .h, 90)
+  .lh = 1 * .h
+  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[1, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[1, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[1, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[1, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
   ;
   layer.bags[2] = 8
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, 2*.h, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, 2*.h, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, 2*.h, 90)
-  POINT pb[2, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, 2*.h, 90)
-  POINT pb[2, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, 2*.h, 90)
-  POINT pb[2, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, 2*.h, 90)
-  POINT pb[2, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, 2*.h, 90)
-  POINT pb[2, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, 2*.h, 90)
+  .lh = 2 * .h
+  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[2, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
+  POINT pb[2, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[2, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[2, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[2, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
   ;
   layer.bags[3] = 8
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, 3*.h, 0)
-  POINT pb[3, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, 3*.h, 0)
-  POINT pb[3, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, 3*.h, 0)
-  POINT pb[3, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, 3*.h, 0)
-  POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, 3*.h, 0)
-  POINT pb[3, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, 3*.h, 0)
-  POINT pb[3, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, 3*.h, 90)
-  POINT pb[3, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, 3*.h, 90)
+  .lh = 3 * .h
+  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[3, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[3, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[3, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[3, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
   ;
   layer.bags[4] = 8
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, 4*.h, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, 4*.h, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, 4*.h, 90)
-  POINT pb[4, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, 4*.h, 90)
-  POINT pb[4, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, 4*.h, 90)
-  POINT pb[4, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, 4*.h, 90)
-  POINT pb[4, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, 4*.h, 90)
-  POINT pb[4, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, 4*.h, 90)
+  .lh = 4 * .h
+  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[4, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
+  POINT pb[4, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[4, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[4, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[4, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
   ;
   layer.bags[5] = 8
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, 5*.h, 0)
-  POINT pb[5, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, 5*.h, 0)
-  POINT pb[5, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, 5*.h, 0)
-  POINT pb[5, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, 5*.h, 0)
-  POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, 5*.h, 0)
-  POINT pb[5, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, 5*.h, 0)
-  POINT pb[5, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, 5*.h, 90)
-  POINT pb[5, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, 5*.h, 90)
+  .lh = 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[5, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[5, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[5, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[5, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
   ;
   layer.bags[6] = 8
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, 6*.h, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, 6*.h, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, 6*.h, 90)
-  POINT pb[6, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, 6*.h, 90)
-  POINT pb[6, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, 6*.h, 90)
-  POINT pb[6, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, 6*.h, 90)
-  POINT pb[6, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, 6*.h, 90)
-  POINT pb[6, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, 6*.h, 90)
+  .lh = 6 * .h
+  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[6, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
+  POINT pb[6, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[6, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[6, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[6, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
   ;
   layer.bags[7] = 8
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, 7*.h, 0)
-  POINT pb[7, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, 7*.h, 0)
-  POINT pb[7, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, 7*.h, 0)
-  POINT pb[7, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, 7*.h, 0)
-  POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, 7*.h, 0)
-  POINT pb[7, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, 7*.h, 0)
-  POINT pb[7, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, 7*.h, 90)
-  POINT pb[7, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, 7*.h, 90)
+  .lh = 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[7, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[7, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[7, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[7, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
   ;
 .END
 .PROGRAM product5 ()
@@ -1645,74 +1702,81 @@ N_INT314    "x.pg.selected[2]"
   max.layers = 7
   ;
   layer.bags[1] = 8
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .h, 0)
-  POINT pb[1, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .h, 0)
-  POINT pb[1, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .h, 0)
-  POINT pb[1, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .h, 0)
-  POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .h, 0)
-  POINT pb[1, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .h, 0)
-  POINT pb[1, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .h, 90)
-  POINT pb[1, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .h, 90)
+  .lh = 1 * .h
+  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[1, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[1, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[1, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[1, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
   ;
   layer.bags[2] = 8
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, 2*.h, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, 2*.h, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, 2*.h, 90)
-  POINT pb[2, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, 2*.h, 90)
-  POINT pb[2, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, 2*.h, 90)
-  POINT pb[2, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, 2*.h, 90)
-  POINT pb[2, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, 2*.h, 90)
-  POINT pb[2, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, 2*.h, 90)
+  .lh = 2 * .h
+  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[2, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
+  POINT pb[2, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[2, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[2, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[2, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
   ;
   layer.bags[3] = 8
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, 3*.h, 0)
-  POINT pb[3, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, 3*.h, 0)
-  POINT pb[3, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, 3*.h, 0)
-  POINT pb[3, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, 3*.h, 0)
-  POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, 3*.h, 0)
-  POINT pb[3, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, 3*.h, 0)
-  POINT pb[3, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, 3*.h, 90)
-  POINT pb[3, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, 3*.h, 90)
+  .lh = 3 * .h
+  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[3, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[3, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[3, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[3, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
   ;
   layer.bags[4] = 8
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, 4*.h, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, 4*.h, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, 4*.h, 90)
-  POINT pb[4, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, 4*.h, 90)
-  POINT pb[4, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, 4*.h, 90)
-  POINT pb[4, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, 4*.h, 90)
-  POINT pb[4, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, 4*.h, 90)
-  POINT pb[4, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, 4*.h, 90)
+  .lh = 4 * .h
+  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[4, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
+  POINT pb[4, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[4, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[4, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[4, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
   ;
   layer.bags[5] = 8
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, 5*.h, 0)
-  POINT pb[5, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, 5*.h, 0)
-  POINT pb[5, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, 5*.h, 0)
-  POINT pb[5, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, 5*.h, 0)
-  POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, 5*.h, 0)
-  POINT pb[5, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, 5*.h, 0)
-  POINT pb[5, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, 5*.h, 90)
-  POINT pb[5, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, 5*.h, 90)
+  .lh = 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[5, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[5, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[5, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[5, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
   ;
   layer.bags[6] = 8
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, 6*.h, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, 6*.h, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, 6*.h, 90)
-  POINT pb[6, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, 6*.h, 90)
-  POINT pb[6, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, 6*.h, 90)
-  POINT pb[6, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, 6*.h, 90)
-  POINT pb[6, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, 6*.h, 90)
-  POINT pb[6, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, 6*.h, 90)
+  .lh = 6 * .h
+  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[6, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
+  POINT pb[6, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[6, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[6, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
+  POINT pb[6, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
   ;
   layer.bags[7] = 8
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, 7*.h, 0)
-  POINT pb[7, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, 7*.h, 0)
-  POINT pb[7, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, 7*.h, 0)
-  POINT pb[7, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, 7*.h, 0)
-  POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, 7*.h, 0)
-  POINT pb[7, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, 7*.h, 0)
-  POINT pb[7, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, 7*.h, 90)
-  POINT pb[7, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, 7*.h, 90)
+  .lh = 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[7, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[7, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[7, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[7, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
   ;
 .END
 .PROGRAM product6 ()
@@ -1744,74 +1808,84 @@ N_INT314    "x.pg.selected[2]"
   max.layers = 10
   ;
   layer.bags[1] = 5
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .h, 0)
-  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .h, 0)
-  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .h, 90)
-  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .h, 90)
-  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .h, 90)
+  .lh = 1 * .h
+  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[2] = 5
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, 2 * .h, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 2 * .h, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 2 * .h, 90)
-  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 2 * .h, 0)
-  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 2 * .h, 0)
+  .lh = 2 * .h
+  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[3] = 5
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, 3 * .h, 0)
-  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 3 * .h, 0)
-  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 3 * .h, 90)
-  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 3 * .h, 90)
-  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 3 * .h, 90)
+  .lh = 3 * .h
+  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[4] = 5
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, 4 * .h, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 4 * .h, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 4 * .h, 90)
-  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 4 * .h, 0)
-  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 4 * .h, 0)
+  .lh = 4 * .h
+  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[5] = 5
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, 5 * .h, 0)
-  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 5 * .h, 0)
-  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 5 * .h, 90)
-  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 5 * .h, 90)
-  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 5 * .h, 90)
+  .lh = 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[6] = 5
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, 6 * .h, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 6 * .h, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 6 * .h, 90)
-  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 6 * .h, 0)
-  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 6 * .h, 0)
+  .lh = 6 * .h
+  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[7] = 5
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, 7 * .h, 0)
-  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 7 * .h, 0)
-  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 7 * .h, 90)
-  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 7 * .h, 90)
-  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 7 * .h, 90)
+  .lh = 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[8] = 5
-  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, 8 * .h, 90)
-  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 8 * .h, 90)
-  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 8 * .h, 90)
-  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 8 * .h, 0)
-  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 8 * .h, 0)
+  .lh = 8 * .h
+  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[9] = 5
-  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, 9 * .h, 0)
-  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 9 * .h, 0)
-  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 9 * .h, 90)
-  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 9 * .h, 90)
-  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 9 * .h, 90)
+  .lh = 9 * .h
+  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[10] = 5
-  POINT pb[10, 1] = TRANS (0.5 * .l, 0.5 * .w, 10 * .h, 90)
-  POINT pb[10, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 10 * .h, 90)
-  POINT pb[10, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 10 * .h, 90)
-  POINT pb[10, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 10 * .h, 0)
-  POINT pb[10, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 10 * .h, 0)
+  .lh = 10 * .h
+  POINT pb[10, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[10, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[10, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[10, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[10, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
 .END
 .PROGRAM product7 ()
@@ -1844,84 +1918,92 @@ N_INT314    "x.pg.selected[2]"
   max.layers = 8
   ;
   layer.bags[1] = 8
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .h, 0)
-  POINT pb[1, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .h, 0)
-  POINT pb[1, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .h, 0)
-  POINT pb[1, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .h, 0)
-  POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .h, 0)
-  POINT pb[1, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .h, 0)
-  POINT pb[1, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .h, 90)
-  POINT pb[1, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .h, 90)
+  .lh = 1 * .h
+  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[1, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[1, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[1, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[1, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
   ;
   layer.bags[2] = 8
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, 2 * .h, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, 2 * .h, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, 2 * .h, 90)
-  POINT pb[2, 4] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, 2 * .h, 90)
-  POINT pb[2, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, 2 * .h, 90)
-  POINT pb[2, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, 2 * .h, 90)
-  POINT pb[2, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, 2 * .h, 90)
-  POINT pb[2, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, 2 * .h, 90)
+  .lh = 2 * .h
+  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh, 90)
+  POINT pb[2, 4] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[2, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[2, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[2, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh, 90)
+  POINT pb[2, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
   ;
   layer.bags[3] = 8
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, 3 * .h, 0)
-  POINT pb[3, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, 3 * .h, 0)
-  POINT pb[3, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, 3 * .h, 0)
-  POINT pb[3, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, 3 * .h, 0)
-  POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, 3 * .h, 0)
-  POINT pb[3, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, 3 * .h, 0)
-  POINT pb[3, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, 3 * .h, 90)
-  POINT pb[3, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, 3 * .h, 90)
+  .lh = 3 * .h
+  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[3, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[3, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[3, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[3, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
   ;
   layer.bags[4] = 8
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, 4 * .h, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, 4 * .h, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, 4 * .h, 90)
-  POINT pb[4, 4] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, 4 * .h, 90)
-  POINT pb[4, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, 4 * .h, 90)
-  POINT pb[4, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, 4 * .h, 90)
-  POINT pb[4, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, 4 * .h, 90)
-  POINT pb[4, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, 4 * .h, 90)
+  .lh = 4 * .h
+  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh, 90)
+  POINT pb[4, 4] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[4, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[4, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[4, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh, 90)
+  POINT pb[4, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
   ;
   layer.bags[5] = 8
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, 5 * .h, 0)
-  POINT pb[5, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, 5 * .h, 0)
-  POINT pb[5, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, 5 * .h, 0)
-  POINT pb[5, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, 5 * .h, 0)
-  POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, 5 * .h, 0)
-  POINT pb[5, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, 5 * .h, 0)
-  POINT pb[5, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, 5 * .h, 90)
-  POINT pb[5, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, 5 * .h, 90)
+  .lh = 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[5, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[5, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[5, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[5, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
   ;
   layer.bags[6] = 8
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, 6 * .h, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, 6 * .h, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, 6 * .h, 90)
-  POINT pb[6, 4] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, 6 * .h, 90)
-  POINT pb[6, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, 6 * .h, 90)
-  POINT pb[6, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, 6 * .h, 90)
-  POINT pb[6, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, 6 * .h, 90)
-  POINT pb[6, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, 6 * .h, 90)
+  .lh = 6 * .h
+  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh, 90)
+  POINT pb[6, 4] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[6, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[6, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[6, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh, 90)
+  POINT pb[6, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
   ;
   layer.bags[7] = 8
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, 7 * .h, 0)
-  POINT pb[7, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, 7 * .h, 0)
-  POINT pb[7, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, 7 * .h, 0)
-  POINT pb[7, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, 7 * .h, 0)
-  POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, 7 * .h, 0)
-  POINT pb[7, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, 7 * .h, 0)
-  POINT pb[7, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, 7 * .h, 90)
-  POINT pb[7, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, 7 * .h, 90)
+  .lh = 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[7, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[7, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[7, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
+  POINT pb[7, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
   ;
   layer.bags[8] = 8
-  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, 8 * .h, 90)
-  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, 8 * .h, 90)
-  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, 8 * .h, 90)
-  POINT pb[8, 4] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, 8 * .h, 90)
-  POINT pb[8, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, 8 * .h, 90)
-  POINT pb[8, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, 8 * .h, 90)
-  POINT pb[8, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, 8 * .h, 90)
-  POINT pb[8, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, 8 * .h, 90)
+  .lh = 8 * .h
+  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh, 90)
+  POINT pb[8, 4] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[8, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[8, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
+  POINT pb[8, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh, 90)
+  POINT pb[8, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
   ;
 .END
 .PROGRAM product8 ()
@@ -1953,88 +2035,100 @@ N_INT314    "x.pg.selected[2]"
   max.layers = 12
   ;
   layer.bags[1] = 5
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .h, 0)
-  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .h, 0)
-  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .h, 90)
-  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .h, 90)
-  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .h, 90)
+  .lh = 1 * .h
+  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[2] = 5
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, 2 * .h, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 2 * .h, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 2 * .h, 90)
-  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 2 * .h, 0)
-  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 2 * .h, 0)
+  .lh = 2 * .h
+  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[3] = 5
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, 3 * .h, 0)
-  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 3 * .h, 0)
-  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 3 * .h, 90)
-  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 3 * .h, 90)
-  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 3 * .h, 90)
+  .lh = 3 * .h
+  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[4] = 5
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, 4 * .h, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 4 * .h, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 4 * .h, 90)
-  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 4 * .h, 0)
-  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 4 * .h, 0)
+  .lh = 4 * .h
+  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[5] = 5
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, 5 * .h, 0)
-  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 5 * .h, 0)
-  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 5 * .h, 90)
-  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 5 * .h, 90)
-  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 5 * .h, 90)
+  .lh = 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[6] = 5
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, 6 * .h, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 6 * .h, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 6 * .h, 90)
-  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 6 * .h, 0)
-  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 6 * .h, 0)
+  .lh = 6 * .h
+  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[7] = 5
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, 7 * .h, 0)
-  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 7 * .h, 0)
-  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 7 * .h, 90)
-  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 7 * .h, 90)
-  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 7 * .h, 90)
+  .lh = 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[8] = 5
-  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, 8 * .h, 90)
-  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 8 * .h, 90)
-  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 8 * .h, 90)
-  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 8 * .h, 0)
-  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 8 * .h, 0)
+  .lh = 8 * .h
+  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[9] = 5
-  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, 9 * .h, 0)
-  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 9 * .h, 0)
-  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 9 * .h, 90)
-  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 9 * .h, 90)
-  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 9 * .h, 90)
+  .lh = 9 * .h
+  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[10] = 5
-  POINT pb[10, 1] = TRANS (0.5 * .l, 0.5 * .w, 10 * .h, 90)
-  POINT pb[10, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 10 * .h, 90)
-  POINT pb[10, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 10 * .h, 90)
-  POINT pb[10, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 10 * .h, 0)
-  POINT pb[10, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 10 * .h, 0)
+  .lh = 10 * .h
+  POINT pb[10, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[10, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[10, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[10, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[10, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[11] = 5
-  POINT pb[11, 1] = TRANS (0.5 * .w, 0.5 * .l, 11 * .h, 0)
-  POINT pb[11, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 11 * .h, 0)
-  POINT pb[11, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 11 * .h, 90)
-  POINT pb[11, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 11 * .h, 90)
-  POINT pb[11, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 11 * .h, 90)
+  .lh = 11 * .h
+  POINT pb[11, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[11, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[11, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[11, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[11, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[12] = 5
-  POINT pb[12, 1] = TRANS (0.5 * .l, 0.5 * .w, 12 * .h, 90)
-  POINT pb[12, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 12 * .h, 90)
-  POINT pb[12, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 12 * .h, 90)
-  POINT pb[12, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 12 * .h, 0)
-  POINT pb[12, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 12 * .h, 0)
+  .lh = 12 * .h
+  POINT pb[12, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[12, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[12, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[12, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[12, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
 .END
 .PROGRAM product9 ()
@@ -2066,88 +2160,100 @@ N_INT314    "x.pg.selected[2]"
   max.layers = 12
   ;
   layer.bags[1] = 5
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .h, 0)
-  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .h, 0)
-  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .h, 90)
-  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .h, 90)
-  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .h, 90)
+  .lh = 1 * .h
+  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[2] = 5
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, 2 * .h, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 2 * .h, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 2 * .h, 90)
-  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 2 * .h, 0)
-  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 2 * .h, 0)
+  .lh = 2 * .h
+  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[3] = 5
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, 3 * .h, 0)
-  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 3 * .h, 0)
-  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 3 * .h, 90)
-  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 3 * .h, 90)
-  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 3 * .h, 90)
+  .lh = 3 * .h
+  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[4] = 5
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, 4 * .h, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 4 * .h, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 4 * .h, 90)
-  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 4 * .h, 0)
-  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 4 * .h, 0)
+  .lh = 4 * .h
+  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[5] = 5
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, 5 * .h, 0)
-  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 5 * .h, 0)
-  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 5 * .h, 90)
-  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 5 * .h, 90)
-  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 5 * .h, 90)
+  .lh = 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[6] = 5
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, 6 * .h, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 6 * .h, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 6 * .h, 90)
-  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 6 * .h, 0)
-  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 6 * .h, 0)
+  .lh = 6 * .h
+  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[7] = 5
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, 7 * .h, 0)
-  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 7 * .h, 0)
-  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 7 * .h, 90)
-  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 7 * .h, 90)
-  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 7 * .h, 90)
+  .lh = 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[8] = 5
-  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, 8 * .h, 90)
-  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 8 * .h, 90)
-  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 8 * .h, 90)
-  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 8 * .h, 0)
-  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 8 * .h, 0)
+  .lh = 8 * .h
+  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[9] = 5
-  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, 9 * .h, 0)
-  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 9 * .h, 0)
-  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 9 * .h, 90)
-  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 9 * .h, 90)
-  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 9 * .h, 90)
+  .lh = 9 * .h
+  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[10] = 5
-  POINT pb[10, 1] = TRANS (0.5 * .l, 0.5 * .w, 10 * .h, 90)
-  POINT pb[10, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 10 * .h, 90)
-  POINT pb[10, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 10 * .h, 90)
-  POINT pb[10, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 10 * .h, 0)
-  POINT pb[10, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 10 * .h, 0)
+  .lh = 10 * .h
+  POINT pb[10, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[10, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[10, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[10, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[10, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
   layer.bags[11] = 5
-  POINT pb[11, 1] = TRANS (0.5 * .w, 0.5 * .l, 11 * .h, 0)
-  POINT pb[11, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, 11 * .h, 0)
-  POINT pb[11, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, 11 * .h, 90)
-  POINT pb[11, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, 11 * .h, 90)
-  POINT pb[11, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, 11 * .h, 90)
+  .lh = 11 * .h
+  POINT pb[11, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[11, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[11, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[11, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
+  POINT pb[11, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
   ;
   layer.bags[12] = 5
-  POINT pb[12, 1] = TRANS (0.5 * .l, 0.5 * .w, 12 * .h, 90)
-  POINT pb[12, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, 12 * .h, 90)
-  POINT pb[12, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, 12 * .h, 90)
-  POINT pb[12, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, 12 * .h, 0)
-  POINT pb[12, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, 12 * .h, 0)
+  .lh = 12 * .h
+  POINT pb[12, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[12, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
+  POINT pb[12, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
+  POINT pb[12, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[12, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
   ;
 .END
 .PROGRAM put.defect (.line.no)
@@ -2794,93 +2900,17 @@ N_INT314    "x.pg.selected[2]"
 	;       .pick.depart 
 	;   Group:ProductData:2
 	;     2:product1:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .g2 
-	;       .g3 
 	;     2:product2:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .g2 
-	;       .g3 
 	;     2:product3:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .g2 
-	;       .g3 
 	;     2:product4:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .d1 
-	;       .g2 
-	;       .d2 
 	;     2:product5:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .d1 
-	;       .g2 
-	;       .d2 
 	;     2:product6:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .g2 
-	;       .g3 
 	;     2:product7:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .d1 
-	;       .g2 
-	;       .d2 
 	;     2:product8:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .g2 
-	;       .g3 
 	;     2:product9:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .g2 
-	;       .g3 
 	;     2:product10:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .g2 
-	;       .g3 
 	;     2:product.demo:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .d1 
-	;       .g2 
-	;       .d2 
 	;     2:product11:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .g2 
-	;       .g3 
 	;   Group:Motion:3
 	;     3:pick:F
 	;       .line.no 

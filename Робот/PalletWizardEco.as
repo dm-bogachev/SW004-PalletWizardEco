@@ -9,7 +9,7 @@ N_OX33    "o.fingers.open"
 N_OX34    "o.fingers.close"
 N_OX35    "o.plate.open"
 N_OX36    "o.plate.close"
-N_OX37    "o.clamp.down"
+N_OX38    "o.clamp.down"
 N_WX1    "i.bag.ready[1]"
 N_WX2    "i.bag.ready[2]"
 N_WX3    "i.line.safe[1]"
@@ -150,7 +150,7 @@ N_INT314    "x.pg.selected[2]"
 41,1,"PLATE R CL","","","",10,15,4,10,2240,0
 42,1,"BAG 1 DEF","","","",10,15,4,10,2211,0
 43,1,"BAG 2 DEF","","","",10,15,4,10,2212,0
-44,4,2,"CLAMP","UP","DOWN","",10,4,4,0,37,-1
+44,4,2,"CLAMP","UP","DOWN","",10,4,4,0,38,-1
 45,1," CLAMP UP","","","",10,15,4,10,2241,0
 46,1,"CLAMP DOWN","","","",10,15,4,10,2242,0
 47,3,"","  LINE 1","  START ","",10,4,14,0,0,2107,2,-1
@@ -2471,7 +2471,7 @@ N_INT314    "x.pg.selected[2]"
   o.fingers.close = 34
   o.plate.open = 35
   o.plate.close = 36
-  o.clamp.down = 37
+  o.clamp.down = 38
   ;
   ; Gripper input
   ;
@@ -2900,17 +2900,105 @@ N_INT314    "x.pg.selected[2]"
 	;       .pick.depart 
 	;   Group:ProductData:2
 	;     2:product1:F
+	;       .l 
+	;       .w 
+	;       .h 
+	;       .g1 
+	;       .g2 
+	;       .g3 
+	;       .lh 
 	;     2:product2:F
+	;       .l 
+	;       .w 
+	;       .h 
+	;       .g1 
+	;       .g2 
+	;       .g3 
+	;       .lh 
 	;     2:product3:F
+	;       .l 
+	;       .w 
+	;       .h 
+	;       .g1 
+	;       .g2 
+	;       .g3 
+	;       .lh 
 	;     2:product4:F
+	;       .l 
+	;       .w 
+	;       .h 
+	;       .g1 
+	;       .d1 
+	;       .g2 
+	;       .d2 
+	;       .lh 
 	;     2:product5:F
+	;       .l 
+	;       .w 
+	;       .h 
+	;       .g1 
+	;       .d1 
+	;       .g2 
+	;       .d2 
+	;       .lh 
 	;     2:product6:F
+	;       .l 
+	;       .w 
+	;       .h 
+	;       .g1 
+	;       .g2 
+	;       .g3 
+	;       .lh 
 	;     2:product7:F
+	;       .l 
+	;       .w 
+	;       .h 
+	;       .g1 
+	;       .d1 
+	;       .g2 
+	;       .d2 
+	;       .lh 
 	;     2:product8:F
+	;       .l 
+	;       .w 
+	;       .h 
+	;       .g1 
+	;       .g2 
+	;       .g3 
+	;       .lh 
 	;     2:product9:F
+	;       .l 
+	;       .w 
+	;       .h 
+	;       .g1 
+	;       .g2 
+	;       .g3 
+	;       .lh 
 	;     2:product10:F
+	;       .l 
+	;       .w 
+	;       .h 
+	;       .g1 
+	;       .g2 
+	;       .g3 
+	;       .lh 
 	;     2:product.demo:F
+	;       .l 
+	;       .w 
+	;       .h 
+	;       .g1 
+	;       .d1 
+	;       .g2 
+	;       .d2 
+	;       .lh 
 	;     2:product11:F
+	;       .l 
+	;       .w 
+	;       .h 
+	;       .g1 
+	;       .g2 
+	;       .g3 
+	;       .lh 
 	;   Group:Motion:3
 	;     3:pick:F
 	;       .line.no 
@@ -3563,7 +3651,7 @@ i.plt.l.opened = 1037
 i.plt.r.closed = 1040
 i.plt.r.opened = 1038
 log.max.count = 256
-o.clamp.down = 37
+o.clamp.down = 38
 o.plate.open = 35
 o.plate.close = 36
 o.lamp.green[1] = 2

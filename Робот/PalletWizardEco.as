@@ -1,7 +1,7 @@
 .AUXDATA
 N_OX1    "do.teach"
-N_OX2    "o.lamp.green[1]"
 N_OX3    "o.lamp.green[2]"
+N_OX4    "o.lamp.green[1]"
 N_OX30    "do.error"
 N_OX31    "do.cs"
 N_OX32    "do.motor"
@@ -153,7 +153,7 @@ N_INT314    "x.pg.selected[2]"
 44,4,2,"CLAMP","UP","DOWN","",10,4,4,0,38,-1
 45,1," CLAMP UP","","","",10,15,4,10,2241,0
 46,1,"CLAMP DOWN","","","",10,15,4,10,2242,0
-47,3,"","  LINE 1","  START ","",10,4,14,0,0,2107,2,-1
+47,3,"","  LINE 1","  START ","",10,4,14,0,0,2107,4,-1
 48,3,"","  LINE 2","  START ","",10,4,14,0,0,2108,3,-1
 49,2,"","   MAIN","<---------","",10,4,11,2001,0
 50,2,""," DEBUG","","",10,4,3,2005,0
@@ -386,6 +386,7 @@ N_INT314    "x.pg.selected[2]"
       MC NUMEXECUTE
       TWAIT 0.5
     END
+    TWAIT 0.1
   END
 ;
 .END
@@ -495,7 +496,7 @@ N_INT314    "x.pg.selected[2]"
   SIGNAL o.fingers.open, -o.fingers.close
   ;
 .END
-.PROGRAM ifp.pc()@26/10/13 16:58 #1749111
+.PROGRAM ifp.pc()@26/12/09 03:59 #7571237
   ;
   IF ifp.list.page <> ifp.last.page THEN
     CALL disp.list
@@ -522,27 +523,27 @@ N_INT314    "x.pg.selected[2]"
   END
   ;
   ; Prime buttons
-  IF SIG (s.prime.main) AND NOT SWITCH (CS) AND WHICHTASK ("a.main") <> 1 THEN
+  IF SIG (s.prime.main) AND NOT SWITCH (CS ) THEN
     CALL log.pc1 ("a.main program was set to execute")
     MC PRIME a.main
   END
   ;
-  IF SIG (s.prime.home) AND NOT SWITCH (CS) AND WHICHTASK ("safe.home") <> 1 THEN
+  IF SIG (s.prime.home) AND NOT SWITCH (CS ) THEN
     CALL log.pc1 ("safe.home program was set to execute")
     MC PRIME safe.home
   END
   ;
-  IF SIG (s.prime.teach) AND NOT SWITCH (REPEAT) AND WHICHTASK ("a.teach") <> 1 THEN
+  IF SIG (s.prime.teach) AND NOT SWITCH (REPEAT ) AND WHICHTASK ("a.teach") <> 1 THEN
     CALL log.pc1 ("a.teach program was set to execute")
     MC PRIME a.teach
   END
   ;
-  IF SIG (s.prime.service) AND NOT SWITCH (REPEAT) AND WHICHTASK ("a.service") <> 1 THEN
+  IF SIG (s.prime.service) AND NOT SWITCH (REPEAT ) AND WHICHTASK ("a.service") <> 1 THEN
     CALL log.pc1 ("a.service program was set to execute")
     MC PRIME a.service
   END
   ;
-  IF SIG (s.prime.test) AND NOT SWITCH (REPEAT) THEN
+  IF SIG (s.prime.test) AND NOT SWITCH (REPEAT ) THEN
     CALL log.pc1 ("a.test program was set to execute")
     MC PRIME a.test
   END
@@ -969,115 +970,115 @@ N_INT314    "x.pg.selected[2]"
   END
   ;
 .END
-.PROGRAM product.demo ()
-  ;
+.PROGRAM product.demo()@26/12/08 17:17 #0
+;
   $product.name = "Cement 41x37x11"
-  ;
+;
   bag.length = 445
   bag.width = 305
   bag.height = 120
-  ;
+;
   bag.weight = 25
-  ;
+;
   pallet.length = 1200
   pallet.width = 1000
   pallet.height = 150
-  ;
+;
   .l = bag.length
   .w = bag.width
   .h = bag.height
   .g1 = 10
   .d1 = 10
-  .g2 = (3 * .w + 3 * .d1 - 2 * .l) / 2
-  .d2 = 3 * .w + 2 * .g1 - 2 * .l
-  ;
-  pallet.x.shift = (pallet.width - (2 * .l + .d2)) / 2
-  pallet.y.shift = (pallet.length - (4 * .w + 3 * .d1)) / 2
-  ;
-  ; Default layout
-  ;
+  .g2 = (3*.w+3*.d1-2*.l)/2
+  .d2 = 3*.w+2*.g1-2*.l
+;
+  pallet.x.shift = (pallet.width-(2*.l+.d2))/2
+  pallet.y.shift = (pallet.length-(4*.w+3*.d1))/2
+;
+; Default layout
+;
   max.layers = 7
-  ;
+;
   layer.bags[1] = 8
-  .lh = 1 * .h
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[1, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[1, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
-  POINT pb[1, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[1, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[1, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
-  POINT pb[1, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
-  ;
+  .lh = 1*.h
+  POINT pb[1,1] = TRANS(0.5*.w,0.5*.l,.lh,0)
+  POINT pb[1,2] = TRANS(1.5*.w+.g1,0.5*.l,.lh,0)
+  POINT pb[1,3] = TRANS(2.5*.w+2*.g1,0.5*.l,.lh,0)
+  POINT pb[1,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,.lh,0)
+  POINT pb[1,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,.lh,0)
+  POINT pb[1,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,.lh,0)
+  POINT pb[1,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,.lh,90)
+  POINT pb[1,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,.lh,90)
+;
   layer.bags[2] = 8
-  .lh = 2 * .h
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[2, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
-  POINT pb[2, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
-  POINT pb[2, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[2, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[2, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
-  ;
+  .lh = 2*.h
+  POINT pb[2,1] = TRANS(0.5*.l,0.5*.w,.lh,90)
+  POINT pb[2,2] = TRANS(0.5*.l,1.5*.w+.d1,.lh,90)
+  POINT pb[2,3] = TRANS(0.5*.l,2.5*.w+2*.d1,.lh,90)
+  POINT pb[2,4] = TRANS(0.5*.l,3.5*.w+3*.d1,.lh,90)
+  POINT pb[2,5] = TRANS(1.5*.l+.d2,0.5*.w,.lh,90)
+  POINT pb[2,6] = TRANS(1.5*.l+.d2,1.5*.w+.d1,.lh,90)
+  POINT pb[2,7] = TRANS(1.5*.l+.d2,2.5*.w+2*.d1,.lh,90)
+  POINT pb[2,8] = TRANS(1.5*.l+.d2,3.5*.w+3*.d1,.lh,90)
+;
   layer.bags[3] = 8
-  .lh = 3 * .h
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[3, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[3, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
-  POINT pb[3, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[3, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[3, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
-  POINT pb[3, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
-  ;
+  .lh = 3*.h
+  POINT pb[3,1] = TRANS(0.5*.w,0.5*.l,.lh,0)
+  POINT pb[3,2] = TRANS(1.5*.w+.g1,0.5*.l,.lh,0)
+  POINT pb[3,3] = TRANS(2.5*.w+2*.g1,0.5*.l,.lh,0)
+  POINT pb[3,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,.lh,0)
+  POINT pb[3,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,.lh,0)
+  POINT pb[3,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,.lh,0)
+  POINT pb[3,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,.lh,90)
+  POINT pb[3,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,.lh,90)
+;
   layer.bags[4] = 8
-  .lh = 4 * .h
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[4, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
-  POINT pb[4, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
-  POINT pb[4, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[4, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[4, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
-  ;
+  .lh = 4*.h
+  POINT pb[4,1] = TRANS(0.5*.l,0.5*.w,.lh,90)
+  POINT pb[4,2] = TRANS(0.5*.l,1.5*.w+.d1,.lh,90)
+  POINT pb[4,3] = TRANS(0.5*.l,2.5*.w+2*.d1,.lh,90)
+  POINT pb[4,4] = TRANS(0.5*.l,3.5*.w+3*.d1,.lh,90)
+  POINT pb[4,5] = TRANS(1.5*.l+.d2,0.5*.w,.lh,90)
+  POINT pb[4,6] = TRANS(1.5*.l+.d2,1.5*.w+.d1,.lh,90)
+  POINT pb[4,7] = TRANS(1.5*.l+.d2,2.5*.w+2*.d1,.lh,90)
+  POINT pb[4,8] = TRANS(1.5*.l+.d2,3.5*.w+3*.d1,.lh,90)
+;
   layer.bags[5] = 8
-  .lh = 5 * .h
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[5, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[5, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
-  POINT pb[5, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[5, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[5, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
-  POINT pb[5, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
-  ;
+  .lh = 5*.h
+  POINT pb[5,1] = TRANS(0.5*.w,0.5*.l,.lh,0)
+  POINT pb[5,2] = TRANS(1.5*.w+.g1,0.5*.l,.lh,0)
+  POINT pb[5,3] = TRANS(2.5*.w+2*.g1,0.5*.l,.lh,0)
+  POINT pb[5,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,.lh,0)
+  POINT pb[5,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,.lh,0)
+  POINT pb[5,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,.lh,0)
+  POINT pb[5,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,.lh,90)
+  POINT pb[5,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,.lh,90)
+;
   layer.bags[6] = 8
-  .lh = 6 * .h
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[6, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
-  POINT pb[6, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
-  POINT pb[6, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[6, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[6, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
-  ;
+  .lh = 6*.h
+  POINT pb[6,1] = TRANS(0.5*.l,0.5*.w,.lh,90)
+  POINT pb[6,2] = TRANS(0.5*.l,1.5*.w+.d1,.lh,90)
+  POINT pb[6,3] = TRANS(0.5*.l,2.5*.w+2*.d1,.lh,90)
+  POINT pb[6,4] = TRANS(0.5*.l,3.5*.w+3*.d1,.lh,90)
+  POINT pb[6,5] = TRANS(1.5*.l+.d2,0.5*.w,.lh,90)
+  POINT pb[6,6] = TRANS(1.5*.l+.d2,1.5*.w+.d1,.lh,90)
+  POINT pb[6,7] = TRANS(1.5*.l+.d2,2.5*.w+2*.d1,.lh,90)
+  POINT pb[6,8] = TRANS(1.5*.l+.d2,3.5*.w+3*.d1,.lh,90)
+;
   layer.bags[7] = 8
-  .lh = 7 * .h
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[7, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[7, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
-  POINT pb[7, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[7, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[7, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
-  POINT pb[7, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
-  ;
+  .lh = 7*.h
+  POINT pb[7,1] = TRANS(0.5*.w,0.5*.l,.lh,0)
+  POINT pb[7,2] = TRANS(1.5*.w+.g1,0.5*.l,.lh,0)
+  POINT pb[7,3] = TRANS(2.5*.w+2*.g1,0.5*.l,.lh,0)
+  POINT pb[7,4] = TRANS(0.5*.w,1.5*.l+.w+2*.g2,.lh,0)
+  POINT pb[7,5] = TRANS(1.5*.w+.g1,1.5*.l+.w+2*.g2,.lh,0)
+  POINT pb[7,6] = TRANS(2.5*.w+2*.g1,1.5*.l+.w+2*.g2,.lh,0)
+  POINT pb[7,7] = TRANS(0.5*.l,.l+0.5*.w+.g2,.lh,90)
+  POINT pb[7,8] = TRANS(1.5*.l+.d2,.l+0.5*.w+.g2,.lh,90)
+;
 .END
-.PROGRAM product1()@26/10/13 16:54 #4
- ;
+.PROGRAM product1()@26/12/08 17:17 #21
+  ;
   $product.name = "Program  1: 58x49.5x11, 30kg, 9x5"
   ;
   bag.length = 620
@@ -1105,84 +1106,185 @@ N_INT314    "x.pg.selected[2]"
   max.layers = 9
   ;
   layer.bags[1] = 5
-  .lh = .h
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  .lh = 1 * .h
+  POINT pb[1, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[2] = 5
   .lh = 2 * .h
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[2, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[2, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[2, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[2, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
   layer.bags[3] = 5
   .lh = 3 * .h
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[4] = 5
-  .lh = 4 * .h
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 4 * .h
+  POINT pb[4, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[4, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[4, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[4, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
   layer.bags[5] = 5
-  .lh = 5 * .h
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[5, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[6] = 5
-  .lh = 6 * .h
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
-  ;
+  .lh = 0.9 * 6 * .h
+  POINT pb[6, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[6, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[6, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[6, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
+  ;  ;
   layer.bags[7] = 5
-  .lh = 7 * .h
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[7, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)  
   ;
   layer.bags[8] = 5
-  .lh = 8 * .h
-  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 8 * .h
+  POINT pb[8, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[8, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[8, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[8, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[8, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
   layer.bags[9] = 5
-  .lh = 9 * .h
-  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 9 * .h
+  POINT pb[9, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[9, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
 .END
-.PROGRAM product10 ()
-  ;
+.PROGRAM product10()@26/12/08 17:17 #12
+;
   $product.name = "Program 10: 54x45x11,   40kg, 9x5"
-  ;
+;
   bag.length = 580
   bag.width = 380
+  bag.height = 120
+;
+  bag.weight = 25
+;
+  pallet.length = 1200
+  pallet.width = 1000
+  pallet.height = 150
+;
+  .l = bag.length
+  .w = bag.width
+  .h = bag.height
+  .g1 = 20
+  .g2 = 20
+  .g3 = 3*.w-2*.l+2*.g2
+;
+  pallet.x.shift = (pallet.width-(.w+.l+.g1))/2
+  pallet.y.shift = (pallet.length-(2*.l+.g2))/2
+;
+; Default layout
+;
+  max.layers = 9
+  ;
+  layer.bags[1] = 5
+  .lh = 1 * .h
+  POINT pb[1, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
+  ;
+  layer.bags[2] = 5
+  .lh = 2 * .h
+  POINT pb[2, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[2, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[2, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[2, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
+  ;
+  layer.bags[3] = 5
+  .lh = 3 * .h
+  POINT pb[3, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
+  ;
+  layer.bags[4] = 5
+  .lh = 0.9 * 4 * .h
+  POINT pb[4, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[4, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[4, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[4, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
+  ;
+  layer.bags[5] = 5
+  .lh = 0.9 * 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[5, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
+  ;
+  layer.bags[6] = 5
+  .lh = 0.9 * 6 * .h
+  POINT pb[6, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[6, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[6, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[6, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
+  ;  ;
+  layer.bags[7] = 5
+  .lh = 0.9 * 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[7, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)  
+  ;
+  layer.bags[8] = 5
+  .lh = 0.9 * 8 * .h
+  POINT pb[8, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[8, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[8, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[8, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[8, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
+  ;
+  layer.bags[9] = 5
+  .lh = 0.9 * 9 * .h
+  POINT pb[9, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[9, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
+  ;
+.END
+.PROGRAM product11()@26/12/08 19:18 #0
+  ;
+  $product.name = "Program 11: 445x305x120, 25kg, 7x8"
+  ;
+  bag.length = 445
+  bag.width = 305
   bag.height = 120
   ;
   bag.weight = 25
@@ -1194,378 +1296,390 @@ N_INT314    "x.pg.selected[2]"
   .l = bag.length
   .w = bag.width
   .h = bag.height
-  .g1 = 20
-  .g2 = 20
-  .g3 = 3 * .w - 2 * .l + 2 * .g2
+  .g1 = 0
+  .d1 = 0
+  .g2 = (3 * .w + 3 * .d1 - 2 * .l) / 2
+  .d2 = 3 * .w + 2 * .g1 - 2 * .l
   ;
-  pallet.x.shift = (pallet.width - (.w + .l + .g1)) / 2
-  pallet.y.shift = (pallet.length - (2 * .l + .g2)) / 2
-  ;
-  ; Default layout
-  ;
-  max.layers = 9
-  ;
-  layer.bags[1] = 5
-  .lh = 1 * .h
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
-  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
-  ;
-  layer.bags[2] = 5
-  .lh = 2 * .h
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
-  ;
-  layer.bags[3] = 5
-  .lh = 3 * .h
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
-  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
-  ;
-  layer.bags[4] = 5
-  .lh = 4 * .h
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
-  ;
-  layer.bags[5] = 5
-  .lh = 5 * .h
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
-  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
-  ;
-  layer.bags[6] = 5
-  .lh = 6 * .h
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
-  ;
-  layer.bags[7] = 5
-  .lh = 7 * .h
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
-  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
-  ;
-  layer.bags[8] = 5
-  .lh = 8 * .h
-  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
-  ;
-  layer.bags[9] = 5
-  .lh = 9 * .h
-  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
-  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
-  ;
-.END
-.PROGRAM product11 ()
-  ;
-  $product.name = "Testing"
-  ;
-  bag.length = 620
-  bag.width = 420
-  bag.height = 120
-  ;
-  bag.weight = 30
-  ;
-  pallet.length = 1200
-  pallet.width = 1000
-  pallet.height = 150
-  ;
-  .l = bag.length
-  .w = bag.width
-  .h = bag.height
-  .g1 = 5
-  .g2 = 5
-  .g3 = 3 * .w - 2 * .l + 2 * .g2
-  ;
-  pallet.x.shift = (pallet.width - (.w + .l + .g1)) / 2
-  pallet.y.shift = (pallet.length - (2 * .l + .g2)) / 2
-  ;
-  ; Default layout
-  ;
-  max.layers = 3
-  ;
-  layer.bags[1] = 5
-  .lh = 1 * .h
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
-  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
-  ;
-  layer.bags[2] = 5
-  .lh = 2 * .h
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
-  ;
-  layer.bags[3] = 5
-  .lh = 3 * .h
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
-  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
-  ;
-  layer.bags[4] = 5
-  .lh = 4 * .h
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
-  ;
-  layer.bags[5] = 5
-  .lh = 5 * .h
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
-  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
-  ;
-  layer.bags[6] = 5
-  .lh = 6 * .h
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
-  ;
-  layer.bags[7] = 5
-  .lh = 7 * .h
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
-  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
-  ;
-  layer.bags[8] = 5
-  .lh = 8 * .h
-  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
-  ;
-  layer.bags[9] = 5
-  .lh = 9 * .h
-  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
-  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
-  ;
-.END
-.PROGRAM product2 ()
-  ;
-  $product.name = "Program  2: 54x45x11,   30kg, 9x5"
-  ;
-  bag.length = 580
-  bag.width = 380
-  bag.height = 120
-  ;
-  bag.weight = 25
-  ;
-  pallet.length = 1200
-  pallet.width = 1000
-  pallet.height = 150
-  ;
-  .l = bag.length
-  .w = bag.width
-  .h = bag.height
-  .g1 = 20
-  .g2 = 20
-  .g3 = 3 * .w - 2 * .l + 2 * .g2
-  ;
-  pallet.x.shift = (pallet.width - (.w + .l + .g1)) / 2
-  pallet.y.shift = (pallet.length - (2 * .l + .g2)) / 2
-  ;
-  ; Default layout
-  ;
-  max.layers = 9
-  ;
-  layer.bags[1] = 5
-  .lh = 1 * .h
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
-  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
-  ;
-  layer.bags[2] = 5
-  .lh = 2 * .h
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
-  ;
-  layer.bags[3] = 5
-  .lh = 3 * .h
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
-  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
-  ;
-  layer.bags[4] = 5
-  .lh = 4 * .h
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
-  ;
-  layer.bags[5] = 5
-  .lh = 5 * .h
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
-  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
-  ;
-  layer.bags[6] = 5
-  .lh = 6 * .h
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
-  ;
-  layer.bags[7] = 5
-  .lh = 7 * .h
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
-  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
-  ;
-  layer.bags[8] = 5
-  .lh = 8 * .h
-  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
-  ;
-  layer.bags[9] = 5
-  .lh = 9 * .h
-  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
-  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
-  ;
-.END
-.PROGRAM product3 ()
-  ;
-  $product.name = "Program  3: 54x45x11,   40kg, 7x5"
-  ;
-  bag.length = 580
-  bag.width = 380
-  bag.height = 120
-  ;
-  bag.weight = 40
-  ;
-  pallet.length = 1200
-  pallet.width = 1000
-  pallet.height = 150
-  ;
-  .l = bag.length
-  .w = bag.width
-  .h = bag.height
-  .g1 = 20
-  .g2 = 20
-  .g3 = 3 * .w - 2 * .l + 2 * .g2
-  ;
-  pallet.x.shift = (pallet.width - (.w + .l + .g1)) / 2
-  pallet.y.shift = (pallet.length - (2 * .l + .g2)) / 2
+  pallet.x.shift = (pallet.width - (2 * .l + .d2)) / 2
+  pallet.y.shift = (pallet.length - (4 * .w + 3 * .d1)) / 2
   ;
   ; Default layout
   ;
   max.layers = 7
   ;
+  layer.bags[1] = 8
+  .lh = 1 * .h
+  POINT pb[1, 1] = TRANS (0.5 * .l, 2 * .l + 0.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[1, 2] = TRANS (1.5 * .l + .d2, 2 * .l + 0.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[1, 3] = TRANS (0.5 * .w, 1.5 * .l + .g2, .lh, 0)
+  POINT pb[1, 4] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .g2, .lh, 0)
+  POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .g2, .lh + 100, 0)
+  POINT pb[1, 6] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 7] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[1, 8] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  ;
+  layer.bags[2] = 8
+  .lh = 0.9 * 2 * .h
+  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[2, 2] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[2, 3] = TRANS (0.5 * .w, .w + 0.5 * .l + .g2, .lh, 180)
+  POINT pb[2, 4] = TRANS (2.5 * .w + 2 * .g1, .w + 0.5 * .l + .g2, .lh, 180)
+  POINT pb[2, 5] = TRANS (1.5 * .w + .g1, .w + 0.5 * .l + .g2, .lh + 100, 180)
+  POINT pb[2, 6] = TRANS (0.5 * .w, .w + 1.5 * .l + 2 * .g2, .lh, 180)
+  POINT pb[2, 7] = TRANS (2.5 * .w + 2 * .g1, .w + 1.5 * .l + 2 * .g2, .lh, 180)
+  POINT pb[2, 8] = TRANS (1.5 * .w + .g1, .w + 1.5 * .l + 2 * .g2, .lh + 100, 180)
+  ;
+  layer.bags[3] = 8
+  .lh = 3 * .h
+  POINT pb[3, 1] = TRANS (0.5 * .l, 2 * .l + 0.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[3, 2] = TRANS (1.5 * .l + .d2, 2 * .l + 0.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[3, 3] = TRANS (0.5 * .w, 1.5 * .l + .g2, .lh, 0)
+  POINT pb[3, 4] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .g2, .lh, 0)
+  POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .g2, .lh + 100, 0)
+  POINT pb[3, 6] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 7] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[3, 8] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  ;
+  layer.bags[4] = 8
+  .lh = 4 * .h
+  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[4, 2] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[4, 3] = TRANS (0.5 * .w, .w + 0.5 * .l + .g2, .lh, 180)
+  POINT pb[4, 4] = TRANS (2.5 * .w + 2 * .g1, .w + 0.5 * .l + .g2, .lh, 180)
+  POINT pb[4, 5] = TRANS (1.5 * .w + .g1, .w + 0.5 * .l + .g2, .lh + 100, 180)
+  POINT pb[4, 6] = TRANS (0.5 * .w, .w + 1.5 * .l + 2 * .g2, .lh, 180)
+  POINT pb[4, 7] = TRANS (2.5 * .w + 2 * .g1, .w + 1.5 * .l + 2 * .g2, .lh, 180)
+  POINT pb[4, 8] = TRANS (1.5 * .w + .g1, .w + 1.5 * .l + 2 * .g2, .lh + 100, 180)
+  ;
+  layer.bags[5] = 8
+  .lh = 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .l, 2 * .l + 0.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[5, 2] = TRANS (1.5 * .l + .d2, 2 * .l + 0.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[5, 3] = TRANS (0.5 * .w, 1.5 * .l + .g2, .lh, 0)
+  POINT pb[5, 4] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .g2, .lh, 0)
+  POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .g2, .lh + 100, 0)
+  POINT pb[5, 6] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 7] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[5, 8] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  ;
+  layer.bags[6] = 8
+  .lh = 6 * .h
+  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[6, 2] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[6, 3] = TRANS (0.5 * .w, .w + 0.5 * .l + .g2, .lh, 180)
+  POINT pb[6, 4] = TRANS (2.5 * .w + 2 * .g1, .w + 0.5 * .l + .g2, .lh, 180)
+  POINT pb[6, 5] = TRANS (1.5 * .w + .g1, .w + 0.5 * .l + .g2, .lh + 100, 180)
+  POINT pb[6, 6] = TRANS (0.5 * .w, .w + 1.5 * .l + 2 * .g2, .lh, 180)
+  POINT pb[6, 7] = TRANS (2.5 * .w + 2 * .g1, .w + 1.5 * .l + 2 * .g2, .lh, 180)
+  POINT pb[6, 8] = TRANS (1.5 * .w + .g1, .w + 1.5 * .l + 2 * .g2, .lh + 100, 180)
+  ;
+  layer.bags[7] = 8
+  .lh = 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .l, 2 * .l + 0.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[7, 2] = TRANS (1.5 * .l + .d2, 2 * .l + 0.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[7, 3] = TRANS (0.5 * .w, 1.5 * .l + .g2, .lh, 0)
+  POINT pb[7, 4] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .g2, .lh, 0)
+  POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .g2, .lh + 100, 0)
+  POINT pb[7, 6] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 7] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[7, 8] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  ;
+.END
+.PROGRAM product12()@26/12/08 17:55 #10
+;
+  $product.name = "Program 12: 460x300x120, 25kg, 7x8"
+;
+  bag.length = 460
+  bag.width = 300
+  bag.height = 120
+;
+  bag.weight = 25
+;
+  pallet.length = 1200
+  pallet.width = 800
+  pallet.height = 150
+;
+  .l = bag.length
+  .w = bag.width
+  .h = bag.height
+  .g1 = 0
+  .d1 = 0
+  .g2 = (3*.w+3*.d1-2*.l)/2
+  .d2 = 3*.w+2*.g1-2*.l
+;
+  pallet.x.shift = (pallet.width-(2*.l+.d2))/2
+  pallet.y.shift = (pallet.length-(4*.w+3*.d1))/2
+;
+; Default layout
+;
+  max.layers = 7
+  ;
+  layer.bags[1] = 8
+  .lh = 1 * .h
+  POINT pb[1, 1] = TRANS (0.5 * .l, 2 * .l + 0.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[1, 2] = TRANS (1.5 * .l + .d2, 2 * .l + 0.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[1, 3] = TRANS (0.5 * .w, 1.5 * .l + .g2, .lh, 0)
+  POINT pb[1, 4] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .g2, .lh, 0)
+  POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .g2, .lh + 100, 0)
+  POINT pb[1, 6] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 7] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[1, 8] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  ;
+  layer.bags[2] = 8
+  .lh = 0.9 * 2 * .h
+  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[2, 2] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[2, 3] = TRANS (0.5 * .w, .w + 0.5 * .l + .g2, .lh, 180)
+  POINT pb[2, 4] = TRANS (2.5 * .w + 2 * .g1, .w + 0.5 * .l + .g2, .lh, 180)
+  POINT pb[2, 5] = TRANS (1.5 * .w + .g1, .w + 0.5 * .l + .g2, .lh + 100, 180)
+  POINT pb[2, 6] = TRANS (0.5 * .w, .w + 1.5 * .l + 2 * .g2, .lh, 180)
+  POINT pb[2, 7] = TRANS (2.5 * .w + 2 * .g1, .w + 1.5 * .l + 2 * .g2, .lh, 180)
+  POINT pb[2, 8] = TRANS (1.5 * .w + .g1, .w + 1.5 * .l + 2 * .g2, .lh + 100, 180)
+  ;
+  layer.bags[3] = 8
+  .lh = 3 * .h
+  POINT pb[3, 1] = TRANS (0.5 * .l, 2 * .l + 0.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[3, 2] = TRANS (1.5 * .l + .d2, 2 * .l + 0.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[3, 3] = TRANS (0.5 * .w, 1.5 * .l + .g2, .lh, 0)
+  POINT pb[3, 4] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .g2, .lh, 0)
+  POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .g2, .lh + 100, 0)
+  POINT pb[3, 6] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 7] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[3, 8] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  ;
+  layer.bags[4] = 8
+  .lh = 4 * .h
+  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[4, 2] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[4, 3] = TRANS (0.5 * .w, .w + 0.5 * .l + .g2, .lh, 180)
+  POINT pb[4, 4] = TRANS (2.5 * .w + 2 * .g1, .w + 0.5 * .l + .g2, .lh, 180)
+  POINT pb[4, 5] = TRANS (1.5 * .w + .g1, .w + 0.5 * .l + .g2, .lh + 100, 180)
+  POINT pb[4, 6] = TRANS (0.5 * .w, .w + 1.5 * .l + 2 * .g2, .lh, 180)
+  POINT pb[4, 7] = TRANS (2.5 * .w + 2 * .g1, .w + 1.5 * .l + 2 * .g2, .lh, 180)
+  POINT pb[4, 8] = TRANS (1.5 * .w + .g1, .w + 1.5 * .l + 2 * .g2, .lh + 100, 180)
+  ;
+  layer.bags[5] = 8
+  .lh = 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .l, 2 * .l + 0.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[5, 2] = TRANS (1.5 * .l + .d2, 2 * .l + 0.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[5, 3] = TRANS (0.5 * .w, 1.5 * .l + .g2, .lh, 0)
+  POINT pb[5, 4] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .g2, .lh, 0)
+  POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .g2, .lh + 100, 0)
+  POINT pb[5, 6] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 7] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[5, 8] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  ;
+  layer.bags[6] = 8
+  .lh = 6 * .h
+  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+  POINT pb[6, 2] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[6, 3] = TRANS (0.5 * .w, .w + 0.5 * .l + .g2, .lh, 180)
+  POINT pb[6, 4] = TRANS (2.5 * .w + 2 * .g1, .w + 0.5 * .l + .g2, .lh, 180)
+  POINT pb[6, 5] = TRANS (1.5 * .w + .g1, .w + 0.5 * .l + .g2, .lh + 100, 180)
+  POINT pb[6, 6] = TRANS (0.5 * .w, .w + 1.5 * .l + 2 * .g2, .lh, 180)
+  POINT pb[6, 7] = TRANS (2.5 * .w + 2 * .g1, .w + 1.5 * .l + 2 * .g2, .lh, 180)
+  POINT pb[6, 8] = TRANS (1.5 * .w + .g1, .w + 1.5 * .l + 2 * .g2, .lh + 100, 180)
+  ;
+  layer.bags[7] = 8
+  .lh = 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .l, 2 * .l + 0.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[7, 2] = TRANS (1.5 * .l + .d2, 2 * .l + 0.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[7, 3] = TRANS (0.5 * .w, 1.5 * .l + .g2, .lh, 0)
+  POINT pb[7, 4] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .g2, .lh, 0)
+  POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .g2, .lh + 100, 0)
+  POINT pb[7, 6] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 7] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[7, 8] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  ;
+.END
+.PROGRAM product2()@26/12/08 17:17 #15
+;
+  $product.name = "Program  2: 54x45x11,   30kg, 9x5"
+;
+  bag.length = 580
+  bag.width = 380
+  bag.height = 120
+;
+  bag.weight = 25
+;
+  pallet.length = 1200
+  pallet.width = 1000
+  pallet.height = 150
+;
+  .l = bag.length
+  .w = bag.width
+  .h = bag.height
+  .g1 = 5
+  .g2 = 5
+  .g3 = 3*.w-2*.l+2*.g2
+;
+  pallet.x.shift = (pallet.width-(.w+.l+.g1))/2
+  pallet.y.shift = (pallet.length-(2*.l+.g2))/2
+;
+; Default layout
+;
+  max.layers = 9
+  ;
   layer.bags[1] = 5
   .lh = 1 * .h
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[2] = 5
   .lh = 2 * .h
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[2, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[2, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[2, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[2, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
   layer.bags[3] = 5
   .lh = 3 * .h
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[4] = 5
-  .lh = 4 * .h
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 4 * .h
+  POINT pb[4, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[4, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[4, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[4, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
   layer.bags[5] = 5
-  .lh = 5 * .h
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[5, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[6] = 5
-  .lh = 6 * .h
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
-  ;
+  .lh = 0.9 * 6 * .h
+  POINT pb[6, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[6, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[6, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[6, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
+  ;  ;
   layer.bags[7] = 5
-  .lh = 7 * .h
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[7, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)  
+  ;
+  layer.bags[8] = 5
+  .lh = 0.9 * 8 * .h
+  POINT pb[8, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[8, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[8, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[8, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[8, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
+  ;
+  layer.bags[9] = 5
+  .lh = 0.9 * 9 * .h
+  POINT pb[9, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[9, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
 .END
-.PROGRAM product4 ()
+.PROGRAM product3()@26/12/08 17:17 #17
+;
+  $product.name = "Program  3: 54x45x11,   40kg, 7x5"
+;
+  bag.length = 580
+  bag.width = 380
+  bag.height = 120
+;
+  bag.weight = 40
+;
+  pallet.length = 1200
+  pallet.width = 1000
+  pallet.height = 150
+;
+  .l = bag.length
+  .w = bag.width
+  .h = bag.height
+  .g1 = 5
+  .g2 = 5
+  .g3 = 3*.w-2*.l+2*.g2
+;
+  pallet.x.shift = (pallet.width-(.w+.l+.g1))/2
+  pallet.y.shift = (pallet.length-(2*.l+.g2))/2
+;
+; Default layout
+;
+  max.layers = 7
+  ;
+  layer.bags[1] = 5
+  .lh = 1 * .h
+  POINT pb[1, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
+  ;
+  layer.bags[2] = 5
+  .lh = 2 * .h
+  POINT pb[2, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[2, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[2, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[2, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
+  ;
+  layer.bags[3] = 5
+  .lh = 3 * .h
+  POINT pb[3, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
+  ;
+  layer.bags[4] = 5
+  .lh = 0.9 * 4 * .h
+  POINT pb[4, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[4, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[4, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[4, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
+  ;
+  layer.bags[5] = 5
+  .lh = 0.9 * 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[5, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
+  ;
+  layer.bags[6] = 5
+  .lh = 0.9 * 6 * .h
+  POINT pb[6, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[6, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[6, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[6, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
+  ;  ;
+  layer.bags[7] = 5
+  .lh = 0.9 * 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[7, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
+  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)  
+  ;
+.END
+.PROGRAM product4()@26/12/08 17:17 #17
   ;
   $product.name = "Program  4: 41x37x11,   25kg, 7x8"
   ;
@@ -1594,301 +1708,304 @@ N_INT314    "x.pg.selected[2]"
   ;
   max.layers = 7
   ;
+  ;
   layer.bags[1] = 8
   .lh = 1 * .h
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[1, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[1, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
-  POINT pb[1, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[1, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[1, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
-  POINT pb[1, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 1] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 2] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 3] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 4] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  POINT pb[1, 6] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[1, 7] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[1, 8] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh + 100, 180)
   ;
   layer.bags[2] = 8
   .lh = 2 * .h
   POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[2, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
-  POINT pb[2, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
-  POINT pb[2, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[2, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[2, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
+  POINT pb[2, 2] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[2, 4] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[2, 5] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[2, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[2, 7] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh + 100, 90)
+  POINT pb[2, 8] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh + 100, 90)
   ;
   layer.bags[3] = 8
   .lh = 3 * .h
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[3, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[3, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
-  POINT pb[3, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[3, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[3, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
-  POINT pb[3, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 1] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 2] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 3] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 4] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  POINT pb[3, 6] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[3, 7] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[3, 8] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh + 100, 180)
   ;
   layer.bags[4] = 8
-  .lh = 4 * .h
+  .lh = 0.9 * 4 * .h
   POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[4, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
-  POINT pb[4, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
-  POINT pb[4, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[4, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[4, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
-  ;
+  POINT pb[4, 2] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[4, 4] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[4, 5] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[4, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[4, 7] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh + 100, 90)
+  POINT pb[4, 8] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh + 100, 90)
+;
   layer.bags[5] = 8
-  .lh = 5 * .h
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[5, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[5, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
-  POINT pb[5, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[5, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[5, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
-  POINT pb[5, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  .lh = 0.9 * 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 2] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 3] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 4] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  POINT pb[5, 6] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[5, 7] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[5, 8] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh + 100, 180)
   ;
   layer.bags[6] = 8
-  .lh = 6 * .h
+  .lh = 0.9 * 6 * .h
   POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[6, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
-  POINT pb[6, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
-  POINT pb[6, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[6, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[6, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
+  POINT pb[6, 2] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[6, 4] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[6, 5] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[6, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[6, 7] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh + 100, 90)
+  POINT pb[6, 8] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh + 100, 90)
   ;
   layer.bags[7] = 8
-  .lh = 7 * .h
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[7, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[7, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
-  POINT pb[7, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[7, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[7, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
-  POINT pb[7, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  .lh = 0.9 * 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 2] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 3] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 4] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  POINT pb[7, 6] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[7, 7] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[7, 8] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh + 100, 180)
   ;
 .END
-.PROGRAM product5 ()
-  ;
-  $product.name = "Program  5: 49x40x11,   25kg, 7x8"
-  ;
+.PROGRAM product5()@26/12/08 17:17 #14
+;
+  $product.name = "Program  5: 49x40x11,   25kg, 7x8" 
+;
   bag.length = 500
   bag.width = 330
   bag.height = 120
-  ;
+;
   bag.weight = 25
-  ;
+;
   pallet.length = 1200
   pallet.width = 1000
   pallet.height = 150
-  ;
+;
   .l = bag.length
   .w = bag.width
   .h = bag.height
   .g1 = 10
   .d1 = 5
-  .g2 = (3 * .w + 3 * .d1 - 2 * .l) / 2
-  .d2 = 3 * .w + 2 * .g1 - 2 * .l
-  ;
-  pallet.x.shift = (pallet.width - (2 * .l + .d2)) / 2
-  pallet.y.shift = (pallet.length - (4 * .w + 3 * .d1)) / 2
-  ;
-  ; Default layout
-  ;
+  .g2 = (3*.w+3*.d1-2*.l)/2
+  .d2 = 3*.w+2*.g1-2*.l
+;
+  pallet.x.shift = (pallet.width-(2*.l+.d2))/2
+  pallet.y.shift = (pallet.length-(4*.w+3*.d1))/2
+;
+; Default layout
+;
   max.layers = 7
+  ;
   ;
   layer.bags[1] = 8
   .lh = 1 * .h
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[1, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[1, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
-  POINT pb[1, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[1, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[1, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
-  POINT pb[1, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 1] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 2] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 3] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 4] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  POINT pb[1, 6] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[1, 7] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[1, 8] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh + 100, 180)
   ;
   layer.bags[2] = 8
   .lh = 2 * .h
   POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[2, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
-  POINT pb[2, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
-  POINT pb[2, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[2, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[2, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
+  POINT pb[2, 2] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[2, 4] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[2, 5] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[2, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[2, 7] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh + 100, 90)
+  POINT pb[2, 8] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh + 100, 90)
   ;
   layer.bags[3] = 8
   .lh = 3 * .h
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[3, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[3, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
-  POINT pb[3, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[3, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[3, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
-  POINT pb[3, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 1] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 2] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 3] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 4] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  POINT pb[3, 6] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[3, 7] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[3, 8] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh + 100, 180)
   ;
   layer.bags[4] = 8
-  .lh = 4 * .h
+  .lh = 0.9 * 4 * .h
   POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[4, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
-  POINT pb[4, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
-  POINT pb[4, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[4, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[4, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
-  ;
+  POINT pb[4, 2] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[4, 4] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[4, 5] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[4, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[4, 7] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh + 100, 90)
+  POINT pb[4, 8] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh + 100, 90)
+;
   layer.bags[5] = 8
-  .lh = 5 * .h
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[5, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[5, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
-  POINT pb[5, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[5, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[5, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
-  POINT pb[5, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  .lh = 0.9 * 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 2] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 3] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 4] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  POINT pb[5, 6] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[5, 7] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[5, 8] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh + 100, 180)
   ;
   layer.bags[6] = 8
-  .lh = 6 * .h
+  .lh = 0.9 * 6 * .h
   POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[6, 4] = TRANS (0.5 * .l, 3.5 * .w + 3*.d1, .lh, 90)
-  POINT pb[6, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
-  POINT pb[6, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[6, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2*.d1, .lh, 90)
-  POINT pb[6, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3*.d1, .lh, 90)
+  POINT pb[6, 2] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[6, 4] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[6, 5] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[6, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[6, 7] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh + 100, 90)
+  POINT pb[6, 8] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh + 100, 90)
   ;
   layer.bags[7] = 8
-  .lh = 7 * .h
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[7, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[7, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
-  POINT pb[7, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[7, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[7, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
-  POINT pb[7, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  .lh = 0.9 * 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 2] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 3] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 4] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  POINT pb[7, 6] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[7, 7] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[7, 8] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh + 100, 180)
   ;
 .END
-.PROGRAM product6 ()
-  ;
+.PROGRAM product6()@26/12/08 17:17 #17
+;
   $product.name = "Program  6: 54x45x11,   25kg, 10x5"
-  ;
+;
   bag.length = 580
   bag.width = 380
   bag.height = 120
-  ;
+;
   bag.weight = 25
-  ;
+;
   pallet.length = 1200
   pallet.width = 1000
   pallet.height = 150
-  ;
+;
   .l = bag.length
   .w = bag.width
   .h = bag.height
   .g1 = 20
   .g2 = 20
-  .g3 = 3 * .w - 2 * .l + 2 * .g2
-  ;
-  pallet.x.shift = (pallet.width - (.w + .l + .g1)) / 2
-  pallet.y.shift = (pallet.length - (2 * .l + .g2)) / 2
-  ;
-  ; Default layout
-  ;
+  .g3 = 3*.w-2*.l+2*.g2
+;
+  pallet.x.shift = (pallet.width-(.w+.l+.g1))/2
+  pallet.y.shift = (pallet.length-(2*.l+.g2))/2
+;
+; Default layout
+;
   max.layers = 10
+  ;
   ;
   layer.bags[1] = 5
   .lh = 1 * .h
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[2] = 5
   .lh = 2 * .h
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[2, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[2, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[2, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[2, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
   layer.bags[3] = 5
   .lh = 3 * .h
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[4] = 5
-  .lh = 4 * .h
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 4 * .h
+  POINT pb[4, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[4, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[4, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[4, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
   layer.bags[5] = 5
-  .lh = 5 * .h
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[5, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[6] = 5
-  .lh = 6 * .h
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
-  ;
+  .lh = 0.9 * 6 * .h
+  POINT pb[6, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[6, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[6, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[6, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
+  ;  ;
   layer.bags[7] = 5
-  .lh = 7 * .h
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[7, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)  
   ;
   layer.bags[8] = 5
-  .lh = 8 * .h
-  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 8 * .h
+  POINT pb[8, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[8, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[8, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[8, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[8, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
   layer.bags[9] = 5
-  .lh = 9 * .h
-  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 9 * .h
+  POINT pb[9, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[9, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[10] = 5
-  .lh = 10 * .h
-  POINT pb[10, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[10, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[10, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[10, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[10, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 10 * .h
+  POINT pb[10, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[10, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[10, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[10, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[10, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
 .END
-.PROGRAM product7 ()
+.PROGRAM product7()@26/12/08 17:17 #12
   ;
   $product.name = "Program  7: 41x37x11,   20kg, 8x8"
   ;
@@ -1919,94 +2036,94 @@ N_INT314    "x.pg.selected[2]"
   ;
   layer.bags[1] = 8
   .lh = 1 * .h
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[1, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[1, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
-  POINT pb[1, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[1, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[1, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
-  POINT pb[1, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 1] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 2] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[1, 3] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[1, 4] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  POINT pb[1, 6] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[1, 7] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[1, 8] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh + 100, 180)
   ;
   layer.bags[2] = 8
   .lh = 2 * .h
   POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh, 90)
-  POINT pb[2, 4] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
-  POINT pb[2, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
-  POINT pb[2, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[2, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh, 90)
-  POINT pb[2, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[2, 2] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[2, 4] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[2, 5] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[2, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[2, 7] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh + 100, 90)
+  POINT pb[2, 8] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh + 100, 90)
   ;
   layer.bags[3] = 8
   .lh = 3 * .h
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[3, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[3, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
-  POINT pb[3, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[3, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[3, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
-  POINT pb[3, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 1] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 2] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[3, 3] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[3, 4] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  POINT pb[3, 6] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[3, 7] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[3, 8] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh + 100, 180)
   ;
   layer.bags[4] = 8
-  .lh = 4 * .h
+  .lh = 0.9 * 4 * .h
   POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh, 90)
-  POINT pb[4, 4] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
-  POINT pb[4, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
-  POINT pb[4, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[4, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh, 90)
-  POINT pb[4, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
-  ;
+  POINT pb[4, 2] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[4, 4] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[4, 5] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[4, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[4, 7] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh + 100, 90)
+  POINT pb[4, 8] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh + 100, 90)
+;
   layer.bags[5] = 8
-  .lh = 5 * .h
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[5, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[5, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
-  POINT pb[5, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[5, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[5, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
-  POINT pb[5, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  .lh = 0.9 * 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 2] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[5, 3] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[5, 4] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  POINT pb[5, 6] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[5, 7] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[5, 8] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh + 100, 180)
   ;
   layer.bags[6] = 8
-  .lh = 6 * .h
+  .lh = 0.9 * 6 * .h
   POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh, 90)
-  POINT pb[6, 4] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
-  POINT pb[6, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
-  POINT pb[6, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[6, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh, 90)
-  POINT pb[6, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[6, 2] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[6, 4] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[6, 5] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[6, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[6, 7] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh + 100, 90)
+  POINT pb[6, 8] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh + 100, 90)
   ;
   layer.bags[7] = 8
-  .lh = 7 * .h
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[7, 2] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[7, 3] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
-  POINT pb[7, 4] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[7, 6] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 0)
-  POINT pb[7, 7] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
-  POINT pb[7, 8] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  .lh = 0.9 * 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 2] = TRANS (1.5 * .l + .d2, .l + 0.5 * .w + .g2, .lh, 90)
+  POINT pb[7, 3] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+  POINT pb[7, 4] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+  POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+  POINT pb[7, 6] = TRANS (0.5 * .w, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[7, 7] = TRANS (2.5 * .w + 2 * .g1, 1.5 * .l + .w + 2 * .g2, .lh, 180)
+  POINT pb[7, 8] = TRANS (1.5 * .w + .g1, 1.5 * .l + .w + 2 * .g2, .lh + 100, 180)
   ;
   layer.bags[8] = 8
-  .lh = 8 * .h
+  .lh = 0.9 * 8 * .h
   POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh, 90)
-  POINT pb[8, 4] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
-  POINT pb[8, 5] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
-  POINT pb[8, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh, 90)
-  POINT pb[8, 7] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh, 90)
-  POINT pb[8, 8] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[8, 2] = TRANS (1.5 * .l + .d2, 0.5 * .w, .lh, 90)
+  POINT pb[8, 3] = TRANS (0.5 * .l, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[8, 4] = TRANS (1.5 * .l + .d2, 3.5 * .w + 3 * .d1, .lh, 90)
+  POINT pb[8, 5] = TRANS (0.5 * .l, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[8, 6] = TRANS (1.5 * .l + .d2, 1.5 * .w + .d1, .lh + 100, 90)
+  POINT pb[8, 7] = TRANS (0.5 * .l, 2.5 * .w + 2 * .d1, .lh + 100, 90)
+  POINT pb[8, 8] = TRANS (1.5 * .l + .d2, 2.5 * .w + 2 * .d1, .lh + 100, 90)
   ;
 .END
-.PROGRAM product8 ()
+.PROGRAM product8()@26/12/08 17:17 #12
   ;
   $product.name = "Program  8: 58x49.5x11, 30kg, 12x5"
   ;
@@ -2036,102 +2153,102 @@ N_INT314    "x.pg.selected[2]"
   ;
   layer.bags[1] = 5
   .lh = 1 * .h
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[2] = 5
   .lh = 2 * .h
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[2, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[2, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[2, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[2, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
   layer.bags[3] = 5
   .lh = 3 * .h
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[4] = 5
-  .lh = 4 * .h
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 4 * .h
+  POINT pb[4, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[4, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[4, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[4, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
   layer.bags[5] = 5
-  .lh = 5 * .h
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[5, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[6] = 5
-  .lh = 6 * .h
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
-  ;
+  .lh = 0.9 * 6 * .h
+  POINT pb[6, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[6, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[6, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[6, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
+  ;  ;
   layer.bags[7] = 5
-  .lh = 7 * .h
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[7, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)  
   ;
   layer.bags[8] = 5
-  .lh = 8 * .h
-  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 8 * .h
+  POINT pb[8, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[8, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[8, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[8, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[8, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
   layer.bags[9] = 5
-  .lh = 9 * .h
-  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 9 * .h
+  POINT pb[9, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[9, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[10] = 5
-  .lh = 10 * .h
-  POINT pb[10, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[10, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[10, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[10, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[10, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 10 * .h
+  POINT pb[10, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[10, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[10, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[10, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[10, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
   layer.bags[11] = 5
-  .lh = 11 * .h
-  POINT pb[11, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[11, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.8 * 11 * .h
+  POINT pb[11, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[11, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[11, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[11, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[11, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[11, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[11, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[12] = 5
-  .lh = 12 * .h
-  POINT pb[12, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[12, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[12, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[12, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[12, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.8 * 12 * .h
+  POINT pb[12, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[12, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[12, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[12, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[12, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
 .END
-.PROGRAM product9 ()
+.PROGRAM product9()@26/12/08 17:17 #12
   ;
   $product.name = "Program  9: 54x45x11,   30kg, 12x5"
   ;
@@ -2161,99 +2278,99 @@ N_INT314    "x.pg.selected[2]"
   ;
   layer.bags[1] = 5
   .lh = 1 * .h
-  POINT pb[1, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[1, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[1, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[1, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[1, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[1, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[2] = 5
   .lh = 2 * .h
-  POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[2, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[2, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[2, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[2, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[2, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[2, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[2, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[2, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[2, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
   layer.bags[3] = 5
   .lh = 3 * .h
-  POINT pb[3, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[3, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[3, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[3, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[3, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[3, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[4] = 5
-  .lh = 4 * .h
-  POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[4, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[4, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[4, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[4, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 4 * .h
+  POINT pb[4, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[4, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[4, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[4, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[4, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
   layer.bags[5] = 5
-  .lh = 5 * .h
-  POINT pb[5, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[5, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 5 * .h
+  POINT pb[5, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[5, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[5, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[5, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[5, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[6] = 5
-  .lh = 6 * .h
-  POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[6, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[6, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[6, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[6, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
-  ;
+  .lh = 0.9 * 6 * .h
+  POINT pb[6, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[6, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[6, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[6, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[6, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
+  ;  ;
   layer.bags[7] = 5
-  .lh = 7 * .h
-  POINT pb[7, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[7, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 7 * .h
+  POINT pb[7, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[7, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[7, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[7, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[7, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)  
   ;
   layer.bags[8] = 5
-  .lh = 8 * .h
-  POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[8, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[8, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[8, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[8, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 8 * .h
+  POINT pb[8, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[8, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[8, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[8, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[8, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
   layer.bags[9] = 5
-  .lh = 9 * .h
-  POINT pb[9, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[9, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 9 * .h
+  POINT pb[9, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[9, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[9, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[9, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[9, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[10] = 5
-  .lh = 10 * .h
-  POINT pb[10, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[10, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[10, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[10, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[10, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.9 * 10 * .h
+  POINT pb[10, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[10, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[10, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[10, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[10, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
   layer.bags[11] = 5
-  .lh = 11 * .h
-  POINT pb[11, 1] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
-  POINT pb[11, 2] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.8 * 11 * .h
+  POINT pb[11, 1] = TRANS (0.5 * .w, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[11, 2] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
   POINT pb[11, 3] = TRANS (.w + 0.5 * .l + .g1, 0.5 * .w, .lh, 90)
-  POINT pb[11, 4] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh, 90)
-  POINT pb[11, 5] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[11, 4] = TRANS (.w + 0.5 * .l + .g1, 2.5 * .w + 2 * .g2, .lh, 90)
+  POINT pb[11, 5] = TRANS (.w + 0.5 * .l + .g1, 1.5 * .w + .g2, .lh + 100, 90)
   ;
   layer.bags[12] = 5
-  .lh = 12 * .h
-  POINT pb[12, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
-  POINT pb[12, 2] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh, 90)
-  POINT pb[12, 3] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, 90)
-  POINT pb[12, 4] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
-  POINT pb[12, 5] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  .lh = 0.8 * 12 * .h
+  POINT pb[12, 1] = TRANS (.l + 0.5 * .w + .g1, 1.5 * .l + .g3, .lh, 0)
+  POINT pb[12, 2] = TRANS (.l + 0.5 * .w + .g1, 0.5 * .l, .lh, 0)
+  POINT pb[12, 3] = TRANS (0.5 * .l, 0.5 * .w, .lh, -90)
+  POINT pb[12, 4] = TRANS (0.5 * .l, 2.5 * .w + 2 * .g1, .lh, -90)
+  POINT pb[12, 5] = TRANS (0.5 * .l, 1.5 * .w + .g1, .lh + 100, -90)
   ;
 .END
 .PROGRAM put.defect (.line.no)
@@ -2409,7 +2526,7 @@ N_INT314    "x.pg.selected[2]"
   ; Outputs
   ;
   do.teach = 1
-  o.lamp.green[1] = 2
+  o.lamp.green[1] = 4
   o.lamp.green[2] = 3
   ;
   do.error = 30
@@ -2858,6 +2975,11 @@ N_INT314    "x.pg.selected[2]"
 	; do.teach
 	; s.apply.bag[1]
 	; $log.entry[256]
+	; w.bag.length[1]
+	; pick.shift[1]
+	; pallet.shift[1,2]
+	; pallet.shift[11,2]
+	; l1.bag.shift[11,1,1]
 	; @@@ CONNECTION @@@
 	; KROSET R01
 	; 127.0.0.1
@@ -2900,105 +3022,18 @@ N_INT314    "x.pg.selected[2]"
 	;       .pick.depart 
 	;   Group:ProductData:2
 	;     2:product1:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .g2 
-	;       .g3 
-	;       .lh 
 	;     2:product2:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .g2 
-	;       .g3 
-	;       .lh 
 	;     2:product3:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .g2 
-	;       .g3 
-	;       .lh 
 	;     2:product4:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .d1 
-	;       .g2 
-	;       .d2 
-	;       .lh 
 	;     2:product5:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .d1 
-	;       .g2 
-	;       .d2 
-	;       .lh 
 	;     2:product6:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .g2 
-	;       .g3 
-	;       .lh 
 	;     2:product7:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .d1 
-	;       .g2 
-	;       .d2 
-	;       .lh 
 	;     2:product8:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .g2 
-	;       .g3 
-	;       .lh 
 	;     2:product9:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .g2 
-	;       .g3 
-	;       .lh 
 	;     2:product10:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .g2 
-	;       .g3 
-	;       .lh 
 	;     2:product.demo:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .d1 
-	;       .g2 
-	;       .d2 
-	;       .lh 
 	;     2:product11:F
-	;       .l 
-	;       .w 
-	;       .h 
-	;       .g1 
-	;       .g2 
-	;       .g3 
-	;       .lh 
+	;     2:product12:F
 	;   Group:Motion:3
 	;     3:pick:F
 	;       .line.no 
@@ -3036,6 +3071,7 @@ N_INT314    "x.pg.selected[2]"
 	;       .put.appro 
 	;       .pick.appro 
 	;       .put.depart 
+	;       .bag.shift 
 	;     3:put.defect:F
 	;       .line.no 
 	;       .pick 
@@ -3139,6 +3175,7 @@ N_INT314    "x.pg.selected[2]"
 	;       .$var 
 	;       .c 
 	;       .temp 
+	;       .bag.shift 
 	;   Group:Initialization:9
 	;     9:initialize.pc:B
 	;     9:set.io.pc:B
@@ -3161,6 +3198,8 @@ N_INT314    "x.pg.selected[2]"
 	; l1.bag.shift[] 
 	; tool.gripper 
 	; pallet.shift[] 
+	; temp 
+	; temp2 
 	; @@@ JOINTS @@@
 	; #pick[] 
 	; #transport Robot transport position
@@ -3218,6 +3257,15 @@ N_INT314    "x.pg.selected[2]"
 	; x.pal.free[] 
 	; x.start[] 
 	; ifp.pal.z.shift[] 
+	; ifp.bag.x.shift[] 
+	; ifp.bag.y.shift[] 
+	; ifp.bag.z.shift[] 
+	; ifp.curr.bag[] 
+	; ifp.curr.layer[] 
+	; pick.a.shift[] 
+	; pick.x.shift[] 
+	; pick.y.shift[] 
+	; pick.z.shift[] 
 	; @@@ STRINGS @@@
 	; $log.entry[] 
 	; $green2 
@@ -3327,248 +3375,248 @@ N_INT314    "x.pg.selected[2]"
 bp[9,5] 785.000000 1237.500000 990.000000 0.000000 0.000000 0.000000
 bp[9,4] 785.000000 742.500000 990.000000 0.000000 0.000000 0.000000
 bp[9,3] 785.000000 247.500000 990.000000 0.000000 0.000000 0.000000
-bp[9,2] 247.500000 870.000000 990.000000 90.000053 0.000000 0.000000
-bp[9,1] 247.500000 290.000000 990.000000 90.000053 0.000000 0.000000
-bp[8,5] 827.500000 870.000000 880.000000 90.000053 0.000000 0.000000
-bp[8,4] 827.500000 290.000000 880.000000 90.000053 0.000000 0.000000
+bp[9,2] 247.500000 870.000000 990.000000 90.000069 0.000000 0.000000
+bp[9,1] 247.500000 290.000000 990.000000 90.000069 0.000000 0.000000
+bp[8,5] 827.500000 870.000000 880.000000 90.000069 0.000000 0.000000
+bp[8,4] 827.500000 290.000000 880.000000 90.000069 0.000000 0.000000
 bp[8,3] 290.000000 1237.500000 880.000000 0.000000 0.000000 0.000000
 bp[8,2] 290.000000 742.500000 880.000000 0.000000 0.000000 0.000000
 bp[8,1] 290.000000 247.500000 880.000000 0.000000 0.000000 0.000000
 bp[7,5] 785.000000 1237.500000 770.000000 0.000000 0.000000 0.000000
 bp[7,4] 785.000000 742.500000 770.000000 0.000000 0.000000 0.000000
 bp[7,3] 785.000000 247.500000 770.000000 0.000000 0.000000 0.000000
-bp[7,2] 247.500000 870.000000 770.000000 90.000053 0.000000 0.000000
-bp[7,1] 247.500000 290.000000 770.000000 90.000053 0.000000 0.000000
-bp[6,5] 827.500000 870.000000 660.000000 90.000053 0.000000 0.000000
-bp[6,4] 827.500000 290.000000 660.000000 90.000053 0.000000 0.000000
+bp[7,2] 247.500000 870.000000 770.000000 90.000069 0.000000 0.000000
+bp[7,1] 247.500000 290.000000 770.000000 90.000069 0.000000 0.000000
+bp[6,5] 827.500000 870.000000 660.000000 90.000069 0.000000 0.000000
+bp[6,4] 827.500000 290.000000 660.000000 90.000069 0.000000 0.000000
 bp[6,3] 290.000000 1237.500000 660.000000 0.000000 0.000000 0.000000
 bp[6,2] 290.000000 742.500000 660.000000 0.000000 0.000000 0.000000
 bp[6,1] 290.000000 247.500000 660.000000 0.000000 0.000000 0.000000
 bp[5,5] 785.000000 1237.500000 550.000000 0.000000 0.000000 0.000000
 bp[5,4] 785.000000 742.500000 550.000000 0.000000 0.000000 0.000000
 bp[5,3] 785.000000 247.500000 550.000000 0.000000 0.000000 0.000000
-bp[5,2] 247.500000 870.000000 550.000000 90.000053 0.000000 0.000000
-bp[5,1] 247.500000 290.000000 550.000000 90.000053 0.000000 0.000000
-bp[4,5] 827.500000 870.000000 440.000000 90.000053 0.000000 0.000000
-bp[4,4] 827.500000 290.000000 440.000000 90.000053 0.000000 0.000000
+bp[5,2] 247.500000 870.000000 550.000000 90.000069 0.000000 0.000000
+bp[5,1] 247.500000 290.000000 550.000000 90.000069 0.000000 0.000000
+bp[4,5] 827.500000 870.000000 440.000000 90.000069 0.000000 0.000000
+bp[4,4] 827.500000 290.000000 440.000000 90.000069 0.000000 0.000000
 bp[4,3] 290.000000 1237.500000 440.000000 0.000000 0.000000 0.000000
 bp[4,2] 290.000000 742.500000 440.000000 0.000000 0.000000 0.000000
 bp[4,1] 290.000000 247.500000 440.000000 0.000000 0.000000 0.000000
 bp[3,5] 785.000000 1237.500000 330.000000 0.000000 0.000000 0.000000
 bp[3,4] 785.000000 742.500000 330.000000 0.000000 0.000000 0.000000
 bp[3,3] 785.000000 247.500000 330.000000 0.000000 0.000000 0.000000
-bp[3,2] 247.500000 870.000000 330.000000 90.000053 0.000000 0.000000
-bp[3,1] 247.500000 290.000000 330.000000 90.000053 0.000000 0.000000
-bp[2,5] 827.500000 870.000000 220.000000 90.000053 0.000000 0.000000
-bp[2,4] 827.500000 290.000000 220.000000 90.000053 0.000000 0.000000
+bp[3,2] 247.500000 870.000000 330.000000 90.000069 0.000000 0.000000
+bp[3,1] 247.500000 290.000000 330.000000 90.000069 0.000000 0.000000
+bp[2,5] 827.500000 870.000000 220.000000 90.000069 0.000000 0.000000
+bp[2,4] 827.500000 290.000000 220.000000 90.000069 0.000000 0.000000
 bp[2,3] 290.000000 1237.500000 220.000000 0.000000 0.000000 0.000000
 bp[2,2] 290.000000 742.500000 220.000000 0.000000 0.000000 0.000000
 bp[2,1] 290.000000 247.500000 220.000000 0.000000 0.000000 0.000000
 bp[1,5] 785.000000 1237.500000 110.000000 0.000000 0.000000 0.000000
 bp[1,4] 785.000000 742.500000 110.000000 0.000000 0.000000 0.000000
 bp[1,3] 785.000000 247.500000 110.000000 0.000000 0.000000 0.000000
-bp[1,2] 247.500000 870.000000 110.000000 90.000053 0.000000 0.000000
-bp[1,1] 247.500000 290.000000 110.000000 90.000053 0.000000 0.000000
-pb[1,1] 190.000000 290.000000 120.000000 0.000000 0.000000 0.000000
-pb[1,2] 190.000000 890.000000 120.000000 0.000000 0.000000 0.000000
-pb[1,3] 690.000000 190.000000 120.000000 90.000008 0.000000 0.000000
-pb[1,4] 690.000000 590.000000 120.000000 90.000008 0.000000 0.000000
-pb[1,5] 690.000000 990.000000 120.000000 90.000008 0.000000 0.000000
-pb[2,1] 290.000000 190.000000 240.000000 90.000008 0.000000 0.000000
-pb[2,2] 290.000000 590.000000 240.000000 90.000008 0.000000 0.000000
-pb[2,3] 290.000000 990.000000 240.000000 90.000008 0.000000 0.000000
-pb[2,4] 790.000000 290.000000 240.000000 0.000000 0.000000 0.000000
-pb[2,5] 790.000000 890.000000 240.000000 0.000000 0.000000 0.000000
-pb[3,1] 190.000000 290.000000 360.000000 0.000000 0.000000 0.000000
-pb[3,2] 190.000000 890.000000 360.000000 0.000000 0.000000 0.000000
-pb[3,3] 690.000000 190.000000 360.000000 90.000008 0.000000 0.000000
-pb[3,4] 690.000000 590.000000 360.000000 90.000008 0.000000 0.000000
-pb[3,5] 690.000000 990.000000 360.000000 90.000008 0.000000 0.000000
-pb[4,1] 290.000000 190.000000 480.000000 90.000008 0.000000 0.000000
-pb[4,2] 290.000000 590.000000 480.000000 90.000008 0.000000 0.000000
-pb[4,3] 290.000000 990.000000 480.000000 90.000008 0.000000 0.000000
-pb[4,4] 790.000000 290.000000 480.000000 0.000000 0.000000 0.000000
-pb[4,5] 790.000000 890.000000 480.000000 0.000000 0.000000 0.000000
-pb[5,1] 190.000000 290.000000 600.000000 0.000000 0.000000 0.000000
-pb[5,2] 190.000000 890.000000 600.000000 0.000000 0.000000 0.000000
-pb[5,3] 690.000000 190.000000 600.000000 90.000008 0.000000 0.000000
-pb[5,4] 690.000000 590.000000 600.000000 90.000008 0.000000 0.000000
-pb[5,5] 690.000000 990.000000 600.000000 90.000008 0.000000 0.000000
-pb[6,1] 290.000000 190.000000 720.000000 90.000008 0.000000 0.000000
-pb[6,2] 290.000000 590.000000 720.000000 90.000008 0.000000 0.000000
-pb[6,3] 290.000000 990.000000 720.000000 90.000008 0.000000 0.000000
-pb[6,4] 790.000000 290.000000 720.000000 0.000000 0.000000 0.000000
-pb[6,5] 790.000000 890.000000 720.000000 0.000000 0.000000 0.000000
-pb[7,1] 190.000000 290.000000 840.000000 0.000000 0.000000 0.000000
-pb[7,2] 190.000000 890.000000 840.000000 0.000000 0.000000 0.000000
-pb[7,3] 690.000000 190.000000 840.000000 90.000008 0.000000 0.000000
-pb[7,4] 690.000000 590.000000 840.000000 90.000008 0.000000 0.000000
-pb[7,5] 690.000000 990.000000 840.000000 90.000008 0.000000 0.000000
-pb[8,1] 290.000000 190.000000 960.000000 90.000008 0.000000 0.000000
-pb[8,2] 290.000000 590.000000 960.000000 90.000008 0.000000 0.000000
-pb[8,3] 290.000000 990.000000 960.000000 90.000008 0.000000 0.000000
-pb[8,4] 790.000000 290.000000 960.000000 0.000000 0.000000 0.000000
-pb[8,5] 790.000000 890.000000 960.000000 0.000000 0.000000 0.000000
-pb[9,1] 190.000000 290.000000 1080.000000 0.000000 0.000000 0.000000
-pb[9,2] 190.000000 890.000000 1080.000000 0.000000 0.000000 0.000000
-pb[9,3] 690.000000 190.000000 1080.000000 90.000008 0.000000 0.000000
-pb[9,4] 690.000000 590.000000 1080.000000 90.000008 0.000000 0.000000
-pb[9,5] 690.000000 990.000000 1080.000000 90.000008 0.000000 0.000000
-put.base[1,1,1] 200.000000 300.000000 -120.000000 0.000000 0.000000 0.000000
-put.base[1,1,2] 200.000000 900.000000 -120.000000 0.000000 0.000000 0.000000
-put.base[1,1,3] 700.000000 200.000000 -120.000000 90.000015 0.000000 0.000000
-put.base[1,1,4] 700.000000 600.000000 -120.000000 90.000015 0.000000 0.000000
-put.base[1,1,5] 700.000000 1000.000000 -120.000000 90.000015 0.000000 0.000000
-put.base[1,2,1] 300.000000 200.000000 -240.000000 90.000015 0.000000 0.000000
-put.base[1,2,2] 300.000000 600.000000 -240.000000 90.000015 0.000000 0.000000
-put.base[1,2,3] 300.000000 1000.000000 -240.000000 90.000015 0.000000 0.000000
-put.base[1,2,4] 800.000000 300.000000 -240.000000 0.000000 0.000000 0.000000
-put.base[1,2,5] 800.000000 900.000000 -240.000000 0.000000 0.000000 0.000000
-put.base[1,3,1] 200.000000 300.000000 -360.000000 0.000000 0.000000 0.000000
-put.base[1,3,2] 200.000000 900.000000 -360.000000 0.000000 0.000000 0.000000
-put.base[1,3,3] 700.000000 200.000000 -360.000000 90.000015 0.000000 0.000000
-put.base[1,3,4] 700.000000 600.000000 -360.000000 90.000015 0.000000 0.000000
-put.base[1,3,5] 700.000000 1000.000000 -360.000000 90.000015 0.000000 0.000000
-put.base[1,4,1] 300.000000 200.000000 -480.000000 90.000015 0.000000 0.000000
-put.base[1,4,2] 300.000000 600.000000 -480.000000 90.000015 0.000000 0.000000
-put.base[1,4,3] 300.000000 1000.000000 -480.000000 90.000015 0.000000 0.000000
-put.base[1,4,4] 800.000000 300.000000 -480.000000 0.000000 0.000000 0.000000
-put.base[1,4,5] 800.000000 900.000000 -480.000000 0.000000 0.000000 0.000000
-put.base[1,5,1] 200.000000 300.000000 -600.000000 0.000000 0.000000 0.000000
-put.base[1,5,2] 200.000000 900.000000 -600.000000 0.000000 0.000000 0.000000
-put.base[1,5,3] 700.000000 200.000000 -600.000000 90.000015 0.000000 0.000000
-put.base[1,5,4] 700.000000 600.000000 -600.000000 90.000015 0.000000 0.000000
-put.base[1,5,5] 700.000000 1000.000000 -600.000000 90.000015 0.000000 0.000000
-put.base[1,6,1] 300.000000 200.000000 -720.000000 90.000015 0.000000 0.000000
-put.base[1,6,2] 300.000000 600.000000 -720.000000 90.000015 0.000000 0.000000
-put.base[1,6,3] 300.000000 1000.000000 -720.000000 90.000015 0.000000 0.000000
-put.base[1,6,4] 800.000000 300.000000 -720.000000 0.000000 0.000000 0.000000
-put.base[1,6,5] 800.000000 900.000000 -720.000000 0.000000 0.000000 0.000000
-put.base[1,7,1] 200.000000 300.000000 -840.000000 0.000000 0.000000 0.000000
-put.base[1,7,2] 200.000000 900.000000 -840.000000 0.000000 0.000000 0.000000
-put.base[1,7,3] 700.000000 200.000000 -840.000000 90.000015 0.000000 0.000000
-put.base[1,7,4] 700.000000 600.000000 -840.000000 90.000015 0.000000 0.000000
-put.base[1,7,5] 700.000000 1000.000000 -840.000000 90.000015 0.000000 0.000000
-put.base[1,8,1] 300.000000 200.000000 -960.000000 90.000015 0.000000 0.000000
-put.base[1,8,2] 300.000000 600.000000 -960.000000 90.000015 0.000000 0.000000
-put.base[1,8,3] 300.000000 1000.000000 -960.000000 90.000015 0.000000 0.000000
-put.base[1,8,4] 800.000000 300.000000 -960.000000 0.000000 0.000000 0.000000
-put.base[1,8,5] 800.000000 900.000000 -960.000000 0.000000 0.000000 0.000000
-put.base[1,9,1] 200.000000 300.000000 -1080.000000 0.000000 0.000000 0.000000
-put.base[1,9,2] 200.000000 900.000000 -1080.000000 0.000000 0.000000 0.000000
-put.base[1,9,3] 700.000000 200.000000 -1080.000000 90.000015 0.000000 0.000000
-put.base[1,9,4] 700.000000 600.000000 -1080.000000 90.000015 0.000000 0.000000
-put.base[1,9,5] 700.000000 1000.000000 -1080.000000 90.000015 0.000000 0.000000
-put.base[2,1,1] 200.000000 300.000000 -120.000000 0.000000 0.000000 0.000000
-put.base[2,1,2] 200.000000 900.000000 -120.000000 0.000000 0.000000 0.000000
-put.base[2,1,3] 700.000000 200.000000 -120.000000 90.000015 0.000000 0.000000
-put.base[2,1,4] 700.000000 600.000000 -120.000000 90.000015 0.000000 0.000000
-put.base[2,1,5] 700.000000 1000.000000 -120.000000 90.000015 0.000000 0.000000
-put.base[2,2,1] 300.000000 200.000000 -240.000000 90.000015 0.000000 0.000000
-put.base[2,2,2] 300.000000 600.000000 -240.000000 90.000015 0.000000 0.000000
-put.base[2,2,3] 300.000000 1000.000000 -240.000000 90.000015 0.000000 0.000000
-put.base[2,2,4] 800.000000 300.000000 -240.000000 0.000000 0.000000 0.000000
-put.base[2,2,5] 800.000000 900.000000 -240.000000 0.000000 0.000000 0.000000
-put.base[2,3,1] 200.000000 300.000000 -360.000000 0.000000 0.000000 0.000000
-put.base[2,3,2] 200.000000 900.000000 -360.000000 0.000000 0.000000 0.000000
-put.base[2,3,3] 700.000000 200.000000 -360.000000 90.000015 0.000000 0.000000
-put.base[2,3,4] 700.000000 600.000000 -360.000000 90.000015 0.000000 0.000000
-put.base[2,3,5] 700.000000 1000.000000 -360.000000 90.000015 0.000000 0.000000
-put.base[2,4,1] 300.000000 200.000000 -480.000000 90.000015 0.000000 0.000000
-put.base[2,4,2] 300.000000 600.000000 -480.000000 90.000015 0.000000 0.000000
-put.base[2,4,3] 300.000000 1000.000000 -480.000000 90.000015 0.000000 0.000000
-put.base[2,4,4] 800.000000 300.000000 -480.000000 0.000000 0.000000 0.000000
-put.base[2,4,5] 800.000000 900.000000 -480.000000 0.000000 0.000000 0.000000
-put.base[2,5,1] 200.000000 300.000000 -600.000000 0.000000 0.000000 0.000000
-put.base[2,5,2] 200.000000 900.000000 -600.000000 0.000000 0.000000 0.000000
-put.base[2,5,3] 700.000000 200.000000 -600.000000 90.000015 0.000000 0.000000
-put.base[2,5,4] 700.000000 600.000000 -600.000000 90.000015 0.000000 0.000000
-put.base[2,5,5] 700.000000 1000.000000 -600.000000 90.000015 0.000000 0.000000
-put.base[2,6,1] 300.000000 200.000000 -720.000000 90.000015 0.000000 0.000000
-put.base[2,6,2] 300.000000 600.000000 -720.000000 90.000015 0.000000 0.000000
-put.base[2,6,3] 300.000000 1000.000000 -720.000000 90.000015 0.000000 0.000000
-put.base[2,6,4] 800.000000 300.000000 -720.000000 0.000000 0.000000 0.000000
-put.base[2,6,5] 800.000000 900.000000 -720.000000 0.000000 0.000000 0.000000
-put.base[2,7,1] 200.000000 300.000000 -840.000000 0.000000 0.000000 0.000000
-put.base[2,7,2] 200.000000 900.000000 -840.000000 0.000000 0.000000 0.000000
-put.base[2,7,3] 700.000000 200.000000 -840.000000 90.000015 0.000000 0.000000
-put.base[2,7,4] 700.000000 600.000000 -840.000000 90.000015 0.000000 0.000000
-put.base[2,7,5] 700.000000 1000.000000 -840.000000 90.000015 0.000000 0.000000
-put.base[2,8,1] 300.000000 200.000000 -960.000000 90.000015 0.000000 0.000000
-put.base[2,8,2] 300.000000 600.000000 -960.000000 90.000015 0.000000 0.000000
-put.base[2,8,3] 300.000000 1000.000000 -960.000000 90.000015 0.000000 0.000000
+bp[1,2] 247.500000 870.000000 110.000000 90.000069 0.000000 0.000000
+bp[1,1] 247.500000 290.000000 110.000000 90.000069 0.000000 0.000000
+pb[1,1] 222.500000 1067.500000 120.000000 90.000008 0.000000 0.000000
+pb[1,2] 692.500000 1067.500000 120.000000 90.000008 0.000000 0.000000
+pb[1,3] 152.500000 680.000000 120.000000 0.000000 0.000000 0.000000
+pb[1,4] 762.500000 680.000000 120.000000 0.000000 0.000000 0.000000
+pb[1,5] 457.500000 680.000000 220.000000 0.000000 0.000000 0.000000
+pb[2,1] 222.500000 152.500000 216.000000 90.000008 0.000000 0.000000
+pb[2,2] 692.500000 152.500000 216.000000 90.000008 0.000000 0.000000
+pb[2,3] 152.500000 540.000000 216.000000 -180.000000 0.000000 0.000000
+pb[2,4] 762.500000 540.000000 216.000000 -180.000000 0.000000 0.000000
+pb[2,5] 457.500000 540.000000 316.000000 -180.000000 0.000000 0.000000
+pb[3,1] 222.500000 1067.500000 360.000000 90.000008 0.000000 0.000000
+pb[3,2] 692.500000 1067.500000 360.000000 90.000008 0.000000 0.000000
+pb[3,3] 152.500000 680.000000 360.000000 0.000000 0.000000 0.000000
+pb[3,4] 762.500000 680.000000 360.000000 0.000000 0.000000 0.000000
+pb[3,5] 457.500000 680.000000 460.000000 0.000000 0.000000 0.000000
+pb[4,1] 222.500000 152.500000 480.000000 90.000008 0.000000 0.000000
+pb[4,2] 692.500000 152.500000 480.000000 90.000008 0.000000 0.000000
+pb[4,3] 152.500000 540.000000 480.000000 -180.000000 0.000000 0.000000
+pb[4,4] 762.500000 540.000000 480.000000 -180.000000 0.000000 0.000000
+pb[4,5] 457.500000 540.000000 580.000000 -180.000000 0.000000 0.000000
+pb[5,1] 222.500000 1067.500000 600.000000 90.000008 0.000000 0.000000
+pb[5,2] 692.500000 1067.500000 600.000000 90.000008 0.000000 0.000000
+pb[5,3] 152.500000 680.000000 600.000000 0.000000 0.000000 0.000000
+pb[5,4] 762.500000 680.000000 600.000000 0.000000 0.000000 0.000000
+pb[5,5] 457.500000 680.000000 700.000000 0.000000 0.000000 0.000000
+pb[6,1] 222.500000 152.500000 720.000000 90.000008 0.000000 0.000000
+pb[6,2] 692.500000 152.500000 720.000000 90.000008 0.000000 0.000000
+pb[6,3] 152.500000 540.000000 720.000000 -180.000000 0.000000 0.000000
+pb[6,4] 762.500000 540.000000 720.000000 -180.000000 0.000000 0.000000
+pb[6,5] 457.500000 540.000000 820.000000 -180.000000 0.000000 0.000000
+pb[7,1] 222.500000 1067.500000 840.000000 90.000008 0.000000 0.000000
+pb[7,2] 692.500000 1067.500000 840.000000 90.000008 0.000000 0.000000
+pb[7,3] 152.500000 680.000000 840.000000 0.000000 0.000000 0.000000
+pb[7,4] 762.500000 680.000000 840.000000 0.000000 0.000000 0.000000
+pb[7,5] 457.500000 680.000000 940.000000 0.000000 0.000000 0.000000
+pb[8,1] 835.000000 960.000000 864.000000 0.000000 0.000000 0.000000
+pb[8,2] 835.000000 310.000000 864.000000 0.000000 0.000000 0.000000
+pb[8,3] 310.000000 210.000000 864.000000 -90.000008 0.000000 0.000000
+pb[8,4] 310.000000 1060.000000 864.000000 -90.000008 0.000000 0.000000
+pb[8,5] 310.000000 635.000000 964.000000 -90.000008 0.000000 0.000000
+pb[9,1] 210.000000 960.000000 971.999939 0.000000 0.000000 0.000000
+pb[9,2] 210.000000 310.000000 971.999939 0.000000 0.000000 0.000000
+pb[9,3] 735.000000 210.000000 971.999939 90.000008 0.000000 0.000000
+pb[9,4] 735.000000 1060.000000 971.999939 90.000008 0.000000 0.000000
+pb[9,5] 735.000000 635.000000 1072.000000 90.000008 0.000000 0.000000
+put.base[1,1,1] 265.000000 1057.500000 -120.000000 90.000015 0.000000 0.000000
+put.base[1,1,2] 735.000000 1057.500000 -120.000000 90.000015 0.000000 0.000000
+put.base[1,1,3] 195.000000 670.000000 -120.000000 0.000000 0.000000 0.000000
+put.base[1,1,4] 805.000000 670.000000 -120.000000 0.000000 0.000000 0.000000
+put.base[1,1,5] 500.000000 670.000000 -220.000000 0.000000 0.000000 0.000000
+put.base[1,2,1] 265.000000 142.500000 -216.000000 90.000015 0.000000 0.000000
+put.base[1,2,2] 735.000000 142.500000 -216.000000 90.000015 0.000000 0.000000
+put.base[1,2,3] 195.000000 530.000000 -216.000000 180.000000 0.000000 0.000000
+put.base[1,2,4] 805.000000 530.000000 -216.000000 180.000000 0.000000 0.000000
+put.base[1,2,5] 500.000000 530.000000 -316.000000 180.000000 0.000000 0.000000
+put.base[1,3,1] 265.000000 1057.500000 -360.000000 90.000015 0.000000 0.000000
+put.base[1,3,2] 735.000000 1057.500000 -360.000000 90.000015 0.000000 0.000000
+put.base[1,3,3] 195.000000 670.000000 -360.000000 0.000000 0.000000 0.000000
+put.base[1,3,4] 805.000000 670.000000 -360.000000 0.000000 0.000000 0.000000
+put.base[1,3,5] 500.000000 670.000000 -460.000000 0.000000 0.000000 0.000000
+put.base[1,4,1] 265.000000 142.500000 -480.000000 90.000015 0.000000 0.000000
+put.base[1,4,2] 735.000000 142.500000 -480.000000 90.000015 0.000000 0.000000
+put.base[1,4,3] 195.000000 530.000000 -480.000000 180.000000 0.000000 0.000000
+put.base[1,4,4] 805.000000 530.000000 -480.000000 180.000000 0.000000 0.000000
+put.base[1,4,5] 500.000000 530.000000 -580.000000 180.000000 0.000000 0.000000
+put.base[1,5,1] 265.000000 1057.500000 -600.000000 90.000015 0.000000 0.000000
+put.base[1,5,2] 735.000000 1057.500000 -600.000000 90.000015 0.000000 0.000000
+put.base[1,5,3] 195.000000 670.000000 -600.000000 0.000000 0.000000 0.000000
+put.base[1,5,4] 805.000000 670.000000 -600.000000 0.000000 0.000000 0.000000
+put.base[1,5,5] 500.000000 670.000000 -700.000000 0.000000 0.000000 0.000000
+put.base[1,6,1] 265.000000 142.500000 -720.000000 90.000015 0.000000 0.000000
+put.base[1,6,2] 735.000000 142.500000 -720.000000 90.000015 0.000000 0.000000
+put.base[1,6,3] 195.000000 530.000000 -720.000000 180.000000 0.000000 0.000000
+put.base[1,6,4] 805.000000 530.000000 -720.000000 180.000000 0.000000 0.000000
+put.base[1,6,5] 500.000000 530.000000 -820.000000 180.000000 0.000000 0.000000
+put.base[1,7,1] 265.000000 1057.500000 -840.000000 90.000015 0.000000 0.000000
+put.base[1,7,2] 735.000000 1057.500000 -840.000000 90.000015 0.000000 0.000000
+put.base[1,7,3] 195.000000 670.000000 -840.000000 0.000000 0.000000 0.000000
+put.base[1,7,4] 805.000000 670.000000 -840.000000 0.000000 0.000000 0.000000
+put.base[1,7,5] 500.000000 670.000000 -940.000000 0.000000 0.000000 0.000000
+put.base[1,8,1] 812.500000 937.500000 -864.000000 0.000000 0.000000 0.000000
+put.base[1,8,2] 812.500000 287.500000 -864.000000 0.000000 0.000000 0.000000
+put.base[1,8,3] 287.500000 187.500000 -864.000000 -90.000015 0.000000 0.000000
+put.base[1,8,4] 287.500000 1037.500000 -864.000000 -90.000015 0.000000 0.000000
+put.base[1,8,5] 287.500000 612.500000 -964.000000 -90.000015 0.000000 0.000000
+put.base[1,9,1] 187.500000 937.500000 -971.999939 0.000000 0.000000 0.000000
+put.base[1,9,2] 187.500000 287.500000 -971.999939 0.000000 0.000000 0.000000
+put.base[1,9,3] 712.500000 187.500000 -971.999939 90.000015 0.000000 0.000000
+put.base[1,9,4] 712.500000 1037.500000 -971.999939 90.000015 0.000000 0.000000
+put.base[1,9,5] 712.500000 612.500000 -1072.000000 90.000015 0.000000 0.000000
+put.base[2,1,1] 165.000000 1057.500000 -100.000000 90.000023 0.000000 0.000000
+put.base[2,1,2] 635.000000 1057.500000 -100.000000 90.000023 0.000000 0.000000
+put.base[2,1,3] 95.000000 670.000000 -100.000000 0.000000 0.000000 0.000000
+put.base[2,1,4] 705.000000 670.000000 -100.000000 0.000000 0.000000 0.000000
+put.base[2,1,5] 400.000000 670.000000 -200.000000 0.000000 0.000000 0.000000
+put.base[2,2,1] 165.000000 142.500000 -180.000000 90.000023 0.000000 0.000000
+put.base[2,2,2] 635.000000 142.500000 -180.000000 90.000023 0.000000 0.000000
+put.base[2,2,3] 95.000000 530.000000 -180.000000 -180.000000 0.000000 0.000000
+put.base[2,2,4] 705.000000 530.000000 -180.000000 -180.000000 0.000000 0.000000
+put.base[2,2,5] 400.000000 530.000000 -280.000000 -180.000000 0.000000 0.000000
+put.base[2,3,1] 165.000000 1057.500000 -300.000000 90.000023 0.000000 0.000000
+put.base[2,3,2] 635.000000 1057.500000 -300.000000 90.000023 0.000000 0.000000
+put.base[2,3,3] 95.000000 670.000000 -300.000000 0.000000 0.000000 0.000000
+put.base[2,3,4] 705.000000 670.000000 -300.000000 0.000000 0.000000 0.000000
+put.base[2,3,5] 400.000000 670.000000 -400.000000 0.000000 0.000000 0.000000
+put.base[2,4,1] 165.000000 142.500000 -400.000000 90.000023 0.000000 0.000000
+put.base[2,4,2] 635.000000 142.500000 -400.000000 90.000023 0.000000 0.000000
+put.base[2,4,3] 95.000000 530.000000 -400.000000 -180.000000 0.000000 0.000000
+put.base[2,4,4] 705.000000 530.000000 -400.000000 -180.000000 0.000000 0.000000
+put.base[2,4,5] 400.000000 530.000000 -500.000000 -180.000000 0.000000 0.000000
+put.base[2,5,1] 165.000000 1057.500000 -500.000000 90.000023 0.000000 0.000000
+put.base[2,5,2] 635.000000 1057.500000 -500.000000 90.000023 0.000000 0.000000
+put.base[2,5,3] 95.000000 670.000000 -500.000000 0.000000 0.000000 0.000000
+put.base[2,5,4] 705.000000 670.000000 -500.000000 0.000000 0.000000 0.000000
+put.base[2,5,5] 400.000000 670.000000 -600.000000 0.000000 0.000000 0.000000
+put.base[2,6,1] 165.000000 142.500000 -570.000000 90.000023 0.000000 0.000000
+put.base[2,6,2] 635.000000 142.500000 -570.000000 90.000023 0.000000 0.000000
+put.base[2,6,3] 95.000000 530.000000 -570.000000 -180.000000 0.000000 0.000000
+put.base[2,6,4] 705.000000 530.000000 -570.000000 -180.000000 0.000000 0.000000
+put.base[2,6,5] 400.000000 530.000000 -670.000000 -180.000000 0.000000 0.000000
+put.base[2,7,1] 165.000000 1057.500000 -665.000000 90.000023 0.000000 0.000000
+put.base[2,7,2] 635.000000 1057.500000 -665.000000 90.000023 0.000000 0.000000
+put.base[2,7,3] 95.000000 670.000000 -665.000000 0.000000 0.000000 0.000000
+put.base[2,7,4] 705.000000 670.000000 -665.000000 0.000000 0.000000 0.000000
+put.base[2,7,5] 400.000000 670.000000 -765.000000 0.000000 0.000000 0.000000
+put.base[2,8,1] 300.000000 200.000000 -960.000000 90.000031 0.000000 0.000000
+put.base[2,8,2] 300.000000 600.000000 -960.000000 90.000031 0.000000 0.000000
+put.base[2,8,3] 300.000000 1000.000000 -960.000000 90.000031 0.000000 0.000000
 put.base[2,8,4] 800.000000 300.000000 -960.000000 0.000000 0.000000 0.000000
 put.base[2,8,5] 800.000000 900.000000 -960.000000 0.000000 0.000000 0.000000
 put.base[2,9,1] 200.000000 300.000000 -1080.000000 0.000000 0.000000 0.000000
 put.base[2,9,2] 200.000000 900.000000 -1080.000000 0.000000 0.000000 0.000000
-put.base[2,9,3] 700.000000 200.000000 -1080.000000 90.000015 0.000000 0.000000
-put.base[2,9,4] 700.000000 600.000000 -1080.000000 90.000015 0.000000 0.000000
-put.base[2,9,5] 700.000000 1000.000000 -1080.000000 90.000015 0.000000 0.000000
-pb[1,6] 782.500000 1012.500000 120.000000 0.000000 0.000000 0.000000
-pb[1,7] 222.500000 617.500000 120.000000 90.000008 0.000000 0.000000
-pb[1,8] 712.500000 617.500000 120.000000 90.000008 0.000000 0.000000
-pb[2,6] 712.500000 462.500000 240.000000 90.000008 0.000000 0.000000
-pb[2,7] 712.500000 772.500000 240.000000 90.000008 0.000000 0.000000
-pb[2,8] 712.500000 1082.500000 240.000000 90.000008 0.000000 0.000000
-pb[3,6] 782.500000 1012.500000 360.000000 0.000000 0.000000 0.000000
-pb[3,7] 222.500000 617.500000 360.000000 90.000008 0.000000 0.000000
-pb[3,8] 712.500000 617.500000 360.000000 90.000008 0.000000 0.000000
-pb[4,6] 712.500000 462.500000 480.000000 90.000008 0.000000 0.000000
-pb[4,7] 712.500000 772.500000 480.000000 90.000008 0.000000 0.000000
-pb[4,8] 712.500000 1082.500000 480.000000 90.000008 0.000000 0.000000
-pb[5,6] 782.500000 1012.500000 600.000000 0.000000 0.000000 0.000000
-pb[5,7] 222.500000 617.500000 600.000000 90.000008 0.000000 0.000000
-pb[5,8] 712.500000 617.500000 600.000000 90.000008 0.000000 0.000000
-pb[6,6] 712.500000 462.500000 720.000000 90.000008 0.000000 0.000000
-pb[6,7] 712.500000 772.500000 720.000000 90.000008 0.000000 0.000000
-pb[6,8] 712.500000 1082.500000 720.000000 90.000008 0.000000 0.000000
-pb[7,6] 782.500000 1012.500000 840.000000 0.000000 0.000000 0.000000
-pb[7,7] 222.500000 617.500000 840.000000 90.000008 0.000000 0.000000
-pb[7,8] 712.500000 617.500000 840.000000 90.000008 0.000000 0.000000
-pb[8,6] 712.500000 462.500000 960.000000 90.000008 0.000000 0.000000
-pb[8,7] 712.500000 772.500000 960.000000 90.000008 0.000000 0.000000
-pb[8,8] 712.500000 1082.500000 960.000000 90.000008 0.000000 0.000000
-pb[10,1] 290.000000 190.000000 1200.000000 90.000008 0.000000 0.000000
-pb[10,2] 290.000000 590.000000 1200.000000 90.000008 0.000000 0.000000
-pb[10,3] 290.000000 990.000000 1200.000000 90.000008 0.000000 0.000000
-pb[10,4] 790.000000 290.000000 1200.000000 0.000000 0.000000 0.000000
-pb[10,5] 790.000000 890.000000 1200.000000 0.000000 0.000000 0.000000
-pb[11,1] 190.000000 290.000000 1320.000000 0.000000 0.000000 0.000000
-pb[11,2] 190.000000 890.000000 1320.000000 0.000000 0.000000 0.000000
-pb[11,3] 690.000000 190.000000 1320.000000 90.000008 0.000000 0.000000
-pb[11,4] 690.000000 590.000000 1320.000000 90.000008 0.000000 0.000000
-pb[11,5] 690.000000 990.000000 1320.000000 90.000008 0.000000 0.000000
-pb[12,1] 290.000000 190.000000 1440.000000 90.000008 0.000000 0.000000
-pb[12,2] 290.000000 590.000000 1440.000000 90.000008 0.000000 0.000000
-pb[12,3] 290.000000 990.000000 1440.000000 90.000008 0.000000 0.000000
-pb[12,4] 790.000000 290.000000 1440.000000 0.000000 0.000000 0.000000
-pb[12,5] 790.000000 890.000000 1440.000000 0.000000 0.000000 0.000000
-put.base[1,1,6] 840.000000 1017.500000 -120.000000 0.000000 0.000000 0.000000
-put.base[1,1,7] 245.000000 600.000000 -120.000000 90.000053 0.000000 0.000000
-put.base[1,1,8] 755.000000 600.000000 -120.000000 90.000053 0.000000 0.000000
-put.base[1,2,6] 755.000000 432.500000 -240.000000 90.000053 0.000000 0.000000
-put.base[1,2,7] 755.000000 767.500000 -240.000000 90.000053 0.000000 0.000000
-put.base[1,2,8] 755.000000 1102.500000 -240.000000 90.000053 0.000000 0.000000
-put.base[1,3,6] 840.000000 1017.500000 -360.000000 0.000000 0.000000 0.000000
-put.base[1,3,7] 245.000000 600.000000 -360.000000 90.000053 0.000000 0.000000
-put.base[1,3,8] 755.000000 600.000000 -360.000000 90.000053 0.000000 0.000000
-put.base[1,4,6] 755.000000 432.500000 -480.000000 90.000053 0.000000 0.000000
-put.base[1,4,7] 755.000000 767.500000 -480.000000 90.000053 0.000000 0.000000
-put.base[1,4,8] 755.000000 1102.500000 -480.000000 90.000053 0.000000 0.000000
-put.base[1,5,6] 840.000000 1017.500000 -600.000000 0.000000 0.000000 0.000000
-put.base[1,5,7] 245.000000 600.000000 -600.000000 90.000053 0.000000 0.000000
-put.base[1,5,8] 755.000000 600.000000 -600.000000 90.000053 0.000000 0.000000
-put.base[1,6,6] 755.000000 432.500000 -720.000000 90.000053 0.000000 0.000000
-put.base[1,6,7] 755.000000 767.500000 -720.000000 90.000053 0.000000 0.000000
-put.base[1,6,8] 755.000000 1102.500000 -720.000000 90.000053 0.000000 0.000000
-put.base[1,7,6] 840.000000 1017.500000 -840.000000 0.000000 0.000000 0.000000
-put.base[1,7,7] 245.000000 600.000000 -840.000000 90.000053 0.000000 0.000000
-put.base[1,7,8] 755.000000 600.000000 -840.000000 90.000053 0.000000 0.000000
-put.base[1,10,1] 300.000000 200.000000 -1200.000000 90.000053 0.000000 0.000000
-put.base[1,10,2] 300.000000 600.000000 -1200.000000 90.000053 0.000000 0.000000
-put.base[1,10,3] 300.000000 1000.000000 -1200.000000 90.000053 0.000000 0.000000
-put.base[1,10,4] 800.000000 300.000000 -1200.000000 0.000000 0.000000 0.000000
-put.base[1,10,5] 800.000000 900.000000 -1200.000000 0.000000 0.000000 0.000000
+put.base[2,9,3] 700.000000 200.000000 -1080.000000 90.000031 0.000000 0.000000
+put.base[2,9,4] 700.000000 600.000000 -1080.000000 90.000031 0.000000 0.000000
+put.base[2,9,5] 700.000000 1000.000000 -1080.000000 90.000031 0.000000 0.000000
+pb[1,6] 152.500000 222.500000 120.000000 0.000000 0.000000 0.000000
+pb[1,7] 762.500000 222.500000 120.000000 0.000000 0.000000 0.000000
+pb[1,8] 457.500000 222.500000 220.000000 0.000000 0.000000 0.000000
+pb[2,6] 152.500000 997.500000 216.000000 -180.000000 0.000000 0.000000
+pb[2,7] 762.500000 997.500000 216.000000 -180.000000 0.000000 0.000000
+pb[2,8] 457.500000 997.500000 316.000000 -180.000000 0.000000 0.000000
+pb[3,6] 152.500000 222.500000 360.000000 0.000000 0.000000 0.000000
+pb[3,7] 762.500000 222.500000 360.000000 0.000000 0.000000 0.000000
+pb[3,8] 457.500000 222.500000 460.000000 0.000000 0.000000 0.000000
+pb[4,6] 152.500000 997.500000 480.000000 -180.000000 0.000000 0.000000
+pb[4,7] 762.500000 997.500000 480.000000 -180.000000 0.000000 0.000000
+pb[4,8] 457.500000 997.500000 580.000000 -180.000000 0.000000 0.000000
+pb[5,6] 152.500000 222.500000 600.000000 0.000000 0.000000 0.000000
+pb[5,7] 762.500000 222.500000 600.000000 0.000000 0.000000 0.000000
+pb[5,8] 457.500000 222.500000 700.000000 0.000000 0.000000 0.000000
+pb[6,6] 152.500000 997.500000 720.000000 -180.000000 0.000000 0.000000
+pb[6,7] 762.500000 997.500000 720.000000 -180.000000 0.000000 0.000000
+pb[6,8] 457.500000 997.500000 820.000000 -180.000000 0.000000 0.000000
+pb[7,6] 152.500000 222.500000 840.000000 0.000000 0.000000 0.000000
+pb[7,7] 762.500000 222.500000 840.000000 0.000000 0.000000 0.000000
+pb[7,8] 457.500000 222.500000 940.000000 0.000000 0.000000 0.000000
+pb[8,6] 712.500000 462.500000 964.000000 90.000008 0.000000 0.000000
+pb[8,7] 222.500000 772.500000 964.000000 90.000008 0.000000 0.000000
+pb[8,8] 712.500000 772.500000 964.000000 90.000008 0.000000 0.000000
+pb[10,1] 790.000000 890.000000 1080.000000 0.000000 0.000000 0.000000
+pb[10,2] 790.000000 290.000000 1080.000000 0.000000 0.000000 0.000000
+pb[10,3] 290.000000 190.000000 1080.000000 -90.000008 0.000000 0.000000
+pb[10,4] 290.000000 990.000000 1080.000000 -90.000008 0.000000 0.000000
+pb[10,5] 290.000000 590.000000 1180.000000 -90.000008 0.000000 0.000000
+pb[11,1] 190.000000 890.000000 1056.000000 0.000000 0.000000 0.000000
+pb[11,2] 190.000000 290.000000 1056.000000 0.000000 0.000000 0.000000
+pb[11,3] 690.000000 190.000000 1056.000000 90.000008 0.000000 0.000000
+pb[11,4] 690.000000 990.000000 1056.000000 90.000008 0.000000 0.000000
+pb[11,5] 690.000000 590.000000 1156.000000 90.000008 0.000000 0.000000
+pb[12,1] 790.000000 890.000000 1152.000000 0.000000 0.000000 0.000000
+pb[12,2] 790.000000 290.000000 1152.000000 0.000000 0.000000 0.000000
+pb[12,3] 290.000000 190.000000 1152.000000 -90.000008 0.000000 0.000000
+pb[12,4] 290.000000 990.000000 1152.000000 -90.000008 0.000000 0.000000
+pb[12,5] 290.000000 590.000000 1252.000000 -90.000008 0.000000 0.000000
+put.base[1,1,6] 195.000000 212.500000 -120.000000 0.000000 0.000000 0.000000
+put.base[1,1,7] 805.000000 212.500000 -120.000000 0.000000 0.000000 0.000000
+put.base[1,1,8] 500.000000 212.500000 -220.000000 0.000000 0.000000 0.000000
+put.base[1,2,6] 195.000000 987.500000 -216.000000 180.000000 0.000000 0.000000
+put.base[1,2,7] 805.000000 987.500000 -216.000000 180.000000 0.000000 0.000000
+put.base[1,2,8] 500.000000 987.500000 -316.000000 180.000000 0.000000 0.000000
+put.base[1,3,6] 195.000000 212.500000 -360.000000 0.000000 0.000000 0.000000
+put.base[1,3,7] 805.000000 212.500000 -360.000000 0.000000 0.000000 0.000000
+put.base[1,3,8] 500.000000 212.500000 -460.000000 0.000000 0.000000 0.000000
+put.base[1,4,6] 195.000000 987.500000 -480.000000 180.000000 0.000000 0.000000
+put.base[1,4,7] 805.000000 987.500000 -480.000000 180.000000 0.000000 0.000000
+put.base[1,4,8] 500.000000 987.500000 -580.000000 180.000000 0.000000 0.000000
+put.base[1,5,6] 195.000000 212.500000 -600.000000 0.000000 0.000000 0.000000
+put.base[1,5,7] 805.000000 212.500000 -600.000000 0.000000 0.000000 0.000000
+put.base[1,5,8] 500.000000 212.500000 -700.000000 0.000000 0.000000 0.000000
+put.base[1,6,6] 195.000000 987.500000 -720.000000 180.000000 0.000000 0.000000
+put.base[1,6,7] 805.000000 987.500000 -720.000000 180.000000 0.000000 0.000000
+put.base[1,6,8] 500.000000 987.500000 -820.000000 180.000000 0.000000 0.000000
+put.base[1,7,6] 195.000000 212.500000 -840.000000 0.000000 0.000000 0.000000
+put.base[1,7,7] 805.000000 212.500000 -840.000000 0.000000 0.000000 0.000000
+put.base[1,7,8] 500.000000 212.500000 -940.000000 0.000000 0.000000 0.000000
+put.base[1,10,1] 300.000000 200.000000 -1080.000000 90.000015 0.000000 0.000000
+put.base[1,10,2] 300.000000 600.000000 -1080.000000 90.000015 0.000000 0.000000
+put.base[1,10,3] 300.000000 1000.000000 -1080.000000 90.000015 0.000000 0.000000
+put.base[1,10,4] 800.000000 300.000000 -1080.000000 0.000000 0.000000 0.000000
+put.base[1,10,5] 800.000000 900.000000 -1080.000000 0.000000 0.000000 0.000000
 l2.bag.shift[2,1,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
 l1.bag.shift[2,5,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
 l1.bag.shift[2,5,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
@@ -3603,6 +3651,251 @@ pallet.shift[1,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
 pallet.shift[2,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
 pallet.shift[2,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
 pallet.shift[5,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,6,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,6,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,6,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,6,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,6,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,7,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,7,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,7,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,7,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,7,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,8,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,8,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,8,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,8,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,8,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,9,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,9,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,9,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,9,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[2,9,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,1,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,1,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,1,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,1,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,1,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,2,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,2,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,2,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,2,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,2,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,3,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,3,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,3,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,3,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,3,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,4,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,4,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,4,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,4,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,4,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,5,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,5,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,5,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,5,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,5,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,6,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,6,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,6,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,6,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,6,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,7,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,7,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,7,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,7,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[3,7,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[5,1,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[5,1,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[5,1,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[5,1,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[5,1,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[5,1,6] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[5,1,7] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[5,1,8] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+pallet.shift[3,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+pallet.shift[5,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+pb[9,6] 782.500000 687.500000 971.999939 0.000000 0.000000 0.000000
+pb[9,7] 222.500000 1082.500000 1052.000000 90.000015 0.000000 0.000000
+pb[9,8] 712.500000 1082.500000 1052.000000 90.000015 0.000000 0.000000
+put.base[2,1,6] 95.000000 212.500000 -100.000000 0.000000 0.000000 0.000000
+put.base[2,1,7] 705.000000 212.500000 -100.000000 0.000000 0.000000 0.000000
+put.base[2,1,8] 400.000000 212.500000 -200.000000 0.000000 0.000000 0.000000
+put.base[2,2,6] 95.000000 987.500000 -180.000000 -180.000000 0.000000 0.000000
+put.base[2,2,7] 705.000000 987.500000 -180.000000 -180.000000 0.000000 0.000000
+put.base[2,2,8] 400.000000 987.500000 -280.000000 -180.000000 0.000000 0.000000
+put.base[2,3,6] 95.000000 212.500000 -300.000000 0.000000 0.000000 0.000000
+put.base[2,3,7] 705.000000 212.500000 -300.000000 0.000000 0.000000 0.000000
+put.base[2,3,8] 400.000000 212.500000 -400.000000 0.000000 0.000000 0.000000
+put.base[2,4,6] 95.000000 987.500000 -400.000000 -180.000000 0.000000 0.000000
+put.base[2,4,7] 705.000000 987.500000 -400.000000 -180.000000 0.000000 0.000000
+put.base[2,4,8] 400.000000 987.500000 -500.000000 -180.000000 0.000000 0.000000
+put.base[2,5,6] 95.000000 212.500000 -500.000000 0.000000 0.000000 0.000000
+put.base[2,5,7] 705.000000 212.500000 -500.000000 0.000000 0.000000 0.000000
+put.base[2,5,8] 400.000000 212.500000 -600.000000 0.000000 0.000000 0.000000
+put.base[2,6,6] 95.000000 987.500000 -570.000000 -180.000000 0.000000 0.000000
+put.base[2,6,7] 705.000000 987.500000 -570.000000 -180.000000 0.000000 0.000000
+put.base[2,6,8] 400.000000 987.500000 -670.000000 -180.000000 0.000000 0.000000
+put.base[2,7,6] 95.000000 212.500000 -665.000000 0.000000 0.000000 0.000000
+put.base[2,7,7] 705.000000 212.500000 -665.000000 0.000000 0.000000 0.000000
+put.base[2,7,8] 400.000000 212.500000 -765.000000 0.000000 0.000000 0.000000
+temp 1556.779785 343.441162 -396.838379 179.901398 180.000000 0.000000
+l2.bag.shift[11,1,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,1,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,1,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,1,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,1,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,1,6] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,1,7] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,1,8] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,2,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,2,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,2,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,2,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,2,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,2,6] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,2,7] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,2,8] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,3,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,3,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,3,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,3,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,3,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,3,6] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,3,7] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,3,8] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,4,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,4,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,4,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,4,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,4,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,4,6] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,4,7] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,4,8] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,5,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,5,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,5,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,5,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,5,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,5,6] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,5,7] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,5,8] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,6,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,6,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,6,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,6,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,6,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,6,6] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+pallet.shift[11,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[1,1,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[1,1,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[1,1,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[1,1,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[1,1,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[1,2,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[1,2,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[1,2,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[1,2,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[1,2,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[1,3,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[1,3,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[1,3,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[1,3,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[1,3,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[3,1,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[3,1,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[3,1,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[3,1,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[3,1,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[3,2,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[3,2,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[3,2,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[3,2,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[3,2,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[3,3,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[3,3,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[3,3,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[3,3,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[3,3,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[3,4,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[3,4,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,1,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,1,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,1,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,1,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,1,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,1,6] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,1,7] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,1,8] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,2,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,2,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,2,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,2,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,2,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,2,6] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,2,7] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,2,8] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,3,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,3,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,3,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,3,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[7,3,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[9,1,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[9,1,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[9,1,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[9,1,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[9,1,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[9,2,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[9,2,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[9,2,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[9,2,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[9,2,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[11,1,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[11,1,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[11,1,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[11,1,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[11,1,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[11,1,6] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[11,1,7] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[11,1,8] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[11,2,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[11,2,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[11,2,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[11,2,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[11,2,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[11,2,6] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[11,2,7] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l1.bag.shift[11,2,8] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,6,7] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,6,8] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,7,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,7,2] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,7,3] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,7,4] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,7,5] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,7,6] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,7,7] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+l2.bag.shift[11,7,8] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+pallet.shift[1,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+pallet.shift[3,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+pallet.shift[7,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+pallet.shift[9,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+pallet.shift[11,1] 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000
+put.base[1,8,6] 745.000000 445.000000 -964.000000 90.000015 0.000000 0.000000
+put.base[1,8,7] 255.000000 755.000000 -964.000000 90.000015 0.000000 0.000000
+put.base[1,8,8] 745.000000 755.000000 -964.000000 90.000015 0.000000 0.000000
+put.base[1,11,1] 200.000000 300.000000 -1056.000000 0.000000 0.000000 0.000000
+put.base[1,11,2] 200.000000 900.000000 -1056.000000 0.000000 0.000000 0.000000
+put.base[1,11,3] 700.000000 200.000000 -1056.000000 90.000015 0.000000 0.000000
+put.base[1,11,4] 700.000000 600.000000 -1056.000000 90.000015 0.000000 0.000000
+put.base[1,11,5] 700.000000 1000.000000 -1056.000000 90.000015 0.000000 0.000000
+put.base[1,12,1] 300.000000 200.000000 -1152.000000 90.000015 0.000000 0.000000
+put.base[1,12,2] 300.000000 600.000000 -1152.000000 90.000015 0.000000 0.000000
+put.base[1,12,3] 300.000000 1000.000000 -1152.000000 90.000015 0.000000 0.000000
+put.base[1,12,4] 800.000000 300.000000 -1152.000000 0.000000 0.000000 0.000000
+put.base[1,12,5] 800.000000 900.000000 -1152.000000 0.000000 0.000000 0.000000
+temp2 1650.079956 -644.220886 3.161621 -0.098609 180.000000 0.000000
 .END
 .JOINTS
 #pick[1] -34.336190 12.556730 -50.816590 32.933620 0.000000 0.000000
@@ -3654,7 +3947,7 @@ log.max.count = 256
 o.clamp.down = 38
 o.plate.open = 35
 o.plate.close = 36
-o.lamp.green[1] = 2
+o.lamp.green[1] = 4
 o.lamp.green[2] = 3
 o.fingers.open = 33
 o.fingers.close = 34
@@ -3664,57 +3957,57 @@ color.white = 15
 ifp.prod.no[1] = -1
 ifp.prod.no[2] = -1
 max.product.cnt = 255
-pick.appro[1] = 400
-pick.appro[2] = 400
+pick.appro[1] = 700
+pick.appro[2] = 700
 put.appro[1] = 400
 put.appro[2] = 400
 s.apply.product[1] = 2011
 s.apply.product[2] = 2012
 bag.height = 120
-bag.length = 620
-bag.weight = 30
-bag.width = 420
+bag.length = 460
+bag.weight = 25
+bag.width = 300
 cur.bag[1] = 1
-cur.layer[1] = 1
+cur.layer[1] = 10
 ifp.last.page = 1
 ifp.list.page = 1
-layer.bags[1] = 5
-layer.bags[2] = 5
-layer.bags[3] = 5
-layer.bags[4] = 5
-layer.bags[5] = 5
-layer.bags[6] = 5
-layer.bags[7] = 5
-layer.bags[8] = 5
-layer.bags[9] = 5
-line.product.no[1] = 5
-max.layers = 3
+layer.bags[1] = 8
+layer.bags[2] = 8
+layer.bags[3] = 8
+layer.bags[4] = 8
+layer.bags[5] = 8
+layer.bags[6] = 8
+layer.bags[7] = 8
+layer.bags[8] = 8
+layer.bags[9] = 8
+line.product.no[1] = 2
+max.layers = 7
 pallet.height = 150
 pallet.length = 1200
-pallet.width = 1000
-line.product.no[2] = 1
+pallet.width = 800
+line.product.no[2] = 3
 s.upd.prod.list = 2013
 color.pink = 8
 color.yellow = 6
-cur.bag[2] = 1
+cur.bag[2] = 3
 cur.layer[2] = 1
-pick.shift[1] = 342
+pick.shift[1] = 385
 pick.shift[2] = 342
 w.bag.height[1] = 120
 w.bag.height[2] = 120
-w.bag.length[1] = 500
-w.bag.length[2] = 620
+w.bag.length[1] = 580
+w.bag.length[2] = 580
 w.bag.weight[1] = 25
-w.bag.weight[2] = 30
-w.bag.width[1] = 330
-w.bag.width[2] = 420
-w.layer.bags[1,1] = 8
-w.layer.bags[1,2] = 8
-w.layer.bags[1,3] = 8
-w.layer.bags[1,4] = 8
-w.layer.bags[1,5] = 8
-w.layer.bags[1,6] = 8
-w.layer.bags[1,7] = 8
+w.bag.weight[2] = 40
+w.bag.width[1] = 380
+w.bag.width[2] = 380
+w.layer.bags[1,1] = 5
+w.layer.bags[1,2] = 5
+w.layer.bags[1,3] = 5
+w.layer.bags[1,4] = 5
+w.layer.bags[1,5] = 5
+w.layer.bags[1,6] = 5
+w.layer.bags[1,7] = 5
 w.layer.bags[1,8] = 5
 w.layer.bags[1,9] = 5
 w.layer.bags[2,1] = 5
@@ -3726,16 +4019,16 @@ w.layer.bags[2,6] = 5
 w.layer.bags[2,7] = 5
 w.layer.bags[2,8] = 5
 w.layer.bags[2,9] = 5
-w.max.layers[1] = 7
-w.max.layers[2] = 9
+w.max.layers[1] = 9
+w.max.layers[2] = 7
 w.pallet.height[1] = 150
 w.pallet.height[2] = 150
 w.pallet.length[1] = 1200
 w.pallet.length[2] = 1200
 w.pallet.width[1] = 1000
 w.pallet.width[2] = 1000
-pallet.x.shift = -22.5
-pallet.y.shift = -22.5
+pallet.x.shift = -60
+pallet.y.shift = -7.5
 s.clamp.down = 2142
 s.btn.stop[2] = 2106
 s.btn.stop[1] = 2105
@@ -3778,10 +4071,10 @@ w.layer.bags[1,12] = 5
 w.layer.bags[2,10] = 5
 w.layer.bags[2,11] = 5
 w.layer.bags[2,12] = 5
-w.pallet.x.shif[1] = -5
-w.pallet.x.shif[2] = -22.5
-w.pallet.y.shif[1] = -67.5
-w.pallet.y.shif[2] = -22.5
+w.pallet.x.shif[1] = 10
+w.pallet.x.shif[2] = 10
+w.pallet.y.shif[1] = 10
+w.pallet.y.shif[2] = 10
 s.prime.teach = 2016
 x.air.on = 2243
 x.bag.defect[1] = 2211
@@ -3820,26 +4113,26 @@ x.pallet.free[2] = 2312
 di.reset.main = 2009
 x.pg.selected[1] = 2313
 x.pg.selected[2] = 2314
-ifp.last.bag[1] = -1
-ifp.last.bag[2] = -1
-ifp.last.layer[1] = -1
-ifp.last.layer[2] = -1
-ifp.last.prod[1] = 5
-ifp.last.prod[2] = 1
+ifp.last.bag[1] = 1
+ifp.last.bag[2] = 1
+ifp.last.layer[1] = 6
+ifp.last.layer[2] = 1
+ifp.last.prod[1] = 2
+ifp.last.prod[2] = 3
 s.apply.pal.sht[2] = 2020
 s.apply.pal.sht[1] = 2019
 ifp.pal.a.shift[2] = 0
 ifp.pal.a.shift[1] = 0
 ifp.pal.y.shift[2] = 0
-ifp.pal.y.shift[1] = 2
+ifp.pal.y.shift[1] = 0
 ifp.pal.x.shift[2] = 0
-ifp.pal.x.shift[1] = 11
+ifp.pal.x.shift[1] = 0
 x.line.ready[1] = 2300
 x.pal.free[1] = 2311
 x.pal.free[2] = 2312
 x.start[1] = 2030
 x.start[2] = 2031
-ifp.pal.z.shift[1] = 11
+ifp.pal.z.shift[1] = 0
 ifp.pal.z.shift[2] = 0
 x.line.ready[2] = 2301
 s.apply.bag[1] = 2021
@@ -3847,6 +4140,24 @@ s.apply.bag[2] = 2022
 s.apply.layer[1] = 2023
 s.apply.layer[2] = 2024
 s.prime.test = 2018
+ifp.bag.x.shift[1] = 0
+ifp.bag.x.shift[2] = 0
+ifp.bag.y.shift[1] = 0
+ifp.bag.y.shift[2] = 0
+ifp.bag.z.shift[1] = 50
+ifp.bag.z.shift[2] = 0
+ifp.curr.bag[1] = 1
+ifp.curr.bag[2] = 1
+ifp.curr.layer[1] = 6
+ifp.curr.layer[2] = 1
+pick.a.shift[1] = 0
+pick.a.shift[2] = 0
+pick.x.shift[1] = 0
+pick.x.shift[2] = 0
+pick.y.shift[1] = 0
+pick.y.shift[2] = 0
+pick.z.shift[1] = 0
+pick.z.shift[2] = 0
 .END
 .STRINGS
 $log.entry[7] = "18:48:22 Variable pick.z.shift[2] is not exist. Default: 0"

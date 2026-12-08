@@ -1290,7 +1290,7 @@ N_INT314    "x.pg.selected[2]"
   bag.weight = 25
   ;
   pallet.length = 1200
-  pallet.width = 1000
+  pallet.width = 800
   pallet.height = 150
   ;
   .l = bag.length

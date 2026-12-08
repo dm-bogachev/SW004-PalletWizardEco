@@ -1510,8 +1510,8 @@ N_INT314    "x.pg.selected[2]"
   .l = bag.length
   .w = bag.width
   .h = bag.height
-  .g1 = 5
-  .g2 = 5
+  .g1 = 15
+  .g2 = 15
   .g3 = 3*.w-2*.l+2*.g2
 ;
   pallet.x.shift = (pallet.width-(.w+.l+.g1))/2
@@ -1611,8 +1611,8 @@ N_INT314    "x.pg.selected[2]"
   .l = bag.length
   .w = bag.width
   .h = bag.height
-  .g1 = 5
-  .g2 = 5
+  .g1 = 15
+  .g2 = 15
   .g3 = 3*.w-2*.l+2*.g2
 ;
   pallet.x.shift = (pallet.width-(.w+.l+.g1))/2

@@ -285,30 +285,33 @@ N_INT316    "x.defect.add[2]"
 ;
 .END
 .PROGRAM a.main()@26/12/10 16:14 #0
-;
-  CALL log("Main program executed")
-;
-; Set robot basic parameters
-  WEIGHT 120,0,0,350,0.1,0.1,0.1
+  ;
+  CALL log ("Main program executed")
+  ;
+  ; Set robot basic parameters
+  WEIGHT 120, 0, 0, 350, 0.1, 0.1, 0.1
   TOOL tool.gripper
   CALL safe.home
-;
-  SIGNAL -x.defect.put[1],-x.defect.put[2]
-;
+  ;
+  SIGNAL -x.defect.put[1], -x.defect.put[2]
+  ;
   WHILE TRUE DO
     FOR .i = 1 TO 2
-      IF SIG(x.pick.ready[.i]) THEN
-;CALL calc.points(.i)
-        CALL pick(.i)
-        IF defect.cnt[.i]==0 THEN
-          CALL put.pallet(.i)
+      IF SIG (x.pick.ready[.i]) THEN
+        ;
+        CALL pick (.i)
+        IF defect.cnt[.i] == 0 THEN
+          CALL put.pallet (.i)
         ELSE
-;SIGNAL -x.defect.put[.i]
-          CALL put.defect(.i)
+          CALL put.defect (.i)
         END
       END
     END
-    IF SIG(x.move.to.home) THEN
+    IF NOT SIG (x.pick.ready[1]) AND NOT SIG (x.pick.ready[2]) THEN
+      BREAK
+      DELAY 0.5
+    END
+    IF SIG (x.move.to.home) THEN
       BREAK
       CALL safe.home
     END
@@ -386,13 +389,141 @@ N_INT316    "x.defect.add[2]"
 ;
     CALL ifp.pc
 ;
-    IF TASK(6002)<>1 THEN
-      MC NUMEXECUTE
+    IF TASK(1002)<>1 THEN
+      PCEXECUTE 2: autostart2.pc
       TWAIT 0.5
     END
     TWAIT 0.1
   END
 ;
+.END
+.PROGRAM autostart2.pc ()
+ ;
+  ; Green lamp flicker
+  SFLK z.line.blink[1] = 2
+  SFLK z.line.blink[2] = 2
+  ;
+  WHILE TRUE DO
+    ;
+    ; Reset timers
+    STIM z.reset.tmr[1] = x.btn.stop[1], 5
+    STIM z.reset.tmr[2] = x.btn.stop[2], 5
+    ;
+    ; Input from ifp and physical
+    SOUT x.bag.ready[1] = s.bag.ready[1] OR i.bag.ready[1]
+    SOUT x.bag.ready[2] = s.bag.ready[2] OR i.bag.ready[2]
+    ;
+    SOUT x.line.safe[1] = s.line.safe[1] OR i.line.safe[1]
+    SOUT x.line.safe[2] = s.line.safe[2] OR i.line.safe[2]
+    ;
+    SOUT x.btn.stop[1] = s.btn.stop[1] OR i.btn.stop[1]
+    SOUT x.btn.stop[2] = s.btn.stop[2] OR i.btn.stop[2]
+    ;
+    SOUT x.btn.start[1] = s.btn.start[1] OR i.btn.start[1]
+    SOUT x.btn.start[2] = s.btn.start[2] OR i.btn.start[2]
+    ;
+    SOUT x.bag.defect[1] = s.bag.defect[1] OR i.bag.defect[1]
+    SOUT x.bag.defect[2] = s.bag.defect[2] OR i.bag.defect[2]
+    ;
+    SOUT x.fin.l.opened = s.fin.l.opened OR i.fin.l.opened
+    SOUT x.fin.r.opened = s.fin.r.opened OR i.fin.r.opened
+    SOUT x.fin.l.closed = s.fin.l.closed OR i.fin.l.closed
+    SOUT x.fin.r.closed = s.fin.r.closed OR i.fin.r.closed
+    ;
+    SOUT x.plt.l.opened = s.plt.l.opened OR i.plt.l.opened
+    SOUT x.plt.r.opened = s.plt.r.opened OR i.plt.r.opened
+    SOUT x.plt.l.closed = s.plt.l.closed OR i.plt.l.closed
+    SOUT x.plt.r.closed = s.plt.r.closed OR i.plt.r.closed
+    ;
+    SOUT x.clamp.up = s.clamp.up OR i.clamp.up
+    SOUT x.clamp.down = s.clamp.down OR i.clamp.down
+    ;
+    SOUT x.air.on = s.air.on OR i.air.on
+    ;
+    IF line.product.no[1] == -1 THEN
+      SIGNAL -x.pg.selected[1]
+    ELSE
+      SIGNAL x.pg.selected[1]
+    END
+    IF line.product.no[2] == -1 THEN
+      SIGNAL -x.pg.selected[2]
+    ELSE
+      SIGNAL x.pg.selected[2]
+    END
+    ;
+    ; Lamp if pallet is free
+    IF cur.layer[1] == 1 AND cur.bag[1] == 1 THEN
+      SIGNAL x.pallet.free[1]
+    ELSE
+      SIGNAL -x.pallet.free[1]
+    END
+    IF cur.layer[2] == 1 AND cur.bag[2] == 1 THEN
+      SIGNAL x.pallet.free[2]
+    ELSE
+      SIGNAL -x.pallet.free[2]
+    END
+    ;
+    ; Check if pallet is full
+    IF cur.layer[1] > w.max.layers[1] THEN
+      SIGNAL x.pallet.full[1]
+    ELSE
+      SIGNAL -x.pallet.full[1]
+    END
+    IF cur.layer[2] > w.max.layers[2] THEN
+      SIGNAL x.pallet.full[2]
+    ELSE
+      SIGNAL -x.pallet.full[2]
+    END
+    ; Line ready blink
+    SOUT o.lamp.green[1] = NOT x.pallet.full[1] AND (x.pg.selected[1] AND z.line.blink[1] OR x.line.started[1])
+    SOUT o.lamp.green[2] = NOT x.pallet.full[2] AND (x.pg.selected[2] AND z.line.blink[2] OR x.line.started[2])
+    ;
+    ; Stop conditions
+    SOUT x.stop[1] = x.btn.stop[1] OR x.pallet.full[1]
+    SOUT x.stop[2] = x.btn.stop[2] OR x.pallet.full[2]
+    ;
+    ; Line start/stop
+    SOUT x.line.started[1] = x.btn.start[1] AND NOT x.pallet.full[1] AND x.pg.selected[1] OR x.line.started[1] AND NOT x.stop[1]
+    SOUT x.line.started[2] = x.btn.start[2] AND NOT x.pallet.full[2] AND x.pg.selected[2] OR x.line.started[2] AND NOT x.stop[2]
+    ;
+    ; Bag pick ready
+    SOUT x.pick.ready[1] = x.line.started[1] AND x.line.safe[1] AND x.air.on AND x.bag.ready[1]
+    SOUT x.pick.ready[2] = x.line.started[2] AND x.line.safe[2] AND x.air.on AND x.bag.ready[2]
+    ;
+    ; Check if bag is defect
+    SOUT x.defect.put[1] = i.bag.defect[1] OR s.bag.defect[1] OR x.defect.put[1]
+    SOUT x.defect.put[2] = i.bag.defect[2] OR s.bag.defect[2] OR x.defect.put[2]
+    ;
+    ; Reset pallet
+    IF SIG (z.reset.tmr[1]) AND NOT SIG (x.line.started[1]) THEN
+      cur.layer[1] = 1
+      cur.bag[1] = 1
+    END
+    IF SIG (z.reset.tmr[2]) AND NOT SIG (x.line.started[2]) THEN
+      cur.layer[2] = 1
+      cur.bag[2] = 1
+    END
+    ;
+    ; Move to home
+    SOUT x.move.to.home = NOT x.line.started[1] AND NOT x.line.started[2] AND NOT do.home
+    ;
+    IF SIG (x.bag.defect[1]) AND NOT SIG (x.defect.add[1]) THEN
+      defect.cnt[1] = defect.cnt[1] + 1
+      SIGNAL x.defect.add[1]
+    END
+    IF NOT SIG (x.bag.defect[1]) THEN
+      SIGNAL -x.defect.add[1]
+    END
+    ;
+    IF SIG (x.bag.defect[2]) AND NOT SIG (x.defect.add[2]) THEN
+      defect.cnt[2] = defect.cnt[2] + 1
+      SIGNAL x.defect.add[2]
+    END
+    IF NOT SIG (x.bag.defect[2]) THEN
+      SIGNAL -x.defect.add[2]
+    END
+    ;
+  END
 .END
 .PROGRAM calc.points(.line.no)@26/12/10 13:00 #24
 ;
@@ -688,142 +819,6 @@ N_INT316    "x.defect.add[2]"
   IFPWPRINT 2,1,1,9,10=.$tmp[4],.$tmp[5],.$tmp[6],.$tmp[7]
   IFPWPRINT 3,1,1,9,10=.$tmp[8],.$tmp[9],.$tmp[10],.$tmp[11]
 ;
-.END
-.PROGRAM numpg()@26/12/10 15:35 #37754711
-;
-; Green lamp flicker
-  SFLK z.line.blink[1] = 2
-  SFLK z.line.blink[2] = 2
-;
-; Reset timers
-  STIM z.reset.tmr[1] = x.btn.stop[1], 5
-  STIM z.reset.tmr[2] = x.btn.stop[2], 5
-;
-; Input from ifp and physical
-  SOUT x.bag.ready[1] = s.bag.ready[1] OR i.bag.ready[1]
-  SOUT x.bag.ready[2] = s.bag.ready[2] OR i.bag.ready[2]
-;
-  SOUT x.line.safe[1] = s.line.safe[1] OR i.line.safe[1]
-  SOUT x.line.safe[2] = s.line.safe[2] OR i.line.safe[2]
-;
-  SOUT x.btn.stop[1] = s.btn.stop[1] OR i.btn.stop[1]
-  SOUT x.btn.stop[2] = s.btn.stop[2] OR i.btn.stop[2]
-;
-  SOUT x.btn.start[1] = s.btn.start[1] OR i.btn.start[1]
-  SOUT x.btn.start[2] = s.btn.start[2] OR i.btn.start[2]
-;
-  SOUT x.bag.defect[1] = s.bag.defect[1] OR i.bag.defect[1]
-  SOUT x.bag.defect[2] = s.bag.defect[2] OR i.bag.defect[2]
-;
-  SOUT x.fin.l.opened = s.fin.l.opened OR i.fin.l.opened
-  SOUT x.fin.r.opened = s.fin.r.opened OR i.fin.r.opened
-  SOUT x.fin.l.closed = s.fin.l.closed OR i.fin.l.closed
-  SOUT x.fin.r.closed = s.fin.r.closed OR i.fin.r.closed
-;
-  SOUT x.plt.l.opened = s.plt.l.opened OR i.plt.l.opened
-  SOUT x.plt.r.opened = s.plt.r.opened OR i.plt.r.opened
-  SOUT x.plt.l.closed = s.plt.l.closed OR i.plt.l.closed
-  SOUT x.plt.r.closed = s.plt.r.closed OR i.plt.r.closed
-;
-  SOUT x.clamp.up = s.clamp.up OR i.clamp.up
-  SOUT x.clamp.down = s.clamp.down OR i.clamp.down
-;
-  SOUT x.air.on = s.air.on OR i.air.on
-;
-  IF line.product.no[1]==-1 THEN
-    SIGNAL -x.pg.selected[1]
-  ELSE
-    SIGNAL x.pg.selected[1]
-  END
-  IF line.product.no[2]==-1 THEN
-    SIGNAL -x.pg.selected[2]
-  ELSE
-    SIGNAL x.pg.selected[2]
-  END
-;
-; Lamp if pallet is free
-  IF cur.layer[1]==1 AND cur.bag[1]==1 THEN
-    SIGNAL x.pallet.free[1]
-  ELSE
-    SIGNAL -x.pallet.free[1]
-  END
-  IF cur.layer[2]==1 AND cur.bag[2]==1 THEN
-    SIGNAL x.pallet.free[2]
-  ELSE
-    SIGNAL -x.pallet.free[2]
-  END
-;
-; Check if pallet is full
-  IF cur.layer[1]>w.max.layers[1] THEN
-    SIGNAL x.pallet.full[1]
-  ELSE
-    SIGNAL -x.pallet.full[1]
-  END
-  IF cur.layer[2]>w.max.layers[2] THEN
-    SIGNAL x.pallet.full[2]
-  ELSE
-    SIGNAL -x.pallet.full[2]
-  END
-; Line ready blink
-  SOUT o.lamp.green[1] = NOT x.pallet.full[1] AND (x.pg.selected[1] AND z.line.blink[1] OR x.line.started[1])
-  SOUT o.lamp.green[2] = NOT x.pallet.full[2] AND (x.pg.selected[2] AND z.line.blink[2] OR x.line.started[2])
-;
-; Stop conditions
-  SOUT x.stop[1] = x.btn.stop[1] OR x.pallet.full[1]
-  SOUT x.stop[2] = x.btn.stop[2] OR x.pallet.full[2]
-;
-; Line start/stop
-  SOUT x.line.started[1] = x.btn.start[1] AND x.pg.selected[1] OR x.line.started[1] AND NOT x.stop[1]
-  SOUT x.line.started[2] = x.btn.start[2] AND x.pg.selected[2] OR x.line.started[2] AND NOT x.stop[2]
-;
-; Bag pick ready
-  SOUT x.pick.ready[1] = x.line.started[1] AND x.line.safe[1] AND x.air.on AND x.bag.ready[1]
-  SOUT x.pick.ready[2] = x.line.started[2] AND x.line.safe[2] AND x.air.on AND x.bag.ready[2]
-;
-; Check if bag is defect
-  SOUT x.defect.put[1] = i.bag.defect[1] OR s.bag.defect[1] OR x.defect.put[1]
-  SOUT x.defect.put[2] = i.bag.defect[2] OR s.bag.defect[2] OR x.defect.put[2]
-;
-; Reset pallet
-  IF SIG(z.reset.tmr[1]) AND NOT SIG(x.line.started[1]) THEN
-    cur.layer[1] = 1
-    cur.bag[1] = 1
-  END
-  IF SIG(z.reset.tmr[2]) AND NOT SIG(x.line.started[2]) THEN
-    cur.layer[2] = 1
-    cur.bag[2] = 1
-  END
-;
-; Move to home
-  SOUT x.move.to.home = NOT x.line.started[1] AND NOT x.line.started[2] AND NOT do.home
-;
-;STIM x.def.res.tmr[1] = x.defect.put[1], 1.5
-;STIM x.def.res.tmr[2] = x.defect.put[2], 1.5
-;;
-;IF SIG (x.def.res.tmr[1]) THEN
-;  SIGNAL -x.defect.put[1]
-;  defect.cnt[1] = defect.cnt[1] + 1
-;END
-;;
-;IF SIG (x.def.res.tmr[2]) THEN
-;  SIGNAL -x.defect.put[2]
-;  defect.cnt[2] = defect.cnt[2] + 1
-;END
-  IF SIG(x.bag.defect[1]) AND NOT SIG(x.defect.add[1]) THEN
-    defect.cnt[1] = defect.cnt[1]+1
-    SIGNAL x.defect.add[1]
-  END
-  IF NOT SIG(x.bag.defect[1]) THEN
-    SIGNAL -x.defect.add[1]
-  END
-;
-  IF SIG(x.bag.defect[2]) AND NOT SIG(x.defect.add[2]) THEN
-    defect.cnt[2] = defect.cnt[2]+1
-    SIGNAL x.defect.add[2]
-  END
-  IF NOT SIG(x.bag.defect[2]) THEN
-    SIGNAL -x.defect.add[2]
-  END
 .END
 .PROGRAM pallet.reset(.line.no)@26/12/09 09:23 #0
 ;
@@ -1533,115 +1528,115 @@ N_INT316    "x.defect.add[2]"
 ;
 .END
 .PROGRAM product13()@26/12/10 12:41 #11
-;
-  $product.name = "Program 13: 500x330x120, 25kg, 8x7"
-  $product.comm = "Pallet 1200x1000"
-;
-  bag.length = 500
-  bag.width = 330
-  bag.height = 120
-;
-  bag.weight = 25
-;
-  pallet.length = 1200
-  pallet.width = 1000
-  pallet.height = 150
-;
-  .l = bag.length
-  .w = bag.width
-  .h = bag.height
-  .g1 = 10
-  .d1 = 3*.w+2*.g1-2*.l
-  .g2 = 10;(3 * .w + 3 * .d1 - 2 * .l) / 2
-;.d2 = 3 * .w + 2 * .g1 - 2 * .l
-;
-  pallet.x.shift = (pallet.width-(3*.w+2*.g1))/2
-  pallet.y.shift = (pallet.length-(2*.w+.l+2*.g2))/2
-;
-; Default layout
-;
-  max.layers = 8
-;
-  layer.bags[1] = 7
-  .lh = 1*.h
-  POINT pb[1,1] = TRANS(0.5*.l,.l+1.5*.w+2*.g2,.lh,90)
-  POINT pb[1,2] = TRANS(1.5*.l+.d1,.l+1.5*.w+2*.g2,.lh,90)
-  POINT pb[1,3] = TRANS(0.5*.w,0.5*.l,.lh,0)
-  POINT pb[1,4] = TRANS(2.5*.w+2*.g1,0.5*.l,.lh,0)
-  POINT pb[1,5] = TRANS(1.5*.w+.g1,0.5*.l,.lh+100,0)
-  POINT pb[1,6] = TRANS(0.5*.l,.l+0.5*.w+.g2,.lh+100,90)
-  POINT pb[1,7] = TRANS(1.5*.l+.d1,.l+0.5*.w+.g2,.lh+100,90)
-;
-  layer.bags[2] = 7
-  .lh = 2*.h
-  POINT pb[2,1] = TRANS(0.5*.l,0.5*.w,.lh,90)
-  POINT pb[2,2] = TRANS(1.5*.l+.d1,0.5*.w,.lh,90)
-  POINT pb[2,3] = TRANS(0.5*.w,2*.w+0.5*.l+2*.g2,.lh,180)
-  POINT pb[2,4] = TRANS(2.5*.w+2*.g1,2*.w+0.5*.l+2*.g2,.lh,180)
-  POINT pb[2,5] = TRANS(1.5*.w+.g1,2*.w+0.5*.l+2*.g2,.lh+100,180)
-  POINT pb[2,6] = TRANS(0.5*.l,1.5*.w+.g2,.lh+100,90)
-  POINT pb[2,7] = TRANS(1.5*.l+.d1,1.5*.w+.g2,.lh+100,90)
-;
-  layer.bags[3] = 7
-  .lh = 3*.h
-  POINT pb[3,1] = TRANS(0.5*.l,.l+1.5*.w+2*.g2,.lh,90)
-  POINT pb[3,2] = TRANS(1.5*.l+.d1,.l+1.5*.w+2*.g2,.lh,90)
-  POINT pb[3,3] = TRANS(0.5*.w,0.5*.l,.lh,0)
-  POINT pb[3,4] = TRANS(2.5*.w+2*.g1,0.5*.l,.lh,0)
-  POINT pb[3,5] = TRANS(1.5*.w+.g1,0.5*.l,.lh+100,0)
-  POINT pb[3,6] = TRANS(0.5*.l,.l+0.5*.w+.g2,.lh+100,90)
-  POINT pb[3,7] = TRANS(1.5*.l+.d1,.l+0.5*.w+.g2,.lh+100,90)
-;
-  layer.bags[4] = 7
-  .lh = 4*.h
-  POINT pb[4,1] = TRANS(0.5*.l,0.5*.w,.lh,90)
-  POINT pb[4,2] = TRANS(1.5*.l+.d1,0.5*.w,.lh,90)
-  POINT pb[4,3] = TRANS(0.5*.w,2*.w+0.5*.l+2*.g2,.lh,180)
-  POINT pb[4,4] = TRANS(2.5*.w+2*.g1,2*.w+0.5*.l+2*.g2,.lh,180)
-  POINT pb[4,5] = TRANS(1.5*.w+.g1,2*.w+0.5*.l+2*.g2,.lh+100,180)
-  POINT pb[4,6] = TRANS(0.5*.l,1.5*.w+.g2,.lh+100,90)
-  POINT pb[4,7] = TRANS(1.5*.l+.d1,1.5*.w+.g2,.lh+100,90)
-;
-  layer.bags[5] = 7
-  .lh = 0.95*5*.h
-  POINT pb[5,1] = TRANS(0.5*.l,.l+1.5*.w+2*.g2,.lh,90)
-  POINT pb[5,2] = TRANS(1.5*.l+.d1,.l+1.5*.w+2*.g2,.lh,90)
-  POINT pb[5,3] = TRANS(0.5*.w,0.5*.l,.lh,0)
-  POINT pb[5,4] = TRANS(2.5*.w+2*.g1,0.5*.l,.lh,0)
-  POINT pb[5,5] = TRANS(1.5*.w+.g1,0.5*.l,.lh+100,0)
-  POINT pb[5,6] = TRANS(0.5*.l,.l+0.5*.w+.g2,.lh+100,90)
-  POINT pb[5,7] = TRANS(1.5*.l+.d1,.l+0.5*.w+.g2,.lh+100,90)
-;
-  layer.bags[6] = 7
-  .lh = 0.95*6*.h
-  POINT pb[6,1] = TRANS(0.5*.l,0.5*.w,.lh,90)
-  POINT pb[6,2] = TRANS(1.5*.l+.d1,0.5*.w,.lh,90)
-  POINT pb[6,3] = TRANS(0.5*.w,2*.w+0.5*.l+2*.g2,.lh,180)
-  POINT pb[6,4] = TRANS(2.5*.w+2*.g1,2*.w+0.5*.l+2*.g2,.lh,180)
-  POINT pb[6,5] = TRANS(1.5*.w+.g1,2*.w+0.5*.l+2*.g2,.lh+100,180)
-  POINT pb[6,6] = TRANS(0.5*.l,1.5*.w+.g2,.lh+100,90)
-  POINT pb[6,7] = TRANS(1.5*.l+.d1,1.5*.w+.g2,.lh+100,90)
-;
-  layer.bags[7] = 7
-  .lh = 0.9*7*.h
-  POINT pb[7,1] = TRANS(0.5*.l,.l+1.5*.w+2*.g2,.lh,90)
-  POINT pb[7,2] = TRANS(1.5*.l+.d1,.l+1.5*.w+2*.g2,.lh,90)
-  POINT pb[7,3] = TRANS(0.5*.w,0.5*.l,.lh,0)
-  POINT pb[7,4] = TRANS(2.5*.w+2*.g1,0.5*.l,.lh,0)
-  POINT pb[7,5] = TRANS(1.5*.w+.g1,0.5*.l,.lh+100,0)
-  POINT pb[7,6] = TRANS(0.5*.l,.l+0.5*.w+.g2,.lh+100,90)
-  POINT pb[7,7] = TRANS(1.5*.l+.d1,.l+0.5*.w+.g2,.lh+100,90)
-;
-  layer.bags[8] = 7
-  .lh = 0.9*8*.h
-  POINT pb[8,1] = TRANS(0.5*.l,0.5*.w,.lh,90)
-  POINT pb[8,2] = TRANS(1.5*.l+.d1,0.5*.w,.lh,90)
-  POINT pb[8,3] = TRANS(0.5*.w,2*.w+0.5*.l+2*.g2,.lh,180)
-  POINT pb[8,4] = TRANS(2.5*.w+2*.g1,2*.w+0.5*.l+2*.g2,.lh,180)
-  POINT pb[8,5] = TRANS(1.5*.w+.g1,2*.w+0.5*.l+2*.g2,.lh+100,180)
-  POINT pb[8,6] = TRANS(0.5*.l,1.5*.w+.g2,.lh+100,90)
-  POINT pb[8,7] = TRANS(1.5*.l+.d1,1.5*.w+.g2,.lh+100,90)
-;
+	;
+	$product.name = "Program 13: 500x330x120, 25kg, 8x7"
+	$product.comm = "Pallet 1200x1000"
+	;
+	bag.length = 500
+	bag.width = 330
+	bag.height = 120
+	;
+	bag.weight = 25
+	;
+	pallet.length = 1200
+	pallet.width = 1000
+	pallet.height = 150
+	;
+	.l = bag.length
+	.w = bag.width
+	.h = bag.height
+	.g1 = 10
+	.d1 = 3 * .w + 2 * .g1 - 2 * .l
+	.g2 = 10;(3 * .w + 3 * .d1 - 2 * .l) / 2
+	;.d2 = 3 * .w + 2 * .g1 - 2 * .l
+	;
+	pallet.x.shift = (pallet.width - (3 * .w + 2 * .g1)) / 2
+	pallet.y.shift = (pallet.length - (2 * .w + .l + 2 * .g2)) / 2
+	;
+	; Default layout
+	;
+	max.layers = 8
+	;
+	layer.bags[1] = 7
+	.lh = 1 * .h
+	POINT pb[1, 1] = TRANS (0.5 * .l, .l + 1.5 * .w + 2 * .g2, .lh, 90)
+	POINT pb[1, 2] = TRANS (1.5 * .l + .d1, .l + 1.5 * .w + 2 * .g2, .lh, 90)
+	POINT pb[1, 3] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+	POINT pb[1, 4] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+	POINT pb[1, 5] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+	POINT pb[1, 6] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh + 100, 90)
+	POINT pb[1, 7] = TRANS (1.5 * .l + .d1, .l + 0.5 * .w + .g2, .lh + 100, 90)
+	;
+	layer.bags[2] = 7
+	.lh = 2 * .h
+	POINT pb[2, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+	POINT pb[2, 2] = TRANS (1.5 * .l + .d1, 0.5 * .w, .lh, 90)
+	POINT pb[2, 3] = TRANS (0.5 * .w, 2 * .w + 0.5 * .l + 2 * .g2, .lh, 180)
+	POINT pb[2, 4] = TRANS (2.5 * .w + 2 * .g1, 2 * .w + 0.5 * .l + 2 * .g2, .lh, 180)
+	POINT pb[2, 5] = TRANS (1.5 * .w + .g1, 2 * .w + 0.5 * .l + 2 * .g2, .lh + 100, 180)
+	POINT pb[2, 6] = TRANS (0.5 * .l, 1.5 * .w + .g2, .lh + 100, 90)
+	POINT pb[2, 7] = TRANS (1.5 * .l + .d1, 1.5 * .w + .g2, .lh + 100, 90)
+	;
+	layer.bags[3] = 7
+	.lh = 3 * .h
+	POINT pb[3, 1] = TRANS (0.5 * .l, .l + 1.5 * .w + 2 * .g2, .lh, 90)
+	POINT pb[3, 2] = TRANS (1.5 * .l + .d1, .l + 1.5 * .w + 2 * .g2, .lh, 90)
+	POINT pb[3, 3] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+	POINT pb[3, 4] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+	POINT pb[3, 5] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+	POINT pb[3, 6] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh + 100, 90)
+	POINT pb[3, 7] = TRANS (1.5 * .l + .d1, .l + 0.5 * .w + .g2, .lh + 100, 90)
+	;
+	layer.bags[4] = 7
+	.lh = 4 * .h
+	POINT pb[4, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+	POINT pb[4, 2] = TRANS (1.5 * .l + .d1, 0.5 * .w, .lh, 90)
+	POINT pb[4, 3] = TRANS (0.5 * .w, 2 * .w + 0.5 * .l + 2 * .g2, .lh, 180)
+	POINT pb[4, 4] = TRANS (2.5 * .w + 2 * .g1, 2 * .w + 0.5 * .l + 2 * .g2, .lh, 180)
+	POINT pb[4, 5] = TRANS (1.5 * .w + .g1, 2 * .w + 0.5 * .l + 2 * .g2, .lh + 100, 180)
+	POINT pb[4, 6] = TRANS (0.5 * .l, 1.5 * .w + .g2, .lh + 100, 90)
+	POINT pb[4, 7] = TRANS (1.5 * .l + .d1, 1.5 * .w + .g2, .lh + 100, 90)
+	;
+	layer.bags[5] = 7
+	.lh = 0.95 * 5 * .h
+	POINT pb[5, 1] = TRANS (0.5 * .l, .l + 1.5 * .w + 2 * .g2, .lh, 90)
+	POINT pb[5, 2] = TRANS (1.5 * .l + .d1, .l + 1.5 * .w + 2 * .g2, .lh, 90)
+	POINT pb[5, 3] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+	POINT pb[5, 4] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+	POINT pb[5, 5] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+	POINT pb[5, 6] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh + 100, 90)
+	POINT pb[5, 7] = TRANS (1.5 * .l + .d1, .l + 0.5 * .w + .g2, .lh + 100, 90)
+	;
+	layer.bags[6] = 7
+	.lh = 0.95 * 6 * .h
+	POINT pb[6, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+	POINT pb[6, 2] = TRANS (1.5 * .l + .d1, 0.5 * .w, .lh, 90)
+	POINT pb[6, 3] = TRANS (0.5 * .w, 2 * .w + 0.5 * .l + 2 * .g2, .lh, 180)
+	POINT pb[6, 4] = TRANS (2.5 * .w + 2 * .g1, 2 * .w + 0.5 * .l + 2 * .g2, .lh, 180)
+	POINT pb[6, 5] = TRANS (1.5 * .w + .g1, 2 * .w + 0.5 * .l + 2 * .g2, .lh + 100, 180)
+	POINT pb[6, 6] = TRANS (0.5 * .l, 1.5 * .w + .g2, .lh + 100, 90)
+	POINT pb[6, 7] = TRANS (1.5 * .l + .d1, 1.5 * .w + .g2, .lh + 100, 90)
+	;
+	layer.bags[7] = 7
+	.lh = 0.9 * 7 * .h
+	POINT pb[7, 1] = TRANS (0.5 * .l, .l + 1.5 * .w + 2 * .g2, .lh, 90)
+	POINT pb[7, 2] = TRANS (1.5 * .l + .d1, .l + 1.5 * .w + 2 * .g2, .lh, 90)
+	POINT pb[7, 3] = TRANS (0.5 * .w, 0.5 * .l, .lh, 0)
+	POINT pb[7, 4] = TRANS (2.5 * .w + 2 * .g1, 0.5 * .l, .lh, 0)
+	POINT pb[7, 5] = TRANS (1.5 * .w + .g1, 0.5 * .l, .lh + 100, 0)
+	POINT pb[7, 6] = TRANS (0.5 * .l, .l + 0.5 * .w + .g2, .lh + 100, 90)
+	POINT pb[7, 7] = TRANS (1.5 * .l + .d1, .l + 0.5 * .w + .g2, .lh + 100, 90)
+	;
+	layer.bags[8] = 7
+	.lh = 0.9 * 8 * .h
+	POINT pb[8, 1] = TRANS (0.5 * .l, 0.5 * .w, .lh, 90)
+	POINT pb[8, 2] = TRANS (1.5 * .l + .d1, 0.5 * .w, .lh, 90)
+	POINT pb[8, 3] = TRANS (0.5 * .w, 2 * .w + 0.5 * .l + 2 * .g2, .lh, 180)
+	POINT pb[8, 4] = TRANS (2.5 * .w + 2 * .g1, 2 * .w + 0.5 * .l + 2 * .g2, .lh, 180)
+	POINT pb[8, 5] = TRANS (1.5 * .w + .g1, 2 * .w + 0.5 * .l + 2 * .g2, .lh + 100, 180)
+	POINT pb[8, 6] = TRANS (0.5 * .l, 1.5 * .w + .g2, .lh + 100, 90)
+	POINT pb[8, 7] = TRANS (1.5 * .l + .d1, 1.5 * .w + .g2, .lh + 100, 90)
+	;
 .END
 .PROGRAM product2()@26/12/09 10:03 #29
 ;
@@ -3289,7 +3284,6 @@ N_INT316    "x.defect.add[2]"
 	;       .g2 
 	;       .d2 
 	;       .lh 
-	;       .g3 
 	;     2:product12:F
 	;       .l 
 	;       .w 
@@ -3462,7 +3456,7 @@ N_INT316    "x.defect.add[2]"
 	;       .$cont.str 
 	;     9:set.vars.pc:B
 	;   0:autostart.pc:B
-	;   0:numpg:N
+	;   0:autostart2.pc:B
 	; @@@ TRANS @@@
 	; bp[] 
 	; pb[] 
